@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getLocalePath, i18n } from './i18n';
 
 // Set SITE_URL at build time to choose a different canonical documentation domain.
-export function resolveSiteUrl(value = 'https://docs.newapi.ai'): URL {
+export function resolveSiteUrl(value = 'https://docs.tokenlink.one'): URL {
   const url = new URL(value);
   if (
     !['http:', 'https:'].includes(url.protocol) ||
@@ -13,7 +13,7 @@ export function resolveSiteUrl(value = 'https://docs.newapi.ai'): URL {
     url.pathname !== '/'
   ) {
     throw new Error(
-      'SITE_URL must be an absolute HTTP(S) origin, e.g. https://docs.newapi.ai'
+      'SITE_URL must be an absolute HTTP(S) origin, e.g. https://docs.tokenlink.one'
     );
   }
   return url;
@@ -26,19 +26,19 @@ export const siteMetadata: Record<
   { title: string; description: string }
 > = {
   en: {
-    title: 'New API Documentation',
+    title: 'TokenLink Documentation',
     description:
-      'Deploy New API, connect AI providers, and integrate a unified API. Find installation guides, channel and token configuration, API references, and Skills.',
+      'TokenLink documentation: deploy your AI gateway, connect model providers, and call a unified API. Find installation guides, channel and token configuration, API references, and Skills.',
   },
   zh: {
-    title: 'New API 文档',
+    title: 'TokenLink 文档',
     description:
-      'New API 官方文档：从 Docker 部署、模型渠道与令牌配置，到统一 AI 接口调用、任务插件和 Skills，快速搭建和使用你的 AI 网关。',
+      'TokenLink 文档：从 Docker 部署、模型渠道与令牌配置，到统一 AI 接口调用、任务插件和 Skills，快速搭建和使用你的 AI 网关。',
   },
   ja: {
-    title: 'New API ドキュメント',
+    title: 'TokenLink ドキュメント',
     description:
-      'New API のデプロイ、AI プロバイダーの接続、統一 API の利用を解説。インストール、チャネルとトークンの設定、API リファレンス、Skills を紹介します。',
+      'TokenLink ドキュメント：AI ゲートウェイのデプロイ、AI プロバイダーの接続、統一 API の利用を解説。インストール、チャネルとトークンの設定、API リファレンス、Skills を紹介します。',
   },
 };
 
@@ -106,21 +106,22 @@ export function createMetadata(override: Metadata): Metadata {
   return {
     metadataBase: baseUrl,
     ...override,
-    // favicon.ico has no margin, for browser tabs; the PNGs keep one because Google shows the
-    // largest icon cropped to a circle. No SVG icon: browsers would pick it for tabs too.
+    // TokenLink "Linked T" mark. favicon.ico serves browser tabs; the SVG icon scales cleanly
+    // and the PNG is used for touch icons and social previews.
     // Icons live under /assets/ (or are favicon.ico) so the i18n middleware leaves them alone.
     icons: {
       icon: [
-        { url: '/favicon.ico', sizes: '48x48' },
-        { url: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/assets/tokenlink/a-icon-dark.svg', type: 'image/svg+xml' },
+        { url: '/assets/tokenlink/a-icon-dark.png', type: 'image/png' },
       ],
-      apple: { url: '/assets/apple-touch-icon.png', sizes: '180x180' },
+      apple: { url: '/assets/tokenlink/a-icon-dark.png' },
     },
     openGraph: {
       title: override.title ?? undefined,
       description: override.description ?? undefined,
-      images: '/assets/logo.png',
-      siteName: 'New API Documentation',
+      images: '/assets/tokenlink/a-icon-dark.png',
+      siteName: 'TokenLink Documentation',
       type: 'website',
       ...override.openGraph,
     },
@@ -128,7 +129,7 @@ export function createMetadata(override: Metadata): Metadata {
       card: 'summary',
       title: override.title ?? undefined,
       description: override.description ?? undefined,
-      images: '/assets/logo.png',
+      images: '/assets/tokenlink/a-icon-dark.png',
       ...override.twitter,
     },
   };

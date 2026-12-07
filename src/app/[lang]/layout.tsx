@@ -58,8 +58,8 @@ export async function generateMetadata({
   return createMetadata({
     title: { default: content.title, template: `%s | ${content.title}` },
     description: content.description,
-    authors: [{ name: 'New API Team', url: 'https://www.newapi.ai/' }],
-    creator: 'New API Team',
+    authors: [{ name: 'TokenLink', url: 'https://tokenlink.one/' }],
+    creator: 'TokenLink',
   });
 }
 
