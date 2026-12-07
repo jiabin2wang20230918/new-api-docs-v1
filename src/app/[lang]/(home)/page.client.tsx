@@ -190,8 +190,12 @@ export function Hero({ children }: { children: ReactNode }) {
           <div className="hidden size-72 lg:block">
             {mounted && (
               <Image
-                src="/assets/newapi.svg"
-                alt="logo"
+                src={
+                  resolvedTheme === 'dark'
+                    ? '/assets/tokenlink/a-icon-dark.svg'
+                    : '/assets/tokenlink/a-icon-light.svg'
+                }
+                alt="TokenLink"
                 width={288}
                 height={288}
                 className={cn(
