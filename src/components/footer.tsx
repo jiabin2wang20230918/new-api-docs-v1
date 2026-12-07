@@ -44,10 +44,6 @@ const relatedProjects: { label: string; href: string }[] = [
     label: 'Midjourney-Proxy',
     href: 'https://github.com/novicezk/midjourney-proxy',
   },
-  {
-    label: 'new-api-key-tool',
-    href: 'https://github.com/Calcium-Ion/new-api-key-tool',
-  },
 ];
 
 // ============================================
