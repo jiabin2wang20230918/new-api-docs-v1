@@ -1,6 +1,6 @@
 ---
-title: AI 应用
-description: 支持的 AI 应用和集成方案
+title: 客户端接入
+description: 在 OpenCode、Cherry Studio、CC Switch、Claude Code、Cursor 等客户端中接入 TokenLink
 ---
 
 import { Card, Cards } from 'fumadocs-ui/components/card';
@@ -13,13 +13,38 @@ import {
   Languages,
   Bot,
   Settings,
+  MousePointer2,
 } from 'lucide-react';
 
 ## 概述
 
-New API 兼容多种流行的 AI 应用和工具。以下是已验证支持的应用列表及配置指南。
+任何客户端接入 TokenLink 都只需要三项：
 
-## 支持的应用
+| 项目 | 值 |
+| --- | --- |
+| API 地址（OpenAI 兼容客户端） | `https://tokenlink.one/v1` |
+| API 地址（Anthropic 兼容：Claude Code 等） | `https://tokenlink.one`（不加 `/v1`） |
+| API Key | 在 [TokenLink 控制台](https://tokenlink.one) 创建，见[创建与管理 API 密钥](/zh/docs/user/api-keys) |
+| 模型名称 | 从控制台模型广场复制 |
+
+不确定该填哪个地址时，先看 [API 地址怎么填](/zh/docs/user/api-address)。
+
+## 推荐客户端
+
+<Cards>
+  <Card icon={<Terminal />} title="OpenCode" description="开源终端编程助手。OpenAI 兼容 Provider，Base URL = https://tokenlink.one/v1。" href="/zh/docs/apps/opencode" />
+  <Card icon={<Cherry />} title="Cherry Studio" description="桌面 AI 客户端，支持多模型对话。" href="/zh/docs/apps/cherry-studio" />
+  <Card icon={<Settings />} title="CC Switch" description="从控制台一键导入 Claude Code / Codex / Gemini CLI 配置。" href="/zh/docs/apps/cc-switch" />
+  <Card icon={<Terminal />} title="Claude Code" description="ANTHROPIC_BASE_URL = https://tokenlink.one（无 /v1）。" href="/zh/docs/apps/claude-code" />
+  <Card icon={<MousePointer2 />} title="Cursor" description="Override OpenAI Base URL = https://tokenlink.one/v1。" href="/zh/docs/apps/cursor" />
+  <Card icon={<Terminal />} title="Codex CLI" description="OpenAI 的命令行编程助手，Base URL = https://tokenlink.one/v1。" href="/zh/docs/apps/codex-cli" />
+</Cards>
+
+<Callout type="info" title="OpenBot ≠ OpenCode ≠ AQBot">
+  这三个名字相似但是不同的产品，见 [OpenBot（可选）与 OpenCode / AQBot 的区别](/zh/docs/apps/openbot)。
+</Callout>
+
+## 全部应用
 
 <Cards>
   <Card
@@ -38,13 +63,13 @@ New API 兼容多种流行的 AI 应用和工具。以下是已验证支持的�
       />
     }
     title="AQBot"
-    description="本地优先的桌面 AI 工作台，支持多服务商对话、ACP Agent，可通过 aqbot:// 一键导入 New API。"
+    description="本地优先的桌面 AI 工作台，支持多服务商对话、ACP Agent，可通过 aqbot:// 一键导入 TokenLink。"
     href="/zh/docs/apps/aqbot"
   />
   <Card
     icon={<Settings />}
     title="CC Switch"
-    description="支持一键填入，点击 New API 后弹窗配置 Claude/Codex/Gemini 及主模型与各型号。"
+    description="支持一键填入，在控制台密钥菜单中弹窗配置 Claude/Codex/Gemini 及主模型与各型号。"
     href="/zh/docs/apps/cc-switch"
   />
   <Card
@@ -68,7 +93,7 @@ New API 兼容多种流行的 AI 应用和工具。以下是已验证支持的�
   <Card
     icon={<Bot />}
     title="OpenClaw"
-    description="自托管 AI 助手平台 — 安装 OpenClaw，对接 New API，支持飞书、Discord、Slack 等多渠道 AI 代理管理。"
+    description="自托管 AI 助手平台 — 安装 OpenClaw，对接 TokenLink，支持飞书、Discord、Slack 等多渠道 AI 代理管理。"
     href="/zh/docs/apps/openclaw"
   />
   <Card
@@ -115,12 +140,4 @@ New API 兼容多种流行的 AI 应用和工具。以下是已验证支持的�
   />
 </Cards>
 
-## 集成指南
-
-大多数应用只需要配置以下信息即可连接 New API：
-
-1. **API 地址**：您的 New API 服务地址
-2. **API Key**：在 New API 控制台生成的令牌
-3. **模型名称**：选择需要使用的模型
-
-具体配置步骤请参考各应用的详细文档。
+具体配置步骤请参考各应用页面。旧页面中出现的「New API」指 TokenLink 所基于的上游项目，对本站而言地址请统一按上表填写。

@@ -1,0 +1,32 @@
+---
+title: 常见错误
+description: TokenLink 接入常见错误排查：401/403、Base URL 少写或多写 /v1、模型不可用、额度不足、流式输出问题。
+---
+
+## 先检查这三项
+
+1. **Base URL**：OpenAI 兼容 = `https://tokenlink.one/v1`；Anthropic / Claude Code = `https://tokenlink.one`（无 `/v1`）。见 [API 地址怎么填](/zh/docs/user/api-address)。
+2. **API Key**：完整复制、没有多余空格、密钥处于启用状态。
+3. **模型名称**：与控制台显示的完全一致（区分大小写），并且该密钥 / 分组有权限调用。
+
+## 错误对照
+
+| 现象 | 常见原因 | 处理 |
+| --- | --- | --- |
+| **请求超时、返回 HTML、`Unexpected token <`、无法解析 JSON** | OpenAI 兼容客户端的 Base URL **少了 `/v1`**，请求落到了控制台网页 | 改成 `https://tokenlink.one/v1` |
+| **404 / `/v1/v1/...`** | Anthropic 客户端（Claude Code 等）Base URL **多写了 `/v1`**；或 Base URL 里带了 `/chat/completions` | Anthropic 用 `https://tokenlink.one`；Base URL 不要带接口路径 |
+| **401 Unauthorized / 无效的令牌** | Key 错误、复制不完整、已删除；请求头不对 | 重新复制 Key；OpenAI 协议用 `Authorization: Bearer sk-...`，Anthropic 协议用 `x-api-key` |
+| **403 Forbidden** | 密钥被禁用或已过期、额度不足、IP 不在允许列表、账号被停用 | 在控制台检查密钥状态和额度；联系管理员 |
+| **模型不存在 / 无可用渠道 / model not allowed** | 模型名拼写不对；密钥设置了模型限制；你的分组无此模型 | 从模型广场复制模型名；检查密钥的模型限制；联系管理员开通 |
+| **额度不足** | 账户或该密钥的额度已用完 | 查看[额度与用量](/zh/docs/user/quota-usage)，联系管理员 |
+| **429 Too Many Requests** | 请求过于频繁或上游限流 | 降低并发，稍后重试 |
+| **流式输出卡住、一次性返回、断流** | 客户端或中间代理缓冲了 SSE；客户端不支持该模型的流式格式 | 先关闭 `stream` 测试非流式是否正常；检查本地代理 / 网关是否缓冲；更新客户端版本 |
+
+## 自查命令
+
+```bash
+# 应返回 JSON 模型列表；若返回 HTML，说明地址错了
+curl -s https://tokenlink.one/v1/models -H "Authorization: Bearer $TOKENLINK_API_KEY" | head -c 300
+```
+
+仍无法解决时，请把请求时间、使用的客户端、Base URL（**不要**附带完整 Key）和报错信息发给为你开通账号的管理员。

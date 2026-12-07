@@ -1,0 +1,28 @@
+---
+title: Cursor
+description: Use TokenLink in Cursor — enter your key as the OpenAI API Key and enable Override OpenAI Base URL = https://tokenlink.one/v1.
+---
+
+[Cursor](https://cursor.com) can send model requests to a custom OpenAI-compatible endpoint.
+
+## Setup
+
+1. Open Cursor **Settings → Models** (in some versions under Cursor Settings → Models / API Keys).
+2. Enter your TokenLink key (`sk-…`) in **OpenAI API Key**.
+3. Enable **Override OpenAI Base URL** and enter:
+
+   ```
+   https://tokenlink.one/v1
+   ```
+
+   `/v1` is required; don't append `/chat/completions`.
+
+4. Click **Add model** and enter a model name copied from the TokenLink console, then enable it.
+5. Click **Verify**, then pick the model in the chat panel and test.
+
+<Callout type="info">
+  - Some Cursor features (such as Tab completion) may only use Cursor's own models and ignore the custom base URL — see Cursor's documentation.
+  - With the override enabled, requests for models that use the OpenAI key go to TokenLink.
+</Callout>
+
+If something fails, check [Common errors](/en/docs/user/errors) — start by confirming the base URL is `https://tokenlink.one/v1`.

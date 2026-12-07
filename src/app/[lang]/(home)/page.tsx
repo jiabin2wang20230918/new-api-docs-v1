@@ -3,14 +3,13 @@ import { Hero } from './page.client';
 import {
   ArrowRight,
   BookOpen,
-  Boxes,
   Code2,
   Github,
   Headphones,
-  Layers3,
-  Puzzle,
+  KeyRound,
+  Link2,
   Sparkles,
-  Blocks,
+  Wrench,
 } from 'lucide-react';
 import { createPageMetadata, siteMetadata, baseUrl } from '@/lib/metadata';
 import { getLocalePath, i18n } from '@/lib/i18n';
@@ -22,34 +21,18 @@ const contentMap = {
     subtitle: 'build the',
     highlight: 'future',
     description:
-      'Your guide to a unified AI gateway. Deploy your instance, connect model providers, and make your first API call.',
+      'All you need is an API key and the right API address. Accounts are issued by your administrator — sign in at tokenlink.one, create a key, and connect your SDK or client.',
     getStarted: 'Get started',
     browseTitle: 'Find the guide you need',
-    browseDescription:
-      'Practical documentation for every stage of your project.',
+    browseDescription: 'Key, address, clients — in that order.',
     allDocs: 'All documentation',
     topics: [
-      [
-        'Installation & deployment',
-        'Docker, panels, clusters, and environment configuration.',
-      ],
-      [
-        'Administration & usage',
-        'Manage channels, tokens, models, and your instance.',
-      ],
-      [
-        'API reference',
-        'Request parameters, responses, and integration examples.',
-      ],
-      [
-        'AI applications',
-        'Connect your favorite clients and development tools.',
-      ],
-      ['Skills', 'Use TokenLink with coding agents and AI workflows.'],
-      [
-        'Help & support',
-        'Find answers, troubleshoot issues, and join the community.',
-      ],
+      ['Get started', 'Sign in with the account your admin issued and create an API key.'],
+      ['API addresses (must read)', 'OpenAI-compatible: https://tokenlink.one/v1 · Anthropic / Claude Code: https://tokenlink.one'],
+      ['First call', 'curl and OpenAI SDK examples you can copy and run.'],
+      ['Clients', 'OpenCode, Cherry Studio, CC Switch, Claude Code, Cursor and more.'],
+      ['Common errors', '401/403, missing or extra /v1, model not allowed, streaming.'],
+      ['Ops / Admin', 'Deployment, channels, billing and system settings for operators.'],
     ],
   },
   zh: {
@@ -58,18 +41,18 @@ const contentMap = {
     subtitle: '连接',
     highlight: '未来',
     description:
-      '从部署你的第一个 AI 网关，到接入模型、管理令牌与调用 API。在这里找到每一步的指南。',
-    getStarted: '快速开始',
+      '你只需要一个 API Key 和正确的 API 地址。账号由管理员开通：登录 tokenlink.one，创建密钥，接入你的 SDK 或客户端。',
+    getStarted: '快速上手',
     browseTitle: '找到你需要的文档',
-    browseDescription: '从初次部署到日常管理，按你的目标开始。',
+    browseDescription: '密钥 → 地址 → 客户端，按这个顺序开始。',
     allDocs: '浏览全部文档',
     topics: [
-      ['安装部署', 'Docker、可视化面板、集群部署与环境配置。'],
-      ['使用指南', '管理渠道、令牌与模型，了解控制台的各项功能。'],
-      ['API 参考', '查阅接口参数、响应格式与调用示例。'],
-      ['AI 应用接入', '连接常用 AI 客户端、开发工具与应用。'],
-      ['Skills', '让 AI 编程助手在工作流中使用和管理 TokenLink。'],
-      ['帮助与支持', '查找常见问题、排查故障，参与社区交流。'],
+      ['快速上手', '用管理员发放的账号登录，创建 API 密钥。'],
+      ['API 地址（必读）', 'OpenAI 兼容：https://tokenlink.one/v1 · Anthropic / Claude Code：https://tokenlink.one'],
+      ['第一次调用', '可直接复制运行的 curl 与 OpenAI SDK 示例。'],
+      ['客户端接入', 'OpenCode、Cherry Studio、CC Switch、Claude Code、Cursor 等。'],
+      ['常见错误', '401/403、/v1 多写或少写、模型不可用、流式问题。'],
+      ['运维 / 管理员', '部署、渠道、计费与系统设置（管理员使用）。'],
     ],
   },
   ja: {
@@ -78,29 +61,29 @@ const contentMap = {
     subtitle: '',
     highlight: '未来を構築',
     description:
-      '統一 AI ゲートウェイの導入ガイド。インスタンスをデプロイし、モデルを接続して、最初の API リクエストを送信しましょう。',
-    getStarted: 'クイックスタート',
+      '必要なのは API キーと正しい API アドレスだけ。アカウントは管理者が発行します。tokenlink.one にログインしてキーを作成し、SDK やクライアントに接続しましょう。',
+    getStarted: 'はじめに',
     browseTitle: '必要なガイドを見つける',
-    browseDescription: '初めての導入から日々の運用まで。',
+    browseDescription: 'キー → アドレス → クライアントの順に。',
     allDocs: 'すべてのドキュメント',
     topics: [
-      ['インストール', 'Docker、管理パネル、クラスターと環境設定。'],
-      ['ユーザーガイド', 'チャネル、トークン、モデルを管理。'],
-      ['API リファレンス', 'パラメーター、レスポンス、接続サンプル。'],
-      ['AI アプリの接続', 'クライアントや開発ツールとの連携。'],
-      ['Skills', 'AI コーディングエージェントで TokenLink を活用。'],
-      ['ヘルプとサポート', 'よくある質問、問題の解決、コミュニティ。'],
+      ['はじめに', '管理者発行のアカウントでログインし、API キーを作成。'],
+      ['API アドレス（必読）', 'OpenAI 互換：https://tokenlink.one/v1 · Anthropic / Claude Code：https://tokenlink.one'],
+      ['最初のリクエスト', 'curl と OpenAI SDK のサンプル。'],
+      ['クライアント接続', 'OpenCode、Cherry Studio、CC Switch、Claude Code、Cursor など。'],
+      ['よくあるエラー', '401/403、/v1 の過不足、モデル、ストリーミング。'],
+      ['運用 / 管理者', 'デプロイ、チャネル、課金、システム設定（管理者向け）。'],
     ],
   },
 };
 
 const topicRoutes = [
-  { path: 'docs/installation', icon: Boxes },
-  { path: 'docs/guide/home', icon: Layers3 },
-  { path: 'docs/api', icon: Code2 },
+  { path: 'docs', icon: KeyRound },
+  { path: 'docs/user/api-address', icon: Link2 },
+  { path: 'docs/user/first-call', icon: Code2 },
   { path: 'docs/apps', icon: Sparkles },
-  { path: 'docs/skills', icon: Puzzle },
-  { path: 'docs/support', icon: Headphones },
+  { path: 'docs/user/errors', icon: Headphones },
+  { path: 'docs/ops', icon: Wrench },
 ];
 
 export async function generateMetadata({
@@ -246,31 +229,6 @@ export default async function Page({
             </Link>
           ))}
         </div>
-        {lang === 'zh' && (
-          <div className="from-brand/8 to-fd-background mt-4 flex flex-wrap items-center justify-between gap-5 rounded-2xl border bg-gradient-to-r p-6">
-            <div className="flex items-start gap-4">
-              <Blocks className="text-brand mt-1 size-6 shrink-0" aria-hidden />
-              <div>
-                <h3 className="font-semibold">用任务插件，扩展更多模型能力</h3>
-                <p className="text-fd-muted-foreground mt-2 text-sm leading-6">
-                  浏览图片、视频与音乐生成插件，查看安装指南与开发文档。
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm font-medium">
-              <Link
-                href="/zh/plugins"
-                className="text-brand inline-flex items-center gap-2"
-              >
-                浏览插件市场
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <Link href="/zh/docs/plugins" className="hover:text-brand">
-                插件文档
-              </Link>
-            </div>
-          </div>
-        )}
       </section>
 
     </div>

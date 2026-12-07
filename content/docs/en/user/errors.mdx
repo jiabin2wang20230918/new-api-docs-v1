@@ -1,0 +1,32 @@
+---
+title: Common errors
+description: Troubleshooting TokenLink integrations — 401/403, missing or extra /v1 in the base URL, model not allowed, insufficient quota, streaming issues.
+---
+
+## Check these three first
+
+1. **Base URL**: OpenAI-compatible = `https://tokenlink.one/v1`; Anthropic / Claude Code = `https://tokenlink.one` (no `/v1`). See [API addresses](/en/docs/user/api-address).
+2. **API key**: copied in full, no extra spaces, and enabled.
+3. **Model name**: exactly as shown in the console (case-sensitive) and allowed for your key / group.
+
+## Error reference
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| **Timeout, HTML response, `Unexpected token <`, JSON parse error** | OpenAI-compatible client **missing `/v1`** — the request hit the console web page | Use `https://tokenlink.one/v1` |
+| **404 / `/v1/v1/...`** | Anthropic client (Claude Code etc.) with an **extra `/v1`**, or `/chat/completions` included in the base URL | Anthropic: `https://tokenlink.one`; never include endpoint paths |
+| **401 Unauthorized / invalid token** | Wrong, truncated or deleted key; wrong header | Re-copy the key; OpenAI protocol uses `Authorization: Bearer sk-...`, Anthropic uses `x-api-key` |
+| **403 Forbidden** | Key disabled or expired, insufficient quota, IP not allowed, account disabled | Check key status and quota in the console; contact the admin |
+| **Model not found / no available channel / model not allowed** | Misspelled model; key has a model restriction; your group lacks the model | Copy the model name from the marketplace; check the key's model limit; ask the admin |
+| **Insufficient quota** | Account or key quota used up | See [Quota & usage](/en/docs/user/quota-usage); contact the admin |
+| **429 Too Many Requests** | Too many requests or upstream rate limiting | Reduce concurrency and retry later |
+| **Streaming hangs, arrives all at once, or cuts off** | A client or local proxy buffers SSE; client doesn't support the model's stream format | Test with `stream` off first; check local proxies; update the client |
+
+## Self-check
+
+```bash
+# Should return a JSON model list; HTML means the address is wrong
+curl -s https://tokenlink.one/v1/models -H "Authorization: Bearer $TOKENLINK_API_KEY" | head -c 300
+```
+
+Still stuck? Send the request time, client name, base URL (**never** the full key) and the error message to the admin who issued your account.

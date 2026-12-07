@@ -1,12 +1,59 @@
 ---
 title: Claude Code
-description: Claude Code configuration guide — use Anthropic's terminal-based coding agent with New API. Supports code understanding, multi-file editing, and IDE integration.
+description: Claude Code configuration guide — use Anthropic's terminal-based coding agent with TokenLink — ANTHROPIC_BASE_URL=https://tokenlink.one (no /v1). Supports code understanding, multi-file editing, and IDE integration.
 ---
 
 <Callout type="info" title="Project Introduction">
   Unleash Claude's raw power directly in your terminal. Search million-line codebases instantly. Turn hours-long workflows into a single command. Your tools. Your workflow. Your codebase, evolving at thought speed.
 
   - Official Homepage: [https://www.anthropic.com/claude-code](https://www.anthropic.com/claude-code)
+</Callout>
+
+## Using TokenLink (read this first)
+
+<Callout type="warn" title="No /v1 for Claude Code">
+  Claude Code uses the Anthropic protocol. Set the base URL to **`https://tokenlink.one`** with **no** `/v1` — Claude Code appends `/v1/messages` itself, so an extra `/v1` becomes `/v1/v1/messages`.
+</Callout>
+
+| Environment variable | Value |
+| --- | --- |
+| `ANTHROPIC_BASE_URL` | `https://tokenlink.one` |
+| `ANTHROPIC_AUTH_TOKEN` | Your TokenLink API key (`sk-…`) |
+
+**macOS / Linux (bash / zsh):**
+
+```bash
+export ANTHROPIC_BASE_URL="https://tokenlink.one"
+export ANTHROPIC_AUTH_TOKEN="sk-..."   # your key
+claude
+```
+
+Add the two `export` lines to `~/.bashrc` or `~/.zshrc` to make them permanent.
+
+**Windows (PowerShell, persistent for the current user; reopen the terminal afterwards):**
+
+```powershell
+[Environment]::SetEnvironmentVariable('ANTHROPIC_BASE_URL', 'https://tokenlink.one', 'User')
+[Environment]::SetEnvironmentVariable('ANTHROPIC_AUTH_TOKEN', 'sk-...', 'User')
+```
+
+**Or in Claude Code's settings file** `~/.claude/settings.json`:
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://tokenlink.one",
+    "ANTHROPIC_AUTH_TOKEN": "sk-..."
+  }
+}
+```
+
+You can also import the settings from the console with [CC Switch](/en/docs/apps/cc-switch).
+
+After launching, use `/model` to pick a model; available models are shown in the TokenLink console. If something fails, see [Common errors](/en/docs/user/errors).
+
+<Callout type="info" title="About the one-click scripts below">
+  The one-click setup scripts in the platform guides below come from the upstream New API docs. If you use them, enter `https://tokenlink.one` (no `/v1`) as the address and your TokenLink key; setting the variables manually as shown above is recommended.
 </Callout>
 
 ## Demo

@@ -1,0 +1,9 @@
+{
+  "title": "運用 / 管理者",
+  "description": "デプロイ、チャネル、課金、システム設定、管理 API（管理者向け）",
+  "icon": "Wrench",
+  "root": true,
+  "pages": [
+    "index"
+  ]
+}

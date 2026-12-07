@@ -1,0 +1,103 @@
+---
+title: 运维 / 管理员文档
+description: 面向 TokenLink 管理员与运维人员：部署实例、配置渠道与模型、计费、系统设置与管理 API。普通 API Key 用户无需阅读本部分。
+---
+
+import { Blocks, BookOpen, Boxes, Code2, Container, Headphones, KeyRound, Network, Puzzle, Settings, Users } from 'lucide-react';
+
+<Callout type="info" title="这是管理员文档">
+  只拿到了 API Key、想在客户端里调用模型？请回到[用户文档：快速上手](/zh/docs)。本部分面向部署和运营 TokenLink 实例的管理员。
+</Callout>
+
+TokenLink 基于开源项目 [New API](https://github.com/QuantumNous/new-api) 构建（fork 自 New API）。以下部署、渠道、计费、系统设置与管理 API 文档沿用上游 New API 文档，界面中出现的「New API」技术标识（镜像名、配置项、仓库名等）保持不变。
+
+## 管理员路径
+
+<Cards className="sm:grid-cols-3">
+  <Card
+    icon={<Boxes />}
+    title="1. 部署实例"
+    description="Docker、面板或集群部署。"
+    href="/zh/docs/installation"
+  />
+  <Card
+    icon={<Network />}
+    title="2. 配置模型渠道"
+    description="添加上游服务商，配置密钥与可用模型。"
+    href="/zh/docs/guide/feature-guide/admin/channel"
+  />
+  <Card
+    icon={<Users />}
+    title="3. 开通用户与密钥"
+    description="本站关闭公开注册，由管理员创建账号并发放额度。"
+    href="/zh/docs/guide/feature-guide/admin/user"
+  />
+</Cards>
+
+## 部署方式
+
+<Cards>
+  <Card
+    icon={<Boxes />}
+    title="Docker Compose 部署"
+    description="编排应用、MySQL 与 Redis 等服务。"
+    href="/zh/docs/installation/deployment-methods/docker-compose-installation"
+  />
+  <Card
+    icon={<Container />}
+    title="Docker 单容器部署"
+    description="使用 Docker 镜像快速启动，适合体验与小规模使用。"
+    href="/zh/docs/installation/deployment-methods/docker-installation"
+  />
+</Cards>
+
+需要图形化面板、集群、环境变量或本地开发？查看[全部部署方式](/zh/docs/installation)。
+
+## 管理模块
+
+<Cards>
+  <Card
+    icon={<BookOpen />}
+    title="功能指南（管理员）"
+    description="渠道、模型、用户、兑换码、订阅、计费表达式、任务插件等。"
+    href="/zh/docs/guide/feature-guide"
+  />
+  <Card
+    icon={<Settings />}
+    title="系统设置"
+    description="鉴权、计费、内容、模型、运营、请求策略、安全与站点设置。"
+    href="/zh/docs/guide/feature-guide/system-settings"
+  />
+  <Card
+    icon={<Code2 />}
+    title="API 参考（高级 / 附录）"
+    description="管理 API 与全量模型接口目录。"
+    href="/zh/docs/api"
+  />
+  <Card
+    icon={<Puzzle />}
+    title="Skills"
+    description="在 AI 编程助手中使用和管理实例（含 newapi-admin）。"
+    href="/zh/docs/skills"
+  />
+  <Card
+    icon={<Blocks />}
+    title="任务插件"
+    description="安装与开发图片、视频、音乐生成插件。"
+    href="/zh/docs/plugins"
+  />
+  <Card
+    icon={<Headphones />}
+    title="帮助支持（上游社区）"
+    description="上游 New API 的常见问题、社区与问题反馈。"
+    href="/zh/docs/support"
+  />
+  <Card
+    icon={<KeyRound />}
+    title="合规与使用政策"
+    description="可接受使用政策。"
+    href="/zh/docs/legal/acceptable-use"
+  />
+</Cards>
+
+上游项目信息：[New API 官网（newapi.ai）](https://www.newapi.ai/) · [GitHub](https://github.com/QuantumNous/new-api)。

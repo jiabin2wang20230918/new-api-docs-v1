@@ -1,0 +1,70 @@
+---
+title: OpenCode
+description: Use TokenLink in OpenCode — OpenAI-compatible provider (@ai-sdk/openai-compatible), Base URL https://tokenlink.one/v1, your API key and a model ID.
+---
+
+[OpenCode](https://opencode.ai) is an open-source terminal AI coding agent. Add TokenLink as an **OpenAI-compatible** provider.
+
+<Callout type="warn" title="Base URL must be exactly https://tokenlink.one/v1">
+  - Do **not** drop `/v1` (`https://tokenlink.one` hits the console web page and looks like a timeout).
+  - Do **not** append `/chat/completions` — OpenCode adds the endpoint path itself.
+</Callout>
+
+## What you need
+
+| Item | Value |
+| --- | --- |
+| Provider type | OpenAI-compatible (`@ai-sdk/openai-compatible`) |
+| Base URL | `https://tokenlink.one/v1` |
+| API key | Your TokenLink key (`sk-…`) — see [Create & manage API keys](/en/docs/user/api-keys) |
+| Model ID | Copied from the console's model marketplace, exactly as shown |
+
+## Setup
+
+1. Install OpenCode (see the [OpenCode docs](https://opencode.ai/docs)).
+2. Put your key in an environment variable instead of the config file:
+
+   ```bash
+   export TOKENLINK_API_KEY="sk-..."
+   ```
+
+3. Edit the OpenCode config — global `~/.config/opencode/opencode.json` or `opencode.json` in your project root:
+
+   ```json
+   {
+     "$schema": "https://opencode.ai/config.json",
+     "provider": {
+       "tokenlink": {
+         "npm": "@ai-sdk/openai-compatible",
+         "name": "TokenLink",
+         "options": {
+           "baseURL": "https://tokenlink.one/v1",
+           "apiKey": "{env:TOKENLINK_API_KEY}"
+         },
+         "models": {
+           "<model-id>": { "name": "<display name>" }
+         }
+       }
+     }
+   }
+   ```
+
+   - Replace `<model-id>` with the model name copied from the console; add more entries under `models` as needed.
+   - Keep `baseURL` as `https://tokenlink.one/v1`, without `/chat/completions`.
+
+4. Run `opencode`, pick a model under **TokenLink** with `/models`, and send a test message.
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| Timeout, HTML response, parse error | `baseURL` is missing `/v1` — use `https://tokenlink.one/v1` |
+| 404 | `baseURL` ends with `/chat/completions` — remove it |
+| 401 | Make sure `TOKENLINK_API_KEY` is set in the shell that starts OpenCode |
+| Model not found | Model ID differs from the console, or your key isn't allowed to use it |
+
+See also [Common errors](/en/docs/user/errors).
+
+<Callout type="info" title="OpenCode, OpenBot and AQBot are different products">
+  If someone says "openbot", they usually mean OpenCode. See [OpenBot (optional)](/en/docs/apps/openbot) for the differences.
+</Callout>

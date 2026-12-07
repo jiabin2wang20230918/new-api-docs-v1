@@ -1,0 +1,21 @@
+{
+  "title": "快速上手",
+  "description": "持 Key 用户：登录、API 密钥、API 地址与客户端接入",
+  "icon": "Rocket",
+  "root": true,
+  "pages": [
+    "---开始使用---",
+    "../index",
+    "account",
+    "api-keys",
+    "api-address",
+    "first-call",
+    "quota-usage",
+    "...../apps",
+    "---排错---",
+    "errors",
+    "---更多---",
+    "../guide/feature-guide/user",
+    "admin-docs"
+  ]
+}

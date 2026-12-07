@@ -1,0 +1,35 @@
+---
+title: Create & manage API keys
+description: Create, copy, enable / disable TokenLink API keys and optionally limit quota, models and expiry.
+---
+
+An API key (also called a "token" in the UI) starts with `sk-` and is the credential your programs and clients use to call models.
+
+## Create a key
+
+1. Sign in at [https://tokenlink.one](https://tokenlink.one).
+2. Open **API Keys** in the sidebar.
+3. Click **Create API key**, enter a name, keep the defaults.
+4. Save, then click the copy button next to the key.
+
+<Callout type="warn" title="Keep your key secret">
+  Anyone with the key can spend your quota. Never paste it into chats, screenshots or public repositories. If it leaks, disable or delete it immediately and create a new one.
+</Callout>
+
+## Common actions
+
+| Action | Notes |
+| --- | --- |
+| Enable / disable | Pause a key without deleting it. A disabled key returns 401 / 403. |
+| Quota limit | Cap how much quota this key may use; otherwise usage comes from your account balance. |
+| Expiry | The key stops working after the expiry time. |
+| Model limit | Only allow certain models; other models return an error. |
+| IP limit | Only allow requests from listed IPs. |
+| One-click import | The key's action menu can import into clients such as [CC Switch](/en/docs/apps/cc-switch) (options depend on the console). |
+
+## Next
+
+- Put the key in your client together with the **right API address**: OpenAI-compatible `https://tokenlink.one/v1`, Anthropic-compatible `https://tokenlink.one`. See [API addresses](/en/docs/user/api-address).
+- Verify with [curl / OpenAI SDK](/en/docs/user/first-call).
+
+Field-by-field details: [Console in detail: API keys](/en/docs/guide/feature-guide/user/token).

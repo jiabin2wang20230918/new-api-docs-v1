@@ -1,0 +1,9 @@
+{
+  "title": "运维 / 管理员",
+  "description": "部署、渠道、计费、系统设置与管理 API（管理员使用）",
+  "icon": "Wrench",
+  "root": true,
+  "pages": [
+    "index"
+  ]
+}

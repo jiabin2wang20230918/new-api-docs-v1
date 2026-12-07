@@ -1,0 +1,24 @@
+---
+title: OpenBot（可选）与 OpenCode / AQBot 的区别
+description: OpenBot、OpenCode、AQBot 是三个不同的产品。本页说明区别，以及在 OpenBot 中使用 TokenLink 的通用填法。
+---
+
+口头说「openbot」时，常常指的其实是 **OpenCode**。这三个名字很像，但不是同一个产品：
+
+| 名称 | 是什么 | TokenLink 文档 |
+| --- | --- | --- |
+| **OpenCode** | 开源的终端 AI 编程助手 | [OpenCode 接入指南](/zh/docs/apps/opencode)（推荐） |
+| **OpenBot** | 本地优先的桌面「多 Agent 工作台」（openbot.run） | 本页（可选） |
+| **AQBot** | 本地优先的桌面 AI 工作台，支持 `aqbot://` 一键导入 | [AQBot 接入指南](/zh/docs/apps/aqbot) |
+
+## 在 OpenBot 中使用 TokenLink（可选）
+
+OpenBot 不是 TokenLink 的重点支持客户端。若你的 OpenBot 版本提供「自定义 OpenAI 兼容端点 / Custom endpoint」，按通用的 OpenAI 兼容方式填写：
+
+| 字段 | 值 |
+| --- | --- |
+| Base URL / Endpoint | `https://tokenlink.one/v1` |
+| API Key | 你的 TokenLink 密钥（`sk-` 开头） |
+| Model | 从 TokenLink 控制台复制的模型名称 |
+
+具体界面位置以 OpenBot 官方文档为准。推荐优先使用 [OpenCode](/zh/docs/apps/opencode)、[Cherry Studio](/zh/docs/apps/cherry-studio)、[CC Switch](/zh/docs/apps/cc-switch)、[Claude Code](/zh/docs/apps/claude-code) 或 [Cursor](/zh/docs/apps/cursor)。

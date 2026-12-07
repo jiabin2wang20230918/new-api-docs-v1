@@ -24,10 +24,10 @@ import { getLocalePath } from '@/lib/i18n';
 // Navigation items configuration
 const NAV_ITEMS = [
   { key: 'start', icon: Rocket, path: '' },
-  { key: 'install', icon: Download, path: '/installation' },
-  { key: 'support', icon: HelpCircle, path: '/support' },
-  { key: 'api', icon: BookOpen, path: '/api' },
+  { key: 'api', icon: BookOpen, path: '/user/api-address' },
+  { key: 'support', icon: HelpCircle, path: '/user/errors' },
   { key: 'apps', icon: Sparkles, path: '/apps' },
+  { key: 'install', icon: Download, path: '/ops' },
 ] as const;
 
 // Internationalization text
@@ -41,52 +41,52 @@ const i18nText: Record<
     skills: { text: 'Skills', desc: '' },
     start: {
       text: 'Getting Started',
-      desc: 'Learn how to deploy and configure TokenLink.',
+      desc: 'API key + the right API address — start here.',
     },
     install: {
-      text: 'Installation',
-      desc: 'Various deployment methods and installation guides.',
+      text: 'Ops / Admin',
+      desc: 'Deployment and administration (for operators).',
     },
-    support: { text: 'Help & Support', desc: 'FAQ and community support.' },
+    support: { text: 'Common errors', desc: '401/403, /v1 mistakes, models, streaming.' },
     api: {
-      text: 'API Reference',
-      desc: 'Complete API documentation and reference.',
+      text: 'API Addresses',
+      desc: 'OpenAI-compatible /v1 vs Anthropic (no /v1).',
     },
     apps: {
-      text: 'AI Applications',
-      desc: 'Integration guides for AI applications.',
+      text: 'Clients',
+      desc: 'OpenCode, Cherry Studio, CC Switch, Claude Code, Cursor.',
     },
   },
   zh: {
     title: { text: '文档', desc: '' },
     apiDocs: { text: 'Apifox 操练场', desc: '' },
     skills: { text: 'Skills', desc: '' },
-    start: { text: '快速开始', desc: '学习如何部署和配置 TokenLink。' },
-    install: { text: '部署安装', desc: '多种部署方式和安装指南。' },
-    support: { text: '帮助支持', desc: '常见问题和社区支持。' },
-    api: { text: 'API 参考', desc: '完整的 API 文档和参考指南。' },
-    apps: { text: 'AI 应用', desc: 'AI 应用集成指南。' },
+    start: { text: '快速上手', desc: 'API Key + 正确的 API 地址，从这里开始。' },
+    install: { text: '运维 / 管理员', desc: '部署与管理（管理员使用）。' },
+    support: { text: '常见错误', desc: '401/403、/v1 填错、模型与流式问题。' },
+    api: { text: 'API 地址', desc: 'OpenAI 兼容加 /v1，Anthropic 不加 /v1。' },
+    apps: { text: '客户端接入', desc: 'OpenCode、Cherry Studio、CC Switch、Claude Code、Cursor。' },
   },
   ja: {
     title: { text: 'ドキュメント', desc: '' },
     apiDocs: { text: 'Apifox プレイグラウンド', desc: '' },
     skills: { text: 'Skills', desc: '' },
-    start: { text: 'はじめに', desc: 'TokenLink のデプロイと設定方法を学ぶ。' },
+    start: { text: 'はじめに', desc: 'API キーと正しい API アドレスから始めましょう。' },
     install: {
-      text: 'インストール',
-      desc: '様々なデプロイ方法とインストールガイド。',
+      text: '運用 / 管理者',
+      desc: 'デプロイと管理（管理者向け）。',
     },
     support: {
-      text: 'ヘルプ＆サポート',
-      desc: 'よくある質問とコミュニティサポート。',
+      text: 'よくあるエラー',
+      desc: '401/403、/v1 の過不足、モデル、ストリーミング。',
     },
     api: {
-      text: 'API リファレンス',
-      desc: '完全な API ドキュメントとリファレンス。',
+      text: 'API アドレス',
+      desc: 'OpenAI 互換は /v1、Anthropic は /v1 なし。',
     },
     apps: {
-      text: 'AI アプリケーション',
-      desc: 'AI アプリケーション統合ガイド。',
+      text: 'クライアント接続',
+      desc: 'OpenCode、Cherry Studio、CC Switch、Claude Code、Cursor。',
     },
   },
 };

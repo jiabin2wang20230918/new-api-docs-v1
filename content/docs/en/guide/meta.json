@@ -1,11 +1,10 @@
 {
-  "title": "User Guide",
-  "description": "Quick Start and Basic Usage Tutorial",
+  "title": "Features & Console (Admin)",
+  "description": "Console features, admin guide and system settings",
   "icon": "BookOpen",
   "root": true,
   "pages": [
     "---Introduction---",
-    "../index",
     "wiki/basic-concepts/project-introduction",
     "wiki/basic-concepts/features-introduction",
     "wiki/basic-concepts/technical-architecture",
@@ -14,7 +13,6 @@
     "wiki/changelog",
     "---Feature Guide---",
     "feature-guide/index",
-    "feature-guide/user",
     "feature-guide/admin",
     "feature-guide/system-settings"
   ]

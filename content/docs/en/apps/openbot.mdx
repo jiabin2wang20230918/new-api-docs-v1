@@ -1,0 +1,24 @@
+---
+title: OpenBot (optional) vs OpenCode vs AQBot
+description: OpenBot, OpenCode and AQBot are three different products. This page explains the difference and the generic settings for using TokenLink in OpenBot.
+---
+
+When people say "openbot" they often mean **OpenCode**. The names are similar, but these are different products:
+
+| Name | What it is | TokenLink docs |
+| --- | --- | --- |
+| **OpenCode** | Open-source terminal AI coding agent | [OpenCode guide](/en/docs/apps/opencode) (recommended) |
+| **OpenBot** | Local-first desktop "multi-agent workbench" (openbot.run) | This page (optional) |
+| **AQBot** | Local-first desktop AI workbench with `aqbot://` one-click import | [AQBot guide](/en/docs/apps/aqbot) |
+
+## Using TokenLink in OpenBot (optional)
+
+OpenBot is not a primary supported client. If your OpenBot version offers a custom OpenAI-compatible endpoint, use the generic OpenAI-compatible settings:
+
+| Field | Value |
+| --- | --- |
+| Base URL / Endpoint | `https://tokenlink.one/v1` |
+| API key | Your TokenLink key (`sk-…`) |
+| Model | A model name copied from the TokenLink console |
+
+Exact UI locations follow OpenBot's own documentation. We recommend [OpenCode](/en/docs/apps/opencode), [Cherry Studio](/en/docs/apps/cherry-studio), [CC Switch](/en/docs/apps/cc-switch), [Claude Code](/en/docs/apps/claude-code) or [Cursor](/en/docs/apps/cursor).

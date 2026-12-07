@@ -1,0 +1,70 @@
+---
+title: OpenCode
+description: 在 OpenCode 中接入 TokenLink：Provider 使用 OpenAI 兼容（@ai-sdk/openai-compatible），Base URL 填 https://tokenlink.one/v1，填入 API Key 和模型 ID。
+---
+
+[OpenCode](https://opencode.ai) 是开源的终端 AI 编程助手。通过「OpenAI 兼容」Provider 即可使用 TokenLink 的模型。
+
+<Callout type="warn" title="Base URL 必须是 https://tokenlink.one/v1">
+  - **不要**省略 `/v1`（写成 `https://tokenlink.one` 会请求到控制台网页，表现为超时或报错）。
+  - **不要**在末尾追加 `/chat/completions`，OpenCode 会自己拼接接口路径。
+</Callout>
+
+## 需要准备
+
+| 项目 | 值 |
+| --- | --- |
+| Provider 类型 | OpenAI 兼容（`@ai-sdk/openai-compatible`） |
+| Base URL | `https://tokenlink.one/v1` |
+| API Key | 你的 TokenLink 密钥（`sk-` 开头），见[创建与管理 API 密钥](/zh/docs/user/api-keys) |
+| 模型 ID | 从控制台模型广场复制，与控制台显示完全一致 |
+
+## 配置步骤
+
+1. 安装 OpenCode（见 [OpenCode 官方文档](https://opencode.ai/docs)）。
+2. 把密钥放到环境变量中（避免写进配置文件）：
+
+   ```bash
+   export TOKENLINK_API_KEY="sk-..."
+   ```
+
+3. 编辑 OpenCode 配置文件：全局配置 `~/.config/opencode/opencode.json`，或项目根目录的 `opencode.json`：
+
+   ```json
+   {
+     "$schema": "https://opencode.ai/config.json",
+     "provider": {
+       "tokenlink": {
+         "npm": "@ai-sdk/openai-compatible",
+         "name": "TokenLink",
+         "options": {
+           "baseURL": "https://tokenlink.one/v1",
+           "apiKey": "{env:TOKENLINK_API_KEY}"
+         },
+         "models": {
+           "<模型ID>": { "name": "<显示名称>" }
+         }
+       }
+     }
+   }
+   ```
+
+   - 把 `<模型ID>` 替换为控制台中复制的模型名称；需要多个模型时在 `models` 中继续添加。
+   - `baseURL` 保持 `https://tokenlink.one/v1`，不带 `/chat/completions`。
+
+4. 启动 `opencode`，用 `/models` 选择 **TokenLink** 下的模型，发送一条消息测试。
+
+## 排错
+
+| 现象 | 处理 |
+| --- | --- |
+| 超时、返回 HTML、无法解析响应 | `baseURL` 少了 `/v1`，改为 `https://tokenlink.one/v1` |
+| 404 | `baseURL` 末尾多了 `/chat/completions`，删掉 |
+| 401 | 检查环境变量 `TOKENLINK_API_KEY` 是否在启动 OpenCode 的终端中生效 |
+| 模型不存在 | 模型 ID 与控制台不一致，或密钥无该模型权限 |
+
+更多见[常见错误](/zh/docs/user/errors)。
+
+<Callout type="info" title="OpenCode、OpenBot、AQBot 不是同一个产品">
+  说「openbot」时通常指的是 OpenCode；三者的区别见 [OpenBot（可选）](/zh/docs/apps/openbot)。
+</Callout>

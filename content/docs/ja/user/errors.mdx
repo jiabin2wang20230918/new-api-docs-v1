@@ -1,0 +1,19 @@
+---
+title: よくあるエラー
+description: TokenLink 接続時のトラブルシューティング：401/403、/v1 の過不足、モデル不可、クォータ不足、ストリーミング。
+---
+
+| 症状 | 主な原因 | 対処 |
+| --- | --- | --- |
+| **タイムアウト、HTML が返る、JSON 解析エラー** | OpenAI 互換クライアントで **`/v1` が抜けている** | `https://tokenlink.one/v1` に修正 |
+| **404 / `/v1/v1/...`** | Anthropic クライアントに **余分な `/v1`**、または Base URL に `/chat/completions` を含めた | Anthropic は `https://tokenlink.one`、パスは含めない |
+| **401** | キーの誤り・欠け・削除、ヘッダー誤り | キーを再コピー。OpenAI は `Authorization: Bearer`、Anthropic は `x-api-key` |
+| **403** | キーの無効化・期限切れ、クォータ不足、IP 制限 | コンソールで確認し管理者に連絡 |
+| **モデルが見つからない / 許可されていない** | モデル名の誤り、キーのモデル制限、グループに未開放 | コンソールからモデル名をコピー、管理者に確認 |
+| **429** | リクエスト過多、上流のレート制限 | 並列数を下げて再試行 |
+| **ストリーミングが止まる・まとめて返る** | クライアントやプロキシが SSE をバッファ | まず `stream` を無効にして確認、プロキシを確認 |
+
+```bash
+# JSON のモデル一覧が返れば OK。HTML ならアドレスが誤り
+curl -s https://tokenlink.one/v1/models -H "Authorization: Bearer $TOKENLINK_API_KEY" | head -c 300
+```

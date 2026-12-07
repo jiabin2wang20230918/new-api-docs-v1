@@ -1,95 +1,60 @@
 ---
-title: Quick Start
-description: Deploy New API, configure model channels and tokens, and make your first AI API call.
+title: Welcome to TokenLink
+description: TokenLink is a unified AI API gateway. All you need is an account issued by your admin, an API key and the correct API address.
 ---
 
-import { BookOpen, Bot, Boxes, Code2, Container, Handshake, Headphones, KeyRound, Network, Puzzle } from 'lucide-react';
+import { AlertTriangle, Bot, Code2, KeyRound, Link2, LogIn, Terminal, Wallet } from 'lucide-react';
 
-New API is an open-source AI gateway and model API management system. Follow these steps to go from deployment to application integration.
+TokenLink is a unified AI API gateway. To use it you **only need two things**:
 
-For use cases, model routing, access controls and deployment requirements, read the [open-source AI gateway overview](https://www.newapi.ai/en/ai-gateway) ([China site](https://www.newapi.pro/en/ai-gateway)).
+1. An **API key** (starts with `sk-`, created in the console)
+2. The **correct API address** — OpenAI-compatible and Anthropic-compatible clients use **different** base URLs (see below)
 
-## Start using New API
+<Callout type="warn" title="No self sign-up">
+  Public registration on TokenLink is closed. Accounts are issued by the administrator. Once you have one, sign in at [https://tokenlink.one](https://tokenlink.one). See [Sign-in & account](/en/docs/user/account).
+</Callout>
+
+## API address cheat sheet (must read)
+
+| Use | Base URL to enter |
+| --- | --- |
+| OpenAI-compatible: OpenAI SDK, Chat Completions, Responses, OpenCode, Cherry Studio, Cursor, Codex and most clients | `https://tokenlink.one/v1` |
+| Anthropic-compatible: Claude Code, Anthropic SDK, Messages | `https://tokenlink.one` (**no** `/v1`) |
+
+If an OpenAI-compatible client is missing `/v1`, requests hit the console web page (HTML) and usually show up as timeouts or parse errors. Details: [API addresses](/en/docs/user/api-address).
+
+## Three steps
 
 <Cards className="sm:grid-cols-3">
-  <Card
-    icon={<Boxes />}
-    title="1. Deploy your instance"
-    description="Start New API with Docker, a management panel, or a cluster."
-    href="/en/docs/installation"
-  />
-  <Card
-    icon={<Network />}
-    title="2. Configure a channel"
-    description="Add a model provider, credentials, and available models."
-    href="/en/docs/guide/console/channel-management"
-  />
-  <Card
-    icon={<KeyRound />}
-    title="3. Create an API token"
-    description="Create a token for your application and call the unified AI API."
-    href="/en/docs/guide/console/api-token"
-  />
+  <Card icon={<LogIn />} title="1. Sign in" description="Use the account your admin issued at tokenlink.one." href="/en/docs/user/account" />
+  <Card icon={<KeyRound />} title="2. Create an API key" description="Create and copy a key on the API Keys page." href="/en/docs/user/api-keys" />
+  <Card icon={<Link2 />} title="3. Use the right address" description="OpenAI-compatible: /v1. Anthropic-compatible: no /v1." href="/en/docs/user/api-address" />
 </Cards>
 
-## Choose a deployment method
+## Connect your tools
 
 <Cards>
-  <Card
-    icon={<Boxes />}
-    title="Docker Compose"
-    description="Run New API alongside services such as MySQL and Redis."
-    href="/en/docs/installation/deployment-methods/docker-compose-installation"
-  />
-  <Card
-    icon={<Container />}
-    title="Docker single container"
-    description="Get started with a Docker image for evaluation or small deployments."
-    href="/en/docs/installation/deployment-methods/docker-installation"
-  />
+  <Card icon={<Code2 />} title="First call (curl / OpenAI SDK)" description="Copy-paste minimal examples." href="/en/docs/user/first-call" />
+  <Card icon={<Terminal />} title="OpenCode" description="OpenAI-compatible provider, Base URL https://tokenlink.one/v1." href="/en/docs/apps/opencode" />
+  <Card icon={<Terminal />} title="Claude Code" description="ANTHROPIC_BASE_URL = https://tokenlink.one (no /v1)." href="/en/docs/apps/claude-code" />
+  <Card icon={<Bot />} title="Cherry Studio" description="Desktop AI client." href="/en/docs/apps/cherry-studio" />
+  <Card icon={<Bot />} title="CC Switch" description="One-click import of Claude Code / Codex settings from the console." href="/en/docs/apps/cc-switch" />
+  <Card icon={<Terminal />} title="Cursor" description="Override OpenAI Base URL = https://tokenlink.one/v1." href="/en/docs/apps/cursor" />
 </Cards>
 
-Need a management panel, cluster, or local development environment? See [all deployment methods](/en/docs/installation).
+More clients (Codex CLI, AQBot, OpenClaw…) and the difference between OpenBot / OpenCode / AQBot: [Clients](/en/docs/apps).
 
-## Explore the documentation
+## Usage and troubleshooting
 
 <Cards>
-  <Card
-    icon={<BookOpen />}
-    title="User guide"
-    description="Manage your instance, channels, tokens, and models."
-    href="/en/docs/guide/home"
-  />
-  <Card
-    icon={<Code2 />}
-    title="API reference"
-    description="Find request parameters, response formats, and examples."
-    href="/en/docs/api"
-  />
-  <Card
-    icon={<Bot />}
-    title="AI applications"
-    description="Connect AI clients and development tools."
-    href="/en/docs/apps"
-  />
-  <Card
-    icon={<Puzzle />}
-    title="Skills"
-    description="Use and manage New API with AI coding agents."
-    href="/en/docs/skills"
-  />
-  <Card
-    icon={<Headphones />}
-    title="Help & support"
-    description="Find answers, troubleshoot, and join the community."
-    href="/en/docs/support"
-  />
-  <Card
-    icon={<Handshake />}
-    title="Business cooperation"
-    description="Learn about collaboration and commercial services."
-    href="/en/docs/business"
-  />
+  <Card icon={<Wallet />} title="Quota & usage" description="Balance, usage logs and per-key quota." href="/en/docs/user/quota-usage" />
+  <Card icon={<AlertTriangle />} title="Common errors" description="401/403, missing or extra /v1, model not allowed, streaming." href="/en/docs/user/errors" />
 </Cards>
 
-Explore the project and ecosystem on the [New API official website (newapi.ai)](https://www.newapi.ai/) or [New API official website (newapi.pro)](https://www.newapi.pro/).
+<Callout type="info" title="Administrators / operators">
+  Deployment, channels, ratios, system settings and the management API live in [Ops / Admin docs](/en/docs/ops).
+</Callout>
+
+---
+
+TokenLink is built on the open-source project [New API](https://github.com/QuantumNous/new-api). Use of the service is subject to the [Acceptable Use Policy](/en/docs/legal/acceptable-use).

@@ -28,17 +28,17 @@ export const siteMetadata: Record<
   en: {
     title: 'TokenLink Documentation',
     description:
-      'TokenLink documentation: deploy your AI gateway, connect model providers, and call a unified API. Find installation guides, channel and token configuration, API references, and Skills.',
+      'TokenLink documentation: get an API key, use the right API address (https://tokenlink.one/v1 for OpenAI-compatible, https://tokenlink.one for Anthropic / Claude Code), and connect OpenCode, Cherry Studio, CC Switch, Claude Code and Cursor.',
   },
   zh: {
     title: 'TokenLink 文档',
     description:
-      'TokenLink 文档：从 Docker 部署、模型渠道与令牌配置，到统一 AI 接口调用、任务插件和 Skills，快速搭建和使用你的 AI 网关。',
+      'TokenLink 文档：拿到 API Key，填对 API 地址（OpenAI 兼容 https://tokenlink.one/v1，Anthropic / Claude Code 用 https://tokenlink.one），接入 OpenCode、Cherry Studio、CC Switch、Claude Code、Cursor 等客户端。',
   },
   ja: {
     title: 'TokenLink ドキュメント',
     description:
-      'TokenLink ドキュメント：AI ゲートウェイのデプロイ、AI プロバイダーの接続、統一 API の利用を解説。インストール、チャネルとトークンの設定、API リファレンス、Skills を紹介します。',
+      'TokenLink ドキュメント：API キーの取得、正しい API アドレス（OpenAI 互換は https://tokenlink.one/v1、Anthropic / Claude Code は https://tokenlink.one）、OpenCode・Cherry Studio・CC Switch・Claude Code・Cursor の設定。',
   },
 };
 

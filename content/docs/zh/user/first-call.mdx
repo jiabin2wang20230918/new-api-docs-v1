@@ -1,0 +1,73 @@
+---
+title: 第一次调用（curl / OpenAI SDK）
+description: 用 curl 或 OpenAI SDK 向 TokenLink 发送第一个请求，Base URL 为 https://tokenlink.one/v1，模型名称从控制台复制。
+---
+
+准备：
+
+1. 一个 API 密钥（`sk-` 开头），见[创建与管理 API 密钥](/zh/docs/user/api-keys)。
+2. 一个可用的模型名称：在控制台模型广场点击模型名旁的复制按钮，或用下面的命令列出。
+
+```bash
+export TOKENLINK_API_KEY="sk-..."   # 替换为你的密钥
+```
+
+## 列出可用模型
+
+```bash
+curl https://tokenlink.one/v1/models \
+  -H "Authorization: Bearer $TOKENLINK_API_KEY"
+```
+
+## curl
+
+```bash
+curl https://tokenlink.one/v1/chat/completions \
+  -H "Authorization: Bearer $TOKENLINK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "<模型名称>",
+    "messages": [{"role": "user", "content": "用一句话介绍你自己"}]
+  }'
+```
+
+## OpenAI SDK（Python）
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://tokenlink.one/v1",
+    api_key=os.environ["TOKENLINK_API_KEY"],
+)
+
+resp = client.chat.completions.create(
+    model="<模型名称>",
+    messages=[{"role": "user", "content": "用一句话介绍你自己"}],
+)
+print(resp.choices[0].message.content)
+```
+
+## OpenAI SDK（Node.js）
+
+```js
+import OpenAI from 'openai';
+
+const client = new OpenAI({
+  baseURL: 'https://tokenlink.one/v1',
+  apiKey: process.env.TOKENLINK_API_KEY,
+});
+
+const resp = await client.chat.completions.create({
+  model: '<模型名称>',
+  messages: [{ role: 'user', content: '用一句话介绍你自己' }],
+});
+console.log(resp.choices[0].message.content);
+```
+
+## 成功之后
+
+- 在控制台「使用日志」中可以看到这次请求和扣费，见[额度与用量](/zh/docs/user/quota-usage)。
+- 失败时对照[常见错误](/zh/docs/user/errors)排查，重点检查 `/v1` 和模型名称。
+- Anthropic / Claude 协议的调用示例见 [API 地址怎么填](/zh/docs/user/api-address)。

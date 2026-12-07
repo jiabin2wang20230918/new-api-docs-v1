@@ -1,0 +1,14 @@
+---
+title: Cursor
+description: Cursor で TokenLink を使う：OpenAI API Key にキーを入力し、Override OpenAI Base URL = https://tokenlink.one/v1 を有効化。
+---
+
+1. Cursor の **Settings → Models** を開きます。
+2. **OpenAI API Key** に TokenLink のキー（`sk-…`）を入力します。
+3. **Override OpenAI Base URL** を有効にし、`https://tokenlink.one/v1` を入力します（`/v1` 必須、`/chat/completions` は付けない）。
+4. **Add model** でコンソールからコピーしたモデル名を追加して有効化します。
+5. **Verify** で確認し、チャットでモデルを選んでテストします。
+
+<Callout type="info">
+  Tab 補完など一部の Cursor 機能は Cursor 独自モデルのみを使用し、カスタム Base URL を経由しない場合があります。
+</Callout>

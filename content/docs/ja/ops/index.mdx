@@ -1,0 +1,28 @@
+---
+title: 運用 / 管理者ドキュメント
+description: TokenLink の管理者・運用担当者向け。インスタンスのデプロイ、チャネルとモデル、課金、システム設定、管理 API。API キーだけを使う一般ユーザーは読む必要はありません。
+---
+
+import { BookOpen, Boxes, Code2, Container, Headphones, Network, Puzzle, Settings, Users } from 'lucide-react';
+
+<Callout type="info" title="管理者向けセクションです">
+  API キーを受け取ってクライアントから使いたいだけなら、[はじめに](/ja/docs) に戻ってください。
+</Callout>
+
+TokenLink はオープンソースプロジェクト [New API](https://github.com/QuantumNous/new-api) をベースに（フォークして）構築されています。以下のデプロイ・チャネル・課金・システム設定・管理 API のドキュメントは上流 New API のものを再利用しており、イメージ名や設定キーなどの技術的な識別子は `new-api` のままです。
+
+<Cards className="sm:grid-cols-3">
+  <Card icon={<Boxes />} title="1. インスタンスをデプロイ" description="Docker、管理パネル、クラスター。" href="/ja/docs/installation" />
+  <Card icon={<Network />} title="2. チャネルを設定" description="上流プロバイダー、認証情報、モデルを追加。" href="/ja/docs/guide/feature-guide/admin/channel" />
+  <Card icon={<Users />} title="3. ユーザーとキーを発行" description="公開登録は停止中。管理者がアカウントを作成しクォータを割り当てます。" href="/ja/docs/guide/feature-guide/admin/user" />
+</Cards>
+
+<Cards>
+  <Card icon={<Boxes />} title="Docker Compose" description="アプリ、MySQL、Redis をまとめて起動。" href="/ja/docs/installation/deployment-methods/docker-compose-installation" />
+  <Card icon={<Container />} title="Docker 単一コンテナ" description="評価や小規模運用向け。" href="/ja/docs/installation/deployment-methods/docker-installation" />
+  <Card icon={<BookOpen />} title="機能ガイド（管理者）" description="チャネル、モデル、ユーザー、引換コード、サブスクリプションなど。" href="/ja/docs/guide/feature-guide" />
+  <Card icon={<Settings />} title="システム設定" description="認証、課金、コンテンツ、モデル、運用、セキュリティ。" href="/ja/docs/guide/feature-guide/system-settings" />
+  <Card icon={<Code2 />} title="API リファレンス（上級 / 付録）" description="管理 API と全モデル API カタログ。" href="/ja/docs/api" />
+  <Card icon={<Puzzle />} title="Skills" description="AI コーディングエージェントからインスタンスを管理。" href="/ja/docs/skills" />
+  <Card icon={<Headphones />} title="ヘルプとサポート（上流コミュニティ）" description="上流 New API の FAQ とコミュニティ。" href="/ja/docs/support" />
+</Cards>

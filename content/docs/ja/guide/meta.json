@@ -1,11 +1,10 @@
 {
-  "title": "利用ガイド",
-  "description": "クイックスタートと基本的な使い方のチュートリアル",
+  "title": "機能とコンソール（管理者）",
+  "description": "コンソール機能、管理者ガイド、システム設定",
   "icon": "BookOpen",
   "root": true,
   "pages": [
     "---紹介---",
-    "../index",
     "wiki/basic-concepts/project-introduction",
     "wiki/basic-concepts/features-introduction",
     "wiki/basic-concepts/technical-architecture",
@@ -14,7 +13,6 @@
     "wiki/changelog",
     "---機能ガイド---",
     "feature-guide/index",
-    "feature-guide/user",
     "feature-guide/admin",
     "feature-guide/system-settings"
   ]

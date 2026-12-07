@@ -1,0 +1,67 @@
+---
+title: API addresses (OpenAI vs Anthropic)
+description: TokenLink's OpenAI-compatible base URL is https://tokenlink.one/v1; the Anthropic-compatible base URL (Claude Code / Messages) is https://tokenlink.one with no /v1.
+---
+
+<Callout type="warn" title="The #1 setup mistake is the /v1 suffix">
+  - **OpenAI-compatible** clients: the base URL must end with `/v1`.
+  - **Anthropic-compatible** clients (Claude Code etc.): the base URL must **not** include `/v1`.
+</Callout>
+
+## Reference table
+
+| Protocol / use | Base URL (enter in client) | Full URL the client calls |
+| --- | --- | --- |
+| OpenAI-compatible: OpenAI SDK, Chat Completions, OpenCode, Cherry Studio, Cursor, most clients | `https://tokenlink.one/v1` | `https://tokenlink.one/v1/chat/completions` |
+| OpenAI Responses (Codex etc.) | `https://tokenlink.one/v1` | `https://tokenlink.one/v1/responses` |
+| Model list | `https://tokenlink.one/v1` | `https://tokenlink.one/v1/models` |
+| Anthropic-compatible: Claude Code, Anthropic SDK, Messages | `https://tokenlink.one` (**no** `/v1`) | `https://tokenlink.one/v1/messages` (the client appends `/v1/messages`) |
+
+- The console and the API share the `tokenlink.one` domain. If an OpenAI-compatible client is missing `/v1`, the request lands on the console web page and gets HTML back — clients typically **time out** or fail to parse the response.
+- Anthropic-compatible clients append `/v1/messages` themselves; entering `https://tokenlink.one/v1` produces `/v1/v1/messages` and fails.
+- Never put an endpoint path such as `/chat/completions` in the base URL.
+
+## Examples
+
+### Chat Completions (OpenAI-compatible)
+
+```bash
+curl https://tokenlink.one/v1/chat/completions \
+  -H "Authorization: Bearer $TOKENLINK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "<model-name>", "messages": [{"role": "user", "content": "Hello"}]}'
+```
+
+### Responses (OpenAI-compatible)
+
+```bash
+curl https://tokenlink.one/v1/responses \
+  -H "Authorization: Bearer $TOKENLINK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "<model-name>", "input": "Hello"}'
+```
+
+### Messages (Anthropic-compatible)
+
+```bash
+curl https://tokenlink.one/v1/messages \
+  -H "x-api-key: $TOKENLINK_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "<model-name>", "max_tokens": 256, "messages": [{"role": "user", "content": "Hello"}]}'
+```
+
+<Callout type="info">
+  Copy `<model-name>` from the console's model marketplace, or request `https://tokenlink.one/v1/models`. Which protocols each model supports is shown in the console.
+</Callout>
+
+## Per-client cheat sheet
+
+| Client | Setting |
+| --- | --- |
+| [OpenCode](/en/docs/apps/opencode) | OpenAI-compatible provider, `baseURL` = `https://tokenlink.one/v1` |
+| [Cherry Studio](/en/docs/apps/cherry-studio) | API address `https://tokenlink.one/v1` |
+| [Cursor](/en/docs/apps/cursor) | Override OpenAI Base URL = `https://tokenlink.one/v1` |
+| [Codex CLI](/en/docs/apps/codex-cli) | `https://tokenlink.one/v1` |
+| [Claude Code](/en/docs/apps/claude-code) | `ANTHROPIC_BASE_URL` = `https://tokenlink.one` (no `/v1`) |
+| [CC Switch](/en/docs/apps/cc-switch) | Claude: `https://tokenlink.one`; Codex: `https://tokenlink.one/v1` |

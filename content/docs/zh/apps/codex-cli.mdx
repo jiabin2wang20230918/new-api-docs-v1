@@ -1,6 +1,6 @@
 ---
 title: OpenAI Codex CLI
-description: OpenAI Codex CLI 安装教程 — 在 Windows、macOS、Linux 上安装终端 AI 编程助手，对接 New API。支持沙箱策略与原子补丁编辑。
+description: OpenAI Codex CLI 安装教程 — 在 Windows、macOS、Linux 上安装终端 AI 编程助手，对接 TokenLink（Base URL https://tokenlink.one/v1）。支持沙箱策略与原子补丁编辑。
 ---
 
 <Callout type="info" title="项目介绍">
@@ -8,6 +8,10 @@ description: OpenAI Codex CLI 安装教程 — 在 Windows、macOS、Linux 上�
 
   - 官方主页：[https://chatgpt.com/codex](https://chatgpt.com/codex)
   - 项目主页：[https://github.com/openai/codex](https://github.com/openai/codex)
+</Callout>
+
+<Callout type="warn" title="接入 TokenLink">
+  Codex CLI 使用 OpenAI 协议：Base URL 填 **`https://tokenlink.one/v1`**（必须带 `/v1`），API Key 填 TokenLink 密钥，模型名从控制台复制。下文图文指引中的一键脚本来自上游 New API 文档，提示填写地址时请填 `https://tokenlink.one/v1`。也可用 [CC Switch](/zh/docs/apps/cc-switch) 从控制台一键导入。
 </Callout>
 
 ## 效果演示
