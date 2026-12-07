@@ -220,7 +220,7 @@ export function Hero({ children }: { children: ReactNode }) {
                   ? '/assets/dashboard-dark.png'
                   : '/assets/dashboard-light.png'
               }
-              alt="dashboard-preview"
+              alt="TokenLink dashboard preview"
               width={1200}
               height={800}
               className={cn(

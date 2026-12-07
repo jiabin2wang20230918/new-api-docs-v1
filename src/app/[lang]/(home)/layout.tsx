@@ -15,9 +15,7 @@ import {
   Download,
   HelpCircle,
   Sparkles,
-  FileCode,
   BookOpen,
-  Puzzle,
   Blocks,
   type LucideIcon,
 } from 'lucide-react';
@@ -153,13 +151,6 @@ export default async function Layout({
               icon: <Icon />,
             })),
           },
-          {
-            type: 'main',
-            on: 'menu',
-            text: texts.skills.text,
-            url: `${docsUrl}/skills`,
-            icon: <Puzzle />,
-          },
           ...(lang === 'zh'
             ? [
                 {
@@ -171,14 +162,6 @@ export default async function Layout({
                 },
               ]
             : []),
-          {
-            type: 'main',
-            on: 'menu',
-            text: texts.apiDocs.text,
-            url: 'https://apifox.newapi.ai/',
-            icon: <FileCode />,
-            external: true,
-          },
           // Desktop navigation
           {
             type: 'custom',
@@ -225,18 +208,6 @@ export default async function Layout({
               </NavbarMenu>
             ),
           },
-          {
-            type: 'custom',
-            on: 'nav',
-            children: (
-              <Link
-                href={`${docsUrl}/skills`}
-                className="text-fd-muted-foreground hover:text-fd-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
-              >
-                {texts.skills.text}
-              </Link>
-            ),
-          },
           ...(lang === 'zh'
             ? [
                 {
@@ -247,13 +218,6 @@ export default async function Layout({
                 },
               ]
             : []),
-          {
-            type: 'main',
-            on: 'nav',
-            text: texts.apiDocs.text,
-            url: 'https://apifox.newapi.ai/',
-            external: true,
-          },
           ...linkItems,
         ]}
         className="flex-1 dark:bg-neutral-950 dark:[--color-fd-background:var(--color-neutral-950)]"
