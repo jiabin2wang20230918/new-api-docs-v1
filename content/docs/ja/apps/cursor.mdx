@@ -3,6 +3,20 @@ title: Cursor
 description: Cursor で TokenLink を使う：OpenAI API Key にキーを入力し、Override OpenAI Base URL = https://tokenlink.one/v1 を有効化。
 ---
 
+## Cursor のインストール（OS 別）
+
+[cursor.com/downloads](https://cursor.com/downloads) からダウンロードします。
+
+| OS | インストール |
+| --- | --- |
+| macOS | `.dmg`（Apple Silicon / Intel）を開き、Cursor を「アプリケーション」へドラッグ |
+| Windows | `.exe` インストーラー（User / System）をウィザードに従って実行 |
+| Linux | `.AppImage`（または `.deb` / `.rpm`）。AppImage は `chmod +x` してから実行 |
+
+TokenLink の設定画面は **全 OS 共通** です。Cursor Settings は macOS `⌘ + Shift + J`、Windows / Linux `Ctrl + Shift + J` で開きます。
+
+## 設定手順（全 OS 共通）
+
 1. Cursor の **Settings → Models** を開きます。
 2. **OpenAI API Key** に TokenLink のキー（`sk-…`）を入力します。
 3. **Override OpenAI Base URL** を有効にし、`https://tokenlink.one/v1` を入力します（`/v1` 必須、`/chat/completions` は付けない）。

@@ -10,8 +10,107 @@ description: OpenAI Codex CLI 安装教程 — 在 Windows、macOS、Linux 上�
   - 项目主页：[https://github.com/openai/codex](https://github.com/openai/codex)
 </Callout>
 
-<Callout type="warn" title="接入 TokenLink">
-  Codex CLI 使用 OpenAI 协议：Base URL 填 **`https://tokenlink.one/v1`**（必须带 `/v1`），API Key 填 TokenLink 密钥，模型名从控制台复制。下文图文指引中的一键脚本来自上游 New API 文档，提示填写地址时请填 `https://tokenlink.one/v1`。也可用 [CC Switch](/zh/docs/apps/cc-switch) 从控制台一键导入。
+## 接入 TokenLink（先看这里）
+
+<Callout type="warn" title="Codex CLI 的地址必须带 /v1">
+  Codex CLI 使用 OpenAI 协议：Base URL 填 **`https://tokenlink.one/v1`**（必须带 `/v1`，也不要再加 `/chat/completions` 或 `/responses`），API Key 填 TokenLink 密钥，模型名从 TokenLink 控制台复制。
+</Callout>
+
+| 配置项 | 值 |
+| --- | --- |
+| Base URL | `https://tokenlink.one/v1` |
+| API Key | 你的 TokenLink API 密钥（`sk-` 开头），通过环境变量 `TOKENLINK_API_KEY` 提供 |
+| 模型 | 从 TokenLink 控制台复制的模型名 |
+
+Codex CLI 的配置写在 `~/.codex/config.toml`（自定义模型提供方，见 [Codex 官方配置文档](https://github.com/openai/codex/blob/main/docs/config.md)）。**三个系统的配置文件内容完全相同**，区别只是安装方式、文件位置和环境变量的写法：
+
+```toml
+# ~/.codex/config.toml
+model = "从控制台复制的模型名"
+model_provider = "tokenlink"
+
+[model_providers.tokenlink]
+name = "TokenLink"
+base_url = "https://tokenlink.one/v1"
+env_key = "TOKENLINK_API_KEY"
+wire_api = "responses"
+```
+
+<Callout type="info" title="关于 wire_api">
+  新版 Codex CLI 通过 OpenAI Responses 接口（`/v1/responses`）通信。如果所选模型调用时报 404 或「不支持的接口」，请换一个模型，或联系管理员确认该模型是否开放了 Responses 接口。
+</Callout>
+
+### macOS
+
+```bash
+# 1. 安装（需要 Node.js，可用 brew install node 安装；也可用 brew install --cask codex）
+npm install -g @openai/codex
+
+# 2. 写入配置文件（内容见上方 config.toml，把模型名换成控制台里的）
+mkdir -p ~/.codex
+nano ~/.codex/config.toml
+
+# 3. 写入密钥（macOS 默认 zsh；把 sk-... 换成你的 TokenLink 密钥）
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.zshrc
+source ~/.zshrc
+
+# 4. 验证并启动
+echo $TOKENLINK_API_KEY | cut -c1-5   # 应输出 sk-...
+codex --version
+cd /path/to/your/project
+codex
+```
+
+### Linux
+
+```bash
+# 1. 安装（需要 Node.js，见下文 Linux 图文指引第 1 步）
+npm install -g @openai/codex
+
+# 2. 写入配置文件（内容见上方 config.toml）
+mkdir -p ~/.codex
+nano ~/.codex/config.toml
+
+# 3. 写入密钥（bash；用 zsh 则写入 ~/.zshrc）
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.bashrc
+source ~/.bashrc
+
+# 4. 验证并启动
+codex --version
+cd /path/to/your/project
+codex
+```
+
+### Windows（推荐 WSL2）
+
+OpenAI 推荐在 Windows 上通过 WSL2 使用 Codex CLI。在 PowerShell 中执行 `wsl --install` 并重启后，打开 WSL 终端，**完全按照上面 [Linux](#linux) 的步骤**操作即可：
+
+- 配置文件位于 WSL 内的 `~/.codex/config.toml`（不是 Windows 的用户目录）。
+- 密钥写入 WSL 内的 `~/.bashrc`；Windows 的用户环境变量不会带进 WSL。
+- Windows 盘符下的项目在 WSL 中位于 `/mnt/c/...`，例如 `cd /mnt/c/path/to/your/project`。
+
+### Windows（原生 PowerShell，可选）
+
+Codex CLI 也可以直接在 Windows 上运行（官方标注为实验性支持）：
+
+```powershell
+# 1. 安装（需要先安装 Node.js LTS：https://nodejs.org/）
+npm install -g @openai/codex
+
+# 2. 写入配置文件 %USERPROFILE%\.codex\config.toml（内容同上方 config.toml）
+mkdir $HOME\.codex -Force
+notepad $HOME\.codex\config.toml
+
+# 3. 写入密钥（当前用户永久生效；把 sk-... 换成你的 TokenLink 密钥）
+[Environment]::SetEnvironmentVariable('TOKENLINK_API_KEY', 'sk-...', 'User')
+```
+
+关闭并重新打开 PowerShell 后运行 `codex`。
+
+也可用 [CC Switch](/zh/docs/apps/cc-switch) 从控制台一键导入。报错时见[常见错误](/zh/docs/user/errors)。
+
+<Callout type="info" title="关于下文的图文指引与一键脚本">
+  下文图文指引及其中的一键脚本来自上游 New API 文档，仅作截图参考。如使用脚本，提示填写地址时请填 `https://tokenlink.one/v1`、密钥填 TokenLink 密钥；更推荐按上面的步骤手动配置。
 </Callout>
 
 ## 效果演示
@@ -154,7 +253,7 @@ description: OpenAI Codex CLI 安装教程 — 在 Windows、macOS、Linux 上�
 
 ![windows-img-14.webp](/assets/codex/windows-img-14.webp)
 
-> 注意：修改接口地址后，使用所有模型（包括官方预设模型）均调用您配置的、合法授权的自有或组织接入点。请使用您自己部署的 New API，或确认服务方具备合法上游授权和合规义务的 New API 服务。不要将来源不明的 API 地址或密钥接入生产环境。
+> 注意：修改接口地址后，使用所有模型（包括官方预设模型）均调用您配置的、合法授权的自有或组织接入点。请确认 Base URL 为 `https://tokenlink.one/v1`，不要将来源不明的 API 地址或密钥接入生产环境。
 
 ### macOS 端图文指引
 

@@ -1,6 +1,6 @@
 ---
 title: Cherry Studio - デスクトップAIクライアント
-description: Cherry Studio チュートリアル — デスクトップAIクライアントをNew APIに接続し、ワンクリックでAPIキーを入力します。30以上のプロフェッショナルAIアシスタントを内蔵し、さまざまな作業シナリオに対応します。
+description: Cherry Studio チュートリアル — デスクトップAIクライアントをTokenLink（https://tokenlink.one/v1）に接続し、ワンクリックでAPIキーを入力します。30以上のプロフェッショナルAIアシスタントを内蔵し、さまざまな作業シナリオに対応します。
 ---
 
 <Callout type="warn" title="TokenLink への接続">
@@ -8,8 +8,7 @@ description: Cherry Studio チュートリアル — デスクトップAIクラ�
 </Callout>
 
 <Callout type="info" title="チャット設定オプション">
-  New API
-  コンソールのシステム設定->チャット設定で、以下のショートカットオプションを追加できます。これにより、トークン管理ページからCherry Studioにワンクリックで入力するのに便利です。
+  （管理者向け）コンソールのシステム設定->チャット設定で、以下のショートカットオプションを追加できます。これにより、トークン管理ページからCherry Studioにワンクリックで入力するのに便利です。
 </Callout>
 
     ```json
@@ -24,19 +23,32 @@ description: Cherry Studio チュートリアル — デスクトップAIクラ�
 - ダウンロード：[https://cherry-ai.com/download](https://cherry-ai.com/download)
 - 公式ドキュメント：[https://docs.cherry-ai.com](https://docs.cherry-ai.com)
 
-## NewAPI 接続方法
+## TokenLink 接続方法
+
+### Cherry Studio のインストール（OS 別）
+
+[cherry-ai.com/download](https://cherry-ai.com/download) からダウンロードします。
+
+| OS | インストール |
+| --- | --- |
+| macOS | `.dmg`（Apple Silicon / Intel）を開き「アプリケーション」へドラッグ |
+| Windows | インストーラー `.exe`（またはポータブル版） |
+| Linux | `.AppImage`（`chmod +x` して実行）または `.deb` |
+
+TokenLink の設定画面は **全 OS 共通** です（設定 → モデルサービス）。
 
 ### パラメータ入力
 
-プロバイダータイプ：NewAPIがサポートするタイプ  
-APIキー：NewAPIで取得  
-APIアドレス：NewAPIサイトアドレス
-
-ご自身でデプロイしたNew APIを使用するか、サービスプロバイダーが合法的なアップストリームライセンスとコンプライアンス義務を持つNew APIサービスであることを確認してください。出所不明のAPIアドレスやキーを本番環境に接続しないでください。
+| 項目 | 値 |
+| --- | --- |
+| プロバイダー種別 | OpenAI（OpenAI 互換） |
+| API キー | [TokenLink コンソール](https://tokenlink.one) の API キー（`sk-…`） |
+| API アドレス | `https://tokenlink.one/v1` |
+| モデル | コンソールからコピーしたモデル名 |
 
 ### 図解ガイド
 
-1. NewAPIでAPIキーをコピー
+1. TokenLink コンソールでAPIキーをコピー
    ![APIキーをコピー](/assets/cherry_studio/copy_api_key.png)
 
 2. プロバイダーを追加
@@ -48,7 +60,7 @@ APIアドレス：NewAPIサイトアドレス
 4. チャットページに戻る
    ![チャットページに戻る](/assets/cherry_studio/back_to_chat.png)
 
-5. NewAPIモデルに切り替える
+5. TokenLink プロバイダーのモデルに切り替える
    ![モデルを切り替える](/assets/cherry_studio/switch_model.png)
 
 ## Cherry Studioで絵を描く

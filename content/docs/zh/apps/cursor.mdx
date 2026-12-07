@@ -5,9 +5,26 @@ description: 在 Cursor 中使用 TokenLink：填入 OpenAI API Key，并开启 
 
 [Cursor](https://cursor.com) 支持用自定义的 OpenAI 兼容端点调用模型。
 
-## 配置步骤
+## 安装 Cursor（按系统）
 
-1. 打开 Cursor **Settings → Models**（不同版本也可能位于 Cursor Settings 的「Models / API Keys」中）。
+从 [cursor.com/downloads](https://cursor.com/downloads) 下载对应系统的安装包：
+
+| 系统 | 安装方式 |
+| --- | --- |
+| macOS | 下载 `.dmg`（Apple Silicon / Intel 按芯片选择），打开后把 Cursor 拖入「应用程序」 |
+| Windows | 下载 `.exe` 安装程序（User 或 System 版本均可），按向导安装 |
+| Linux | 下载 `.AppImage`（或发行版对应的 `.deb` / `.rpm`）；AppImage 需先 `chmod +x` 再运行 |
+
+**接入 TokenLink 的设置界面在三个系统上完全相同**，只是打开设置的快捷键不同：
+
+| 系统 | 打开 Cursor Settings |
+| --- | --- |
+| macOS | `⌘ + Shift + J`，或菜单 Cursor → Settings → Cursor Settings |
+| Windows / Linux | `Ctrl + Shift + J`，或菜单 File → Preferences → Cursor Settings |
+
+## 配置步骤（三个系统通用）
+
+1. 打开 Cursor Settings（快捷键见上表）→ **Models**（不同版本也可能位于 Cursor Settings 的「Models / API Keys」中）。
 2. 在 **OpenAI API Key** 中填入你的 TokenLink 密钥（`sk-` 开头）。
 3. 开启 **Override OpenAI Base URL**，填写：
 

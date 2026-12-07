@@ -5,9 +5,26 @@ description: Use TokenLink in Cursor — enter your key as the OpenAI API Key an
 
 [Cursor](https://cursor.com) can send model requests to a custom OpenAI-compatible endpoint.
 
-## Setup
+## Install Cursor (per OS)
 
-1. Open Cursor **Settings → Models** (in some versions under Cursor Settings → Models / API Keys).
+Download the installer for your OS from [cursor.com/downloads](https://cursor.com/downloads):
+
+| OS | Install |
+| --- | --- |
+| macOS | Download the `.dmg` (Apple Silicon or Intel), open it and drag Cursor into Applications |
+| Windows | Download the `.exe` installer (User or System), follow the wizard |
+| Linux | Download the `.AppImage` (or your distro's `.deb` / `.rpm`); `chmod +x` the AppImage before running it |
+
+**The TokenLink settings screen is identical on all three OSes**; only the shortcut to open settings differs:
+
+| OS | Open Cursor Settings |
+| --- | --- |
+| macOS | `⌘ + Shift + J`, or menu Cursor → Settings → Cursor Settings |
+| Windows / Linux | `Ctrl + Shift + J`, or menu File → Preferences → Cursor Settings |
+
+## Setup (all OSes)
+
+1. Open Cursor Settings (shortcut above) → **Models** (in some versions under Cursor Settings → Models / API Keys).
 2. Enter your TokenLink key (`sk-…`) in **OpenAI API Key**.
 3. Enable **Override OpenAI Base URL** and enter:
 

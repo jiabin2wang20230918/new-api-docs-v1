@@ -45,6 +45,12 @@ CC Switch 支持 `ccswitch://` Deep Link 协议，可从 TokenLink 控制台的 
   一键导入会自动带入地址；手动添加或修改 Provider 时请按上面填写。
 </Callout>
 
+<Callout type="info" title="三个系统的接入方式相同">
+  CC Switch 在 macOS、Windows、Linux 上的导入弹窗和 Provider 设置界面完全相同，只有安装方式不同（见下方[安装方式](#安装方式)）。导入后 CC Switch 会写入对应工具的配置（Claude Code：`~/.claude/settings.json`；Codex：`~/.codex/`，Windows 上位于 `%USERPROFILE%` 下），切换 Provider 后请**重新打开终端**再启动 `claude` / `codex`。
+  - 点击控制台的 CC Switch 按钮没有反应：确认已安装并至少打开过一次 CC Switch（Linux 上 AppImage 可能未注册 `ccswitch://` 协议，可改用 `.deb` 或手动添加）。
+  - 在 WSL 里使用 Claude Code / Codex 时，Windows 版 CC Switch 写入的是 Windows 用户目录，不会影响 WSL；请在 WSL 内按 [Claude Code](/zh/docs/apps/claude-code#windowswsl) / [Codex](/zh/docs/apps/codex-cli#windows推荐-wsl2) 页面手动配置。
+</Callout>
+
 ### 一键导入步骤
 
 1. **登录 [TokenLink 控制台](https://tokenlink.one)，在「API 密钥」页点击对应密钥的操作菜单**

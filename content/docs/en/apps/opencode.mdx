@@ -21,38 +21,82 @@ description: Use TokenLink in OpenCode — OpenAI-compatible provider (@ai-sdk/o
 
 ## Setup
 
-1. Install OpenCode (see the [OpenCode docs](https://opencode.ai/docs)).
-2. Put your key in an environment variable instead of the config file:
+**The config file content is identical on every OS** — only the install command, config file location and how you set the environment variable differ. Install commands follow the [OpenCode docs](https://opencode.ai/docs).
 
-   ```bash
-   export TOKENLINK_API_KEY="sk-..."
-   ```
+### 1. Install OpenCode and store your key
 
-3. Edit the OpenCode config — global `~/.config/opencode/opencode.json` or `opencode.json` in your project root:
+**macOS**
 
-   ```json
-   {
-     "$schema": "https://opencode.ai/config.json",
-     "provider": {
-       "tokenlink": {
-         "npm": "@ai-sdk/openai-compatible",
-         "name": "TokenLink",
-         "options": {
-           "baseURL": "https://tokenlink.one/v1",
-           "apiKey": "{env:TOKENLINK_API_KEY}"
-         },
-         "models": {
-           "<model-id>": { "name": "<display name>" }
-         }
-       }
-     }
-   }
-   ```
+```bash
+# Official installer (or: npm i -g opencode-ai)
+curl -fsSL https://opencode.ai/install | bash
 
-   - Replace `<model-id>` with the model name copied from the console; add more entries under `models` as needed.
-   - Keep `baseURL` as `https://tokenlink.one/v1`, without `/chat/completions`.
+# Store the key in your shell profile (macOS default is zsh; replace sk-... with your TokenLink key)
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.zshrc
+source ~/.zshrc
+```
 
-4. Run `opencode`, pick a model under **TokenLink** with `/models`, and send a test message.
+**Linux**
+
+```bash
+# Official installer (or: npm i -g opencode-ai)
+curl -fsSL https://opencode.ai/install | bash
+
+# Store the key (bash; use ~/.zshrc for zsh)
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.bashrc
+source ~/.bashrc
+```
+
+**Windows (PowerShell)**
+
+```powershell
+# Pick one: npm (needs Node.js), Scoop or Chocolatey
+npm i -g opencode-ai
+# scoop install opencode
+# choco install opencode
+
+# Persist the key for the current user, then close and reopen the terminal
+[Environment]::SetEnvironmentVariable('TOKENLINK_API_KEY', 'sk-...', 'User')
+```
+
+If you use OpenCode inside WSL, follow the Linux steps in the WSL terminal (Windows user environment variables are not passed into WSL).
+
+### 2. Edit the config file (same content on every OS)
+
+Global config location:
+
+| OS | Path |
+| --- | --- |
+| macOS / Linux / WSL | `~/.config/opencode/opencode.json` |
+| Windows | `%USERPROFILE%\.config\opencode\opencode.json` |
+
+You can also put `opencode.json` in your project root (applies to that project only). Content:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "tokenlink": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "TokenLink",
+      "options": {
+        "baseURL": "https://tokenlink.one/v1",
+        "apiKey": "{env:TOKENLINK_API_KEY}"
+      },
+      "models": {
+        "<model-id>": { "name": "<display name>" }
+      }
+    }
+  }
+}
+```
+
+- Replace `<model-id>` with a model name copied from the console; add more entries under `models` as needed.
+- Keep `baseURL` as `https://tokenlink.one/v1`: never drop `/v1`, never append `/chat/completions`.
+
+### 3. Run and test
+
+In a **newly opened terminal**, go to your project, run `opencode`, choose a model under **TokenLink** with `/models`, and send a test message.
 
 ## Troubleshooting
 

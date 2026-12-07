@@ -46,6 +46,12 @@ CC Switch supports the `ccswitch://` Deep Link protocol, allowing one-click prov
   One-click import fills these in for you; use them when adding or editing a provider manually.
 </Callout>
 
+<Callout type="info" title="Same on every OS">
+  The import dialog and provider settings are identical on macOS, Windows and Linux; only installation differs (see [Installation](#installation)). After import, CC Switch writes the tool's own config (Claude Code: `~/.claude/settings.json`; Codex: `~/.codex/`; on Windows under `%USERPROFILE%`). After switching providers, **open a new terminal** before starting `claude` / `codex`.
+  - Clicking CC Switch in the console does nothing: make sure CC Switch is installed and has been opened at least once (on Linux an AppImage may not register the `ccswitch://` handler; use the `.deb` or add the provider manually).
+  - If you run Claude Code / Codex inside WSL, the Windows CC Switch writes to your Windows user folder, not WSL; configure WSL manually per the [Claude Code](/en/docs/apps/claude-code#windows-wsl) / [Codex](/en/docs/apps/codex-cli#windows-wsl2-recommended) pages.
+</Callout>
+
 ### Configuration Steps
 
 1. **On the API Keys page of the TokenLink console, click the dropdown menu for the corresponding token**

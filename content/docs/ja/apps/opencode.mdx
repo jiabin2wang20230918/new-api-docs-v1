@@ -17,7 +17,33 @@ description: OpenCode で TokenLink を使う：OpenAI 互換プロバイダー�
 | API キー | TokenLink のキー（`sk-…`） |
 | モデル ID | コンソールからコピーしたモデル名 |
 
-`~/.config/opencode/opencode.json`（またはプロジェクトの `opencode.json`）：
+### OS 別のインストールとキー設定
+
+設定ファイルの内容は **全 OS 共通** です。インストール方法とファイルの場所だけが異なります（[OpenCode 公式ドキュメント](https://opencode.ai/docs)）。
+
+**macOS / Linux**
+
+```bash
+curl -fsSL https://opencode.ai/install | bash        # または npm i -g opencode-ai
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.zshrc  # Linux の bash は ~/.bashrc
+source ~/.zshrc
+```
+
+**Windows（PowerShell）**
+
+```powershell
+npm i -g opencode-ai        # または scoop install opencode / choco install opencode
+[Environment]::SetEnvironmentVariable('TOKENLINK_API_KEY', 'sk-...', 'User')   # 設定後ターミナルを開き直す
+```
+
+WSL で使う場合は WSL のターミナル内で macOS / Linux の手順を実行します。
+
+| OS | 設定ファイル |
+| --- | --- |
+| macOS / Linux / WSL | `~/.config/opencode/opencode.json` |
+| Windows | `%USERPROFILE%\.config\opencode\opencode.json` |
+
+内容（全 OS 共通。プロジェクト直下の `opencode.json` でも可）：
 
 ```json
 {
@@ -38,7 +64,7 @@ description: OpenCode で TokenLink を使う：OpenAI 互換プロバイダー�
 }
 ```
 
-`export TOKENLINK_API_KEY="sk-..."` を設定してから `opencode` を起動し、`/models` で **TokenLink** のモデルを選択します。
+新しく開いたターミナルで `opencode` を起動し、`/models` で **TokenLink** のモデルを選択します。
 
 <Callout type="info" title="OpenCode・OpenBot・AQBot は別の製品です">
   違いは [OpenBot（任意）](/ja/docs/apps/openbot) を参照してください。
