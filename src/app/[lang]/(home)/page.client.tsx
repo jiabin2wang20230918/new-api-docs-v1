@@ -217,8 +217,8 @@ export function Hero({ children }: { children: ReactNode }) {
             <Image
               src={
                 resolvedTheme === 'dark'
-                  ? '/assets/dashboard-dark.png'
-                  : '/assets/dashboard-light.png'
+                  ? '/assets/tokenlink-dashboard-dark.png'
+                  : '/assets/tokenlink-dashboard-light.png'
               }
               alt="TokenLink dashboard preview"
               width={1200}
