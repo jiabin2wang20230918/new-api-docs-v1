@@ -8,8 +8,8 @@ import { Callout } from 'fumadocs-ui/components/callout';
 <Callout title="契约状态与权威来源">
   当前仓库将 API v1 标记为尚未正式发布的契约。新增能力仍可能沿用 `apiVersion:
   1`，旧宿主会拒绝不认识的字段。以下为中文参考，完整签名与校验结构以
-  [v1.d.ts](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.d.ts)、[v1.schema.json](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.schema.json)
-  和[原始规范](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md)为准。
+  v1.d.ts、v1.schema.json
+  和原始规范为准。
 </Callout>
 
 ## Manifest：`meta`
@@ -193,7 +193,7 @@ routes: [
 
 内置插件和上传的插件都可使用声明的路径，网关还会在 `/{key}` 下提供同一路由。例如，key 为 `demo-task` 的插件声明 `POST /v1/systemone` 后，可通过 `/v1/systemone` 和 `/demo-task/v1/systemone` 调用。若路径首段已经是 key 或 key 的真前缀，例如 `alibaba` 的 `/ali/...`，则使用该地址，不再增加一份。
 
-同一 HTTP 方法的宿主路由及其尾斜线重定向优先响应。顶层路径的首段属于其他插件的 key 或内置插件的自有前缀时，网关也会跳过该顶层路径。带 `/{key}` 的地址仍可用，插件列表（`GET /api/plugin/task`）和详情通过 `skipped_routes` 列出被跳过的声明，例如 `GET /v1/models`。宿主 Video 查询和 Gemini `predictLongRunning` 路由会按特定规则先交给插件，详见[Manifest 说明](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md#manifest)。
+同一 HTTP 方法的宿主路由及其尾斜线重定向优先响应。顶层路径的首段属于其他插件的 key 或内置插件的自有前缀时，网关也会跳过该顶层路径。带 `/{key}` 的地址仍可用，插件列表（`GET /api/plugin/task`）和详情通过 `skipped_routes` 列出被跳过的声明，例如 `GET /v1/models`。宿主 Video 查询和 Gemini `predictLongRunning` 路由会按特定规则先交给插件，详见Manifest 说明。
 
 与 `/v1/tasks`、`/assets` 或控制台保留路径相交的路由会编译失败。插件 key 也应避开 `api`、`v1`、`v1beta`、`mj`、`pg`、`dashboard` 等宿主路由前缀，以及内置插件的自有前缀。冲突的 key 会在编译或注册路由时被拒绝。
 

@@ -165,19 +165,21 @@ export function Feedback({ lang, onRateAction }: FeedbackProps) {
           <div className="bg-fd-card text-fd-muted-foreground flex flex-col items-center gap-3 rounded-xl px-3 py-6 text-center text-sm">
             <p>{t.thanks}</p>
             <div className="flex flex-row items-center gap-2">
-              <a
-                href={previous.response?.githubUrl}
-                rel="noreferrer noopener"
-                target="_blank"
-                className={cn(
-                  buttonVariants({
-                    color: 'primary',
-                  }),
-                  'text-xs'
-                )}
-              >
-                {t.viewOnGitHub}
-              </a>
+              {previous.response?.githubUrl ? (
+                <a
+                  href={previous.response?.githubUrl}
+                  rel="noreferrer noopener"
+                  target="_blank"
+                  className={cn(
+                    buttonVariants({
+                      color: 'primary',
+                    }),
+                    'text-xs'
+                  )}
+                >
+                  {t.viewOnGitHub}
+                </a>
+              ) : null}
 
               <button
                 className={cn(
