@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MessageCircle } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { getLocalePath } from '@/lib/i18n';
 
 interface FooterProps {
@@ -26,9 +26,9 @@ const socialLinks: { name: string; href: string; icon: React.ReactNode }[] = [
     icon: DockerIcon,
   },
   {
-    name: 'Discord',
+    name: 'Contact',
     href: 'docs/support/community-interaction',
-    icon: <MessageCircle className="size-4" />,
+    icon: <Mail className="size-4" />,
   },
 ];
 
@@ -47,7 +47,6 @@ const relatedProjects: { label: string; href: string }[] = [
 const internalPaths = {
   aboutProject: 'docs/guide/wiki/basic-concepts/project-introduction',
   contactUs: 'docs/support/community-interaction',
-  features: 'docs/guide/wiki/basic-concepts/features-introduction',
   installation: 'docs/ops',
   userGuide: 'docs',
   apiDocs: 'docs/user/api-address',
@@ -62,7 +61,6 @@ interface FooterTranslation {
       title: string;
       aboutProject: string;
       contactUs: string;
-      features: string;
     };
     docs: {
       title: string;
@@ -88,7 +86,6 @@ const translations: Record<string, FooterTranslation> = {
         title: '关于',
         aboutProject: '关于项目',
         contactUs: '联系我们',
-        features: '功能特性',
       },
       docs: {
         title: '文档',
@@ -107,7 +104,6 @@ const translations: Record<string, FooterTranslation> = {
         title: 'About',
         aboutProject: 'About Project',
         contactUs: 'Contact Us',
-        features: 'Features',
       },
       docs: {
         title: 'Docs',
@@ -126,7 +122,6 @@ const translations: Record<string, FooterTranslation> = {
         title: '概要',
         aboutProject: 'プロジェクトについて',
         contactUs: 'お問い合わせ',
-        features: '機能',
       },
       docs: {
         title: 'ドキュメント',
@@ -156,7 +151,6 @@ function buildSections(
           href: internalPaths.aboutProject,
         },
         { label: t.sections.about.contactUs, href: internalPaths.contactUs },
-        { label: t.sections.about.features, href: internalPaths.features },
       ],
     },
     {
