@@ -6,7 +6,7 @@
   "pages": [
     "---紹介---",
     "wiki/basic-concepts/project-introduction",
-    "wiki/basic-concepts/features-introduction",
+    "!wiki/basic-concepts/features-introduction",
     "wiki/basic-concepts/technical-architecture",
     "wiki/basic-concepts/analytics-setup",
     "wiki/basic-concepts/performance-analysis",
