@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Github, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { getLocalePath } from '@/lib/i18n';
 
 interface FooterProps {
@@ -20,11 +20,6 @@ const DockerIcon = (
 // Shared Data (same across all languages)
 // ============================================
 const socialLinks: { name: string; href: string; icon: React.ReactNode }[] = [
-  {
-    name: 'GitHub',
-    href: 'https://github.com/jiabin2wang20230918/new-api',
-    icon: <Github className="size-4" />,
-  },
   {
     name: 'Docker',
     href: 'https://hub.docker.com/r/calciumion/new-api',

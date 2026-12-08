@@ -4,7 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   Code2,
-  Github,
   Headphones,
   KeyRound,
   Link2,
@@ -174,15 +173,6 @@ export default async function Page({
               <BookOpen className="size-4" />
               {content.getStarted}
             </Link>
-            <a
-              href="https://github.com/jiabin2wang20230918/new-api"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 font-medium tracking-tight transition-colors max-sm:text-sm"
-            >
-              <Github className="size-4" />
-              GitHub
-            </a>
           </div>
         </Hero>
       </div>
