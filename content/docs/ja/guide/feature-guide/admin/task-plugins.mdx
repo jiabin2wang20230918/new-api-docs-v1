@@ -530,7 +530,7 @@ import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 | 設定項目 | 定義 | 入力要件と制約 | デフォルト値 |
 | --- | --- | --- | --- |
 | ソース名 | ソースの表示名。 | 必須です。空欄の場合は「保存」をクリックできません。 | Official、GitHub、Community の 3 つのソース。 |
-| ソース URL | ソースの `index.json` の URL。 | 必須です。HTTP または HTTPS の絶対 URL を入力してください。形式が正しくない場合、保存時に `marketplace source index_url must be an absolute http(s) URL` と表示されます（英語のみ）。カードの右上には、URL に応じて「公式」「コミュニティ」「サードパーティー（自己責任）」のいずれかが表示されます。判定ルールは[公式プラグインとコミュニティプラグイン](#公式プラグインとコミュニティプラグイン)を参照してください。 | Official：`https://www.newapi.ai/api/v1/plugins/index.json`<br/>GitHub：`https://raw.githubusercontent.com/QuantumNous/new-api-plugins/main/index.json`<br/>Community：`https://www.newapi.ai/api/v1/community/index.json` |
+| ソース URL | ソースの `index.json` の URL。 | 必須です。HTTP または HTTPS の絶対 URL を入力してください。形式が正しくない場合、保存時に `marketplace source index_url must be an absolute http(s) URL` と表示されます（英語のみ）。カードの右上には、URL に応じて「公式」「コミュニティ」「サードパーティー（自己責任）」のいずれかが表示されます。判定ルールは[公式プラグインとコミュニティプラグイン](#公式プラグインとコミュニティプラグイン)を参照してください。 | TokenLink の管理者が必要に応じて設定します。上流のマーケットプレイスソースは追加しないでください。 |
 
 </div>
 

@@ -53,12 +53,8 @@ description: Factory Droid CLI セットアップガイド — AIソフトウェ
 
 Droid CLIがサードパーティAPIを使用するには、設定ファイルを変更する必要があります。
 
-![windows-configure.webp](/assets/factory_droid_cli/factory_cli_setup_windows.png)
-
-<Callout type="info" title="環境変数を変更">
-  ```powershell
-  iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/factory-cli-setup.ps1')
-  ```
+<Callout type="info" title="ワンクリック設定スクリプトは提供していません">
+  Factory 公式ドキュメントのカスタムモデル（BYOK）手順に従って手動で設定してください。ベース URL は `https://tokenlink.one/v1`（OpenAI 互換）または `https://tokenlink.one`（Anthropic 形式、`/v1` なし）、API キーは TokenLink のキーを使用します。サポートが必要な場合は tokenlink2026@outlook.com までメールするか、[お問い合わせ](/ja/docs/support/community-interaction)をご覧ください。
 </Callout>
 
 #### 4. Droid CLIの使用を開始
@@ -135,13 +131,9 @@ Linuxでは状況に応じて `~/.bashrc` または `~/.zshrc` を選択して�
 
 Droid CLIがサードパーティAPIを使用するには、設定ファイルを変更する必要があります。
 
-<Callout type="info" title="ワンクリックで設定ファイルを変更">
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/factory-cli-setup.sh | bash
-  ```
+<Callout type="info" title="ワンクリック設定スクリプトは提供していません">
+  Factory 公式ドキュメントのカスタムモデル（BYOK）手順に従って手動で設定してください。ベース URL は `https://tokenlink.one/v1`（OpenAI 互換）または `https://tokenlink.one`（Anthropic 形式、`/v1` なし）、API キーは TokenLink のキーを使用します。サポートが必要な場合は tokenlink2026@outlook.com までメールするか、[お問い合わせ](/ja/docs/support/community-interaction)をご覧ください。
 </Callout>
-
-![macos-img-03.webp](/assets/factory_droid_cli/macos_configure.png)
 
 #### 3. Droid CLIの使用を開始
 
