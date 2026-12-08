@@ -1,6 +1,6 @@
 ---
 title: Claude Code
-description: Claude Code 教程 — 将 Anthropic 的终端编程助手对接 New API。支持代码理解、多文件编辑，集成 VS Code 与 JetBrains IDE。
+description: Claude Code 教程 — 将 Anthropic 的终端编程助手对接 TokenLink：ANTHROPIC_BASE_URL=https://tokenlink.one（不加 /v1）。支持代码理解、多文件编辑，集成 VS Code 与 JetBrains IDE。
 ---
 
 <Callout type="info" title="项目介绍">
@@ -8,6 +8,125 @@ description: Claude Code 教程 — 将 Anthropic 的终端编程助手对接 Ne
   的强大能力。瞬间搜索百万行代码库。将耗时数小时的工作流程化为一条命令。你的工具，你的工作流，你的代码库，以思维速度进化。
 
   - 官方主页：[https://www.anthropic.com/claude-code](https://www.anthropic.com/claude-code)
+</Callout>
+
+## 接入 TokenLink（先看这里）
+
+<Callout type="warn" title="Claude Code 的地址不加 /v1">
+  Claude Code 使用 Anthropic 协议，Base URL 填 **`https://tokenlink.one`**，**不要**加 `/v1`（Claude Code 会自己拼接 `/v1/messages`，多写会变成 `/v1/v1/messages`）。
+</Callout>
+
+只需要设置两个环境变量，三个系统都一样：
+
+| 环境变量 | 值 |
+| --- | --- |
+| `ANTHROPIC_BASE_URL` | `https://tokenlink.one`（不加 `/v1`） |
+| `ANTHROPIC_AUTH_TOKEN` | 你的 TokenLink API 密钥（`sk-` 开头） |
+
+下面按系统给出「安装 → 写入环境变量 → 验证 → 启动」的完整步骤。安装命令来自 [Claude Code 官方文档](https://docs.anthropic.com/en/docs/claude-code/setup)。
+
+### macOS
+
+macOS 默认使用 zsh，配置文件是 `~/.zshrc`（如果你用 bash，换成 `~/.bashrc`）。
+
+```bash
+# 1. 安装 Claude Code（官方安装脚本）
+curl -fsSL https://claude.ai/install.sh | bash
+
+# 2. 写入环境变量（把 sk-... 换成你的 TokenLink 密钥）
+echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.zshrc
+echo 'export ANTHROPIC_AUTH_TOKEN="sk-..."' >> ~/.zshrc
+source ~/.zshrc
+
+# 3. 验证
+echo $ANTHROPIC_BASE_URL      # 应输出 https://tokenlink.one
+claude --version
+
+# 4. 启动
+cd /path/to/your/project
+claude
+```
+
+如果安装后提示找不到 `claude`，按安装脚本提示把 `~/.local/bin` 加入 PATH：`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`。
+
+### Linux
+
+大多数发行版默认 bash，配置文件是 `~/.bashrc`（用 zsh 则换成 `~/.zshrc`）。
+
+```bash
+# 1. 安装 Claude Code（官方安装脚本）
+curl -fsSL https://claude.ai/install.sh | bash
+
+# 2. 写入环境变量（把 sk-... 换成你的 TokenLink 密钥）
+echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.bashrc
+echo 'export ANTHROPIC_AUTH_TOKEN="sk-..."' >> ~/.bashrc
+source ~/.bashrc
+
+# 3. 验证
+echo $ANTHROPIC_BASE_URL      # 应输出 https://tokenlink.one
+claude --version
+
+# 4. 启动
+cd /path/to/your/project
+claude
+```
+
+### Windows（PowerShell）
+
+1. 先安装 [Git for Windows](https://git-scm.com/downloads/win)（Claude Code 在 Windows 上依赖其中的 Git Bash，安装时保持默认选项即可）。
+2. 在 PowerShell 中安装并设置环境变量：
+
+```powershell
+# 安装 Claude Code（官方安装脚本）
+irm https://claude.ai/install.ps1 | iex
+# 或者已装 Node.js 18+ 时：npm install -g @anthropic-ai/claude-code
+
+# 写入当前用户的环境变量（把 sk-... 换成你的 TokenLink 密钥）
+[Environment]::SetEnvironmentVariable('ANTHROPIC_BASE_URL', 'https://tokenlink.one', 'User')
+[Environment]::SetEnvironmentVariable('ANTHROPIC_AUTH_TOKEN', 'sk-...', 'User')
+```
+
+3. **关闭并重新打开 PowerShell**，然后验证并启动：
+
+```powershell
+echo $env:ANTHROPIC_BASE_URL   # 应输出 https://tokenlink.one
+claude --version
+cd C:\path\to\your\project
+claude
+```
+
+<Callout type="info" title="Windows 常见问题">
+  - 提示找不到 Git Bash：如果 Git 没装在默认位置，额外设置 `CLAUDE_CODE_GIT_BASH_PATH` 指向 `bash.exe`，例如 `[Environment]::SetEnvironmentVariable('CLAUDE_CODE_GIT_BASH_PATH', 'C:\Program Files\Git\bin\bash.exe', 'User')`。
+  - 提示找不到 `claude`：把 `%USERPROFILE%\.local\bin` 加入用户 PATH 后重开终端。
+  - 设置完变量后必须重开终端，已打开的窗口读不到新变量。
+</Callout>
+
+### Windows（WSL）
+
+如果你在 WSL（Ubuntu 等）里写代码，请**在 WSL 终端里**按上面 [Linux](#linux) 的步骤安装和配置。Windows 的用户环境变量不会自动带进 WSL，必须写进 WSL 里的 `~/.bashrc`。
+
+### 另一种方式：写入 settings.json（三个系统通用）
+
+不想改系统环境变量时，可以写入 Claude Code 的用户配置文件：
+
+- macOS / Linux / WSL：`~/.claude/settings.json`
+- Windows：`%USERPROFILE%\.claude\settings.json`
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://tokenlink.one",
+    "ANTHROPIC_AUTH_TOKEN": "sk-..."
+  }
+}
+```
+
+也可以用 [CC Switch](/zh/docs/apps/cc-switch) 从控制台一键导入，免去手动设置。
+
+启动后用 `/model` 选择模型；可用模型以 TokenLink 控制台为准。报错时见[常见错误](/zh/docs/user/errors)。
+
+<Callout type="info" title="关于下文的图文指引与一键脚本">
+  下文各平台图文指引及其中的「一键设置」脚本来自上游 New API 文档，仅作截图参考。如使用脚本，在提示填写地址时请填 `https://tokenlink.one`（不加 `/v1`），密钥填 TokenLink 密钥；更推荐直接按上面的步骤手动设置。
 </Callout>
 
 ## 效果演示
@@ -144,7 +263,7 @@ Claude Code 需要 Node.js 环境才能运行。
 #### 4.设置环境变量
 
 <Callout type="info" title="一键设置命令 (Windows 系统)">
-  为了让 Claude Code 连接到你的中转服务，需要设置多个环境变量：
+  为了让 Claude Code 连接到 TokenLink，需要设置 `ANTHROPIC_BASE_URL=https://tokenlink.one`（不加 `/v1`）和 `ANTHROPIC_AUTH_TOKEN`：
 </Callout>
 
 ```powershell
@@ -227,7 +346,7 @@ iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/
 
 #### 2.设置环境变量
 
-为了让 Claude Code 连接到第三方中转服务，需要设置环境变量：
+为了让 Claude Code 连接到 TokenLink，需要设置 `ANTHROPIC_BASE_URL=https://tokenlink.one`（不加 `/v1`）和 `ANTHROPIC_AUTH_TOKEN`：
 
 <Callout type="info" title="一键设置 Claude Code 环境变量">
   输入命令：
@@ -343,7 +462,7 @@ iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/
 
 #### 2.设置环境变量
 
-为了让 Claude Code 连接到你的中转服务，需要设置两个环境变量：
+为了让 Claude Code 连接到 TokenLink，需要设置 `ANTHROPIC_BASE_URL=https://tokenlink.one`（不加 `/v1`）和 `ANTHROPIC_AUTH_TOKEN`：
 
 <Callout type="info" title="一键修改环境变量">
   输入命令：

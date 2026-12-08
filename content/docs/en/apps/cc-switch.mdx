@@ -1,15 +1,7 @@
 ---
 title: CC Switch - All-in-One AI CLI Management Tool
-description: CC Switch tutorial — a cross-platform tool for unified management of Claude Code, Codex & Gemini CLI provider configs, MCP servers, and system prompts. One-click import from New API.
+description: CC Switch tutorial — a cross-platform tool for unified management of Claude Code, Codex & Gemini CLI provider configs, MCP servers, and system prompts. One-click import from the TokenLink console.
 ---
-
-<Callout type="info" title="Chat Settings Option">
-  In the New API console under System Settings -> Chat Settings, you can add the following shortcut to enable one-click fill for CC Switch from the token management page:
-</Callout>
-
-    ```json
-    { "CC Switch": "ccswitch" }
-    ```
 
 <Callout type="info">
   🔀 CC Switch is an open-source, cross-platform all-in-one AI CLI management tool. It supports
@@ -43,13 +35,26 @@ description: CC Switch tutorial — a cross-platform tool for unified management
 - **Web version** — Browser-accessible interface for headless servers / SSH environments
 - **CLI version** — Both interactive menu-driven and command-line modes
 
-## NewAPI Integration
+## Connect to TokenLink
 
-CC Switch supports the `ccswitch://` Deep Link protocol, allowing one-click provider config import from the New API token management page.
+CC Switch supports the `ccswitch://` Deep Link protocol, allowing one-click provider config import from the API Keys page of the [TokenLink console](https://tokenlink.one).
+
+<Callout type="warn" title="Base URLs differ per app">
+  - **Claude** (Claude Code, Anthropic protocol): `https://tokenlink.one` — **no** `/v1`.
+  - **Codex** (OpenAI protocol): `https://tokenlink.one/v1`.
+
+  One-click import fills these in for you; use them when adding or editing a provider manually.
+</Callout>
+
+<Callout type="info" title="Same on every OS">
+  The import dialog and provider settings are identical on macOS, Windows and Linux; only installation differs (see [Installation](#installation)). After import, CC Switch writes the tool's own config (Claude Code: `~/.claude/settings.json`; Codex: `~/.codex/`; on Windows under `%USERPROFILE%`). After switching providers, **open a new terminal** before starting `claude` / `codex`.
+  - Clicking CC Switch in the console does nothing: make sure CC Switch is installed and has been opened at least once (on Linux an AppImage may not register the `ccswitch://` handler; use the `.deb` or add the provider manually).
+  - If you run Claude Code / Codex inside WSL, the Windows CC Switch writes to your Windows user folder, not WSL; configure WSL manually per the [Claude Code](/en/docs/apps/claude-code#windows-wsl) / [Codex](/en/docs/apps/codex-cli#windows-wsl2-recommended) pages.
+</Callout>
 
 ### Configuration Steps
 
-1. **On the New API token management page, click the dropdown menu for the corresponding token**
+1. **On the API Keys page of the TokenLink console, click the dropdown menu for the corresponding token**
    Select the **CC Switch** option from the menu. The system will automatically launch CC Switch and open the configuration dialog.
 
 2. **Complete the configuration in the dialog**
@@ -108,3 +113,13 @@ Default port `17666`, access via browser at `http://localhost:17666`.
 - [Changelog](https://github.com/farion1231/cc-switch/blob/main/CHANGELOG.md)
 - [Web Version Repository](https://github.com/cp-yu/cc-switch-web)
 - [CLI Version Repository](https://github.com/thomas-jack/cc-switch-cli)
+
+## Admin note
+
+<Callout type="info" title="Chat Settings Option">
+  In the console under System Settings -> Chat Settings, you can add the following shortcut to enable one-click fill for CC Switch from the token management page:
+</Callout>
+
+    ```json
+    { "CC Switch": "ccswitch" }
+    ```

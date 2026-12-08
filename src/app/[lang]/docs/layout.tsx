@@ -9,6 +9,30 @@ import 'katex/dist/katex.min.css';
 import { notFound } from 'next/navigation';
 import { i18n } from '@/lib/i18n';
 
+/**
+ * Operator / admin sections. These root folders stay fully reachable (same
+ * URLs, own sidebar) but are hidden from the default tab bar; a tab only
+ * appears while the reader is inside it. Regular key users see "Get started"
+ * plus a single "Ops / Admin" entry (content/docs/<lang>/ops) instead.
+ */
+const OPS_TABS = new Set([
+  'guide',
+  'installation',
+  'api',
+  'skills',
+  'plugins',
+  'support',
+  'legal',
+  'business',
+]);
+
+function folderKey(id: unknown): string {
+  return String(id ?? '')
+    .split('/')
+    .filter(Boolean)
+    .pop() ?? '';
+}
+
 export default async function Layout({
   params,
   children,
@@ -34,7 +58,10 @@ export default async function Layout({
       sidebar={{
         defaultOpenLevel: 0,
         tabs: {
-          transform(option, node) {
+          transform(rawOption, node) {
+            const option = OPS_TABS.has(folderKey(node.$id))
+              ? { ...rawOption, unlisted: true }
+              : rawOption;
             if (!node.icon) return option;
 
             return {

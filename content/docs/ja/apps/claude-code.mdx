@@ -1,12 +1,91 @@
 ---
 title: Claude Code
-description: Claude Code 設定ガイド — Anthropic のターミナルベースのコーディングエージェントを New API で利用。コード理解、マルチファイル編集、IDE統合に対応。
+description: Claude Code 設定ガイド — Anthropic のターミナルベースのコーディングエージェントを TokenLink で利用（ANTHROPIC_BASE_URL=https://tokenlink.one、/v1 なし）。コード理解、マルチファイル編集、IDE統合に対応。
 ---
 
 <Callout type="info" title="プロジェクト紹介">
   ターミナルで直接、Claudeの絶大なパワーを解き放ちましょう。数百万行のコードベースを瞬時に検索。数時間かかるワークフローを単一のコマンドに変換。あなたのツール。あなたのワークフロー。あなたのコードベースが、思考の速度で進化します。
 
   - 公式ホームページ：[https://www.anthropic.com/claude-code](https://www.anthropic.com/claude-code)
+</Callout>
+
+## TokenLink への接続（まずここを読む）
+
+<Callout type="warn" title="Claude Code のアドレスに /v1 は付けない">
+  Claude Code は Anthropic プロトコルを使います。Base URL は **`https://tokenlink.one`**（`/v1` は**付けない**）。Claude Code が自動で `/v1/messages` を付けるため、`/v1` を付けると `/v1/v1/messages` になります。
+</Callout>
+
+設定する環境変数は 2 つだけで、どの OS でも同じです。
+
+| 環境変数 | 値 |
+| --- | --- |
+| `ANTHROPIC_BASE_URL` | `https://tokenlink.one`（`/v1` なし） |
+| `ANTHROPIC_AUTH_TOKEN` | TokenLink の API キー（`sk-…`） |
+
+インストールコマンドは [Claude Code 公式ドキュメント](https://docs.anthropic.com/en/docs/claude-code/setup) に基づきます。
+
+### macOS
+
+macOS の既定シェルは zsh です（プロファイル `~/.zshrc`。bash の場合は `~/.bashrc`）。
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.zshrc
+echo 'export ANTHROPIC_AUTH_TOKEN="sk-..."' >> ~/.zshrc   # TokenLink キーに置き換え
+source ~/.zshrc
+echo $ANTHROPIC_BASE_URL      # https://tokenlink.one と表示されれば OK
+claude --version
+claude
+```
+
+### Linux
+
+多くのディストリビューションは bash です（プロファイル `~/.bashrc`。zsh の場合は `~/.zshrc`）。
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.bashrc
+echo 'export ANTHROPIC_AUTH_TOKEN="sk-..."' >> ~/.bashrc   # TokenLink キーに置き換え
+source ~/.bashrc
+echo $ANTHROPIC_BASE_URL      # https://tokenlink.one と表示されれば OK
+claude --version
+claude
+```
+
+### Windows（PowerShell）
+
+先に [Git for Windows](https://git-scm.com/downloads/win) をインストールしてください（Windows 版 Claude Code は Git Bash を使用します）。
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+# Node.js 18+ がある場合：npm install -g @anthropic-ai/claude-code
+[Environment]::SetEnvironmentVariable('ANTHROPIC_BASE_URL', 'https://tokenlink.one', 'User')
+[Environment]::SetEnvironmentVariable('ANTHROPIC_AUTH_TOKEN', 'sk-...', 'User')
+```
+
+PowerShell を**開き直して**から確認・起動します：`echo $env:ANTHROPIC_BASE_URL` → `claude`。Git が既定以外の場所にある場合は `CLAUDE_CODE_GIT_BASH_PATH` に `bash.exe` のパス（例：`C:\Program Files\Git\bin\bash.exe`）を設定します。
+
+### Windows（WSL）
+
+WSL 内で開発する場合は、**WSL のターミナル内で**上記 [Linux](#linux) の手順を実行してください。Windows のユーザー環境変数は WSL に引き継がれません。
+
+### 別の方法：settings.json（全 OS 共通）
+
+`~/.claude/settings.json`（Windows：`%USERPROFILE%\.claude\settings.json`）：
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://tokenlink.one",
+    "ANTHROPIC_AUTH_TOKEN": "sk-..."
+  }
+}
+```
+
+[CC Switch](/ja/docs/apps/cc-switch) でコンソールからインポートすることもできます。起動後 `/model` でモデルを選択します（利用可能なモデルは TokenLink コンソールを参照）。
+
+<Callout type="info" title="以下の図解ガイドについて">
+  以下の図解ガイドとワンクリックスクリプトは上流 New API ドキュメント由来です。スクリプトを使う場合、アドレスには `https://tokenlink.one`（`/v1` なし）を入力してください。上記の手動設定を推奨します。
 </Callout>
 
 ## 動作デモ

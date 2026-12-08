@@ -1,0 +1,114 @@
+---
+title: OpenCode
+description: 在 OpenCode 中接入 TokenLink：Provider 使用 OpenAI 兼容（@ai-sdk/openai-compatible），Base URL 填 https://tokenlink.one/v1，填入 API Key 和模型 ID。
+---
+
+[OpenCode](https://opencode.ai) 是开源的终端 AI 编程助手。通过「OpenAI 兼容」Provider 即可使用 TokenLink 的模型。
+
+<Callout type="warn" title="Base URL 必须是 https://tokenlink.one/v1">
+  - **不要**省略 `/v1`（写成 `https://tokenlink.one` 会请求到控制台网页，表现为超时或报错）。
+  - **不要**在末尾追加 `/chat/completions`，OpenCode 会自己拼接接口路径。
+</Callout>
+
+## 需要准备
+
+| 项目 | 值 |
+| --- | --- |
+| Provider 类型 | OpenAI 兼容（`@ai-sdk/openai-compatible`） |
+| Base URL | `https://tokenlink.one/v1` |
+| API Key | 你的 TokenLink 密钥（`sk-` 开头），见[创建与管理 API 密钥](/zh/docs/user/api-keys) |
+| 模型 ID | 从控制台模型广场复制，与控制台显示完全一致 |
+
+## 配置步骤
+
+**三个系统的配置文件内容完全相同**，区别只是安装命令、配置文件位置和环境变量的写法。安装命令来自 [OpenCode 官方文档](https://opencode.ai/docs)。
+
+### 1. 安装 OpenCode 并设置密钥
+
+**macOS**
+
+```bash
+# 官方安装脚本（也可用 npm i -g opencode-ai）
+curl -fsSL https://opencode.ai/install | bash
+
+# 把密钥写入 shell 配置（macOS 默认 zsh；把 sk-... 换成你的 TokenLink 密钥）
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.zshrc
+source ~/.zshrc
+```
+
+**Linux**
+
+```bash
+# 官方安装脚本（也可用 npm i -g opencode-ai）
+curl -fsSL https://opencode.ai/install | bash
+
+# 把密钥写入 shell 配置（bash；用 zsh 则写入 ~/.zshrc）
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.bashrc
+source ~/.bashrc
+```
+
+**Windows（PowerShell）**
+
+```powershell
+# 任选一种：npm（需 Node.js）、Scoop 或 Chocolatey
+npm i -g opencode-ai
+# scoop install opencode
+# choco install opencode
+
+# 写入当前用户的环境变量，完成后关闭并重新打开终端
+[Environment]::SetEnvironmentVariable('TOKENLINK_API_KEY', 'sk-...', 'User')
+```
+
+Windows 上如在 WSL 中使用 OpenCode，请在 WSL 终端里按上面 Linux 的步骤操作（Windows 用户环境变量不会带进 WSL）。
+
+### 2. 编辑配置文件（三个系统内容相同）
+
+全局配置文件位置：
+
+| 系统 | 路径 |
+| --- | --- |
+| macOS / Linux / WSL | `~/.config/opencode/opencode.json` |
+| Windows | `%USERPROFILE%\.config\opencode\opencode.json` |
+
+也可以放在项目根目录的 `opencode.json`（只对该项目生效）。内容：
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "tokenlink": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "TokenLink",
+      "options": {
+        "baseURL": "https://tokenlink.one/v1",
+        "apiKey": "{env:TOKENLINK_API_KEY}"
+      },
+      "models": {
+        "<模型ID>": { "name": "<显示名称>" }
+      }
+    }
+  }
+}
+```
+
+- 把 `<模型ID>` 替换为控制台中复制的模型名称；需要多个模型时在 `models` 中继续添加。
+- `baseURL` 保持 `https://tokenlink.one/v1`：不能省略 `/v1`，也不要追加 `/chat/completions`。
+
+### 3. 启动并测试
+
+在**新打开的终端**中进入项目目录，运行 `opencode`，用 `/models` 选择 **TokenLink** 下的模型，发送一条消息测试。
+
+## 排错
+
+| 现象 | 处理 |
+| --- | --- |
+| 超时、返回 HTML、无法解析响应 | `baseURL` 少了 `/v1`，改为 `https://tokenlink.one/v1` |
+| 404 | `baseURL` 末尾多了 `/chat/completions`，删掉 |
+| 401 | 检查环境变量 `TOKENLINK_API_KEY` 是否在启动 OpenCode 的终端中生效 |
+| 模型不存在 | 模型 ID 与控制台不一致，或密钥无该模型权限 |
+
+更多见[常见错误](/zh/docs/user/errors)。
+
+<Callout type="info" title="OpenCode、OpenBot、AQBot 不是同一个产品">
+  说「openbot」时通常指的是 OpenCode；三者的区别见 [OpenBot（可选）](/zh/docs/apps/openbot)。
+</Callout>

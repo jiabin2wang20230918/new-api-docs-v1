@@ -1,97 +1,60 @@
 ---
-title: 快速开始
-description: 部署 New API，配置模型渠道与 API 密钥，完成第一次 AI API 调用。
+title: 欢迎使用 TokenLink
+description: TokenLink 是统一的 AI API 网关。你只需要管理员发放的账号、一个 API Key 和正确的 API 地址，就能在 SDK 和各类客户端中调用模型。
 ---
 
-import { Blocks, BookOpen, Bot, Boxes, Code2, Container, Headphones, KeyRound, Network, Puzzle } from 'lucide-react';
+import { AlertTriangle, Bot, Code2, KeyRound, Link2, LogIn, Terminal, Wallet, Wrench } from 'lucide-react';
 
-New API 是开源的 AI 网关与大模型接口管理系统。按照下面的路径，完成从部署到应用接入。
+TokenLink 是统一的 AI API 网关。使用它**只需要两样东西**：
 
-网关的适用场景、模型路由、访问控制与部署要求见[开源 AI 网关详情](https://www.newapi.ai/zh/ai-gateway)（[国内站](https://www.newapi.pro/zh/ai-gateway)）。
+1. **API Key**（以 `sk-` 开头，在控制台创建）
+2. **正确的 API 地址**（OpenAI 兼容和 Anthropic 兼容的地址**不同**，见下表）
 
-## 开始使用 New API
+<Callout type="warn" title="本站不开放自助注册">
+  TokenLink 关闭了公开注册，账号由管理员开通。拿到账号后在 [https://tokenlink.one](https://tokenlink.one) 登录控制台。详见[登录与账号](/zh/docs/user/account)。
+</Callout>
+
+## API 地址速查（必读）
+
+| 用途 | 填写的 Base URL |
+| --- | --- |
+| OpenAI 兼容：OpenAI SDK、Chat Completions、Responses、OpenCode、Cherry Studio、Cursor、Codex 及多数客户端 | `https://tokenlink.one/v1` |
+| Anthropic 兼容：Claude Code、Anthropic SDK、Messages 接口 | `https://tokenlink.one`（**不要**加 `/v1`） |
+
+OpenAI 兼容客户端漏写 `/v1` 时，请求会打到控制台网页（返回 HTML），表现为超时或解析失败。完整说明见 [API 地址怎么填](/zh/docs/user/api-address)。
+
+## 三步开始
 
 <Cards className="sm:grid-cols-3">
-  <Card
-    icon={<Boxes />}
-    title="1. 部署实例"
-    description="选择 Docker、面板或集群部署，启动你的 New API。"
-    href="/zh/docs/installation"
-  />
-  <Card
-    icon={<Network />}
-    title="2. 配置模型渠道"
-    description="添加上游服务商，配置密钥与可用模型。"
-    href="/zh/docs/guide/feature-guide/admin/channel"
-  />
-  <Card
-    icon={<KeyRound />}
-    title="3. 创建 API 密钥"
-    description="为应用创建 API 密钥，开始调用统一 AI 接口。"
-    href="/zh/docs/guide/feature-guide/user/token"
-  />
+  <Card icon={<LogIn />} title="1. 登录控制台" description="使用管理员发放的账号登录 tokenlink.one。" href="/zh/docs/user/account" />
+  <Card icon={<KeyRound />} title="2. 创建 API 密钥" description="在控制台「API 密钥」页创建并复制 Key。" href="/zh/docs/user/api-keys" />
+  <Card icon={<Link2 />} title="3. 填对 API 地址" description="OpenAI 兼容用 /v1，Anthropic 兼容不加 /v1。" href="/zh/docs/user/api-address" />
 </Cards>
 
-## 选择部署方式
+## 接入你的工具
 
 <Cards>
-  <Card
-    icon={<Boxes />}
-    title="Docker Compose 部署"
-    description="编排 New API、MySQL 与 Redis 等服务。"
-    href="/zh/docs/installation/deployment-methods/docker-compose-installation"
-  />
-  <Card
-    icon={<Container />}
-    title="Docker 单容器部署"
-    description="使用 Docker 镜像快速启动，适合体验与小规模使用。"
-    href="/zh/docs/installation/deployment-methods/docker-installation"
-  />
+  <Card icon={<Code2 />} title="第一次调用（curl / OpenAI SDK）" description="复制即用的最小示例。" href="/zh/docs/user/first-call" />
+  <Card icon={<Terminal />} title="OpenCode" description="Provider 选 OpenAI 兼容，Base URL 填 https://tokenlink.one/v1。" href="/zh/docs/apps/opencode" />
+  <Card icon={<Terminal />} title="Claude Code" description="ANTHROPIC_BASE_URL 填 https://tokenlink.one（无 /v1）。" href="/zh/docs/apps/claude-code" />
+  <Card icon={<Bot />} title="Cherry Studio" description="桌面 AI 客户端。" href="/zh/docs/apps/cherry-studio" />
+  <Card icon={<Bot />} title="CC Switch" description="从控制台一键导入 Claude Code / Codex 配置。" href="/zh/docs/apps/cc-switch" />
+  <Card icon={<Terminal />} title="Cursor" description="Override OpenAI Base URL 填 https://tokenlink.one/v1。" href="/zh/docs/apps/cursor" />
 </Cards>
 
-需要图形化面板、集群或本地开发？查看[全部部署方式](/zh/docs/installation)。
+更多客户端（Codex CLI、AQBot、OpenClaw……）及 OpenBot / OpenCode / AQBot 的区别，见[客户端接入](/zh/docs/apps)。
 
-## 继续探索
+## 用量与排错
 
 <Cards>
-  <Card
-    icon={<BookOpen />}
-    title="使用指南"
-    description="按用户、管理员和系统设置了解控制台的各项功能。"
-    href="/zh/docs/guide/feature-guide"
-  />
-  <Card
-    icon={<Code2 />}
-    title="API 参考"
-    description="查阅接口参数、响应格式和调用示例。"
-    href="/zh/docs/api"
-  />
-  <Card
-    icon={<Bot />}
-    title="AI 应用接入"
-    description="连接 AI 客户端与开发工具。"
-    href="/zh/docs/apps"
-  />
-  <Card
-    icon={<Puzzle />}
-    title="Skills"
-    description="在 AI 编程助手中使用和管理 New API。"
-    href="/zh/docs/skills"
-  />
-  <Card
-    icon={<Blocks />}
-    title="任务插件"
-    description="安装与开发图片、视频、音乐生成插件。"
-    href="/zh/docs/plugins"
-  />
-  <Card
-    icon={<Headphones />}
-    title="帮助支持"
-    description="常见问题、故障排查与社区交流。"
-    href="/zh/docs/support"
-  />
+  <Card icon={<Wallet />} title="额度与用量" description="查看余额、使用日志与密钥额度。" href="/zh/docs/user/quota-usage" />
+  <Card icon={<AlertTriangle />} title="常见错误" description="401/403、/v1 多写或少写、模型不可用、流式问题。" href="/zh/docs/user/errors" />
 </Cards>
 
-你也可以[浏览插件市场](/zh/plugins)或了解[商务合作](/zh/docs/business)。
+<Callout type="info" title="管理员 / 运维人员">
+  部署、渠道、倍率、系统设置与管理 API 等内容在[运维 / 管理员文档](/zh/docs/ops)。
+</Callout>
 
-项目与生态信息请访问 [New API 官网（newapi.ai）](https://www.newapi.ai/) 或 [New API 官网（newapi.pro）](https://www.newapi.pro/)。
+---
+
+TokenLink 基于开源项目 [New API](https://github.com/QuantumNous/new-api) 构建。使用本服务须遵守[可接受使用政策](/zh/docs/legal/acceptable-use)。

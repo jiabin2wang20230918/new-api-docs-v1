@@ -1,0 +1,21 @@
+{
+  "title": "Get Started",
+  "description": "For key holders: sign in, API keys, API addresses and client setup",
+  "icon": "Rocket",
+  "root": true,
+  "pages": [
+    "---Getting started---",
+    "../index",
+    "account",
+    "api-keys",
+    "api-address",
+    "first-call",
+    "quota-usage",
+    "...../apps",
+    "---Troubleshooting---",
+    "errors",
+    "---More---",
+    "../guide/feature-guide/user",
+    "admin-docs"
+  ]
+}

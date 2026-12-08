@@ -1,0 +1,67 @@
+---
+title: API 地址怎么填（OpenAI vs Anthropic）
+description: TokenLink 的 OpenAI 兼容 Base URL 是 https://tokenlink.one/v1，Anthropic 兼容（Claude Code / Messages）Base URL 是 https://tokenlink.one，不要加 /v1。
+---
+
+<Callout type="warn" title="最常见的接入错误就是 /v1 填错">
+  - **OpenAI 兼容**客户端：Base URL 必须以 `/v1` 结尾。
+  - **Anthropic 兼容**客户端（Claude Code 等）：Base URL **不要**带 `/v1`。
+</Callout>
+
+## 对照表
+
+| 协议 / 场景 | Base URL（填到客户端里） | 客户端实际请求的完整地址 |
+| --- | --- | --- |
+| OpenAI 兼容：OpenAI SDK、Chat Completions、OpenCode、Cherry Studio、Cursor、大多数客户端 | `https://tokenlink.one/v1` | `https://tokenlink.one/v1/chat/completions` |
+| OpenAI Responses（Codex 等） | `https://tokenlink.one/v1` | `https://tokenlink.one/v1/responses` |
+| 模型列表 | `https://tokenlink.one/v1` | `https://tokenlink.one/v1/models` |
+| Anthropic 兼容：Claude Code、Anthropic SDK、Messages | `https://tokenlink.one`（**无** `/v1`） | `https://tokenlink.one/v1/messages`（`/v1/messages` 由客户端自己拼接） |
+
+- 控制台地址和 API 根域名都是 `tokenlink.one`，但 OpenAI 兼容客户端少了 `/v1` 时，请求会落到控制台网页，返回的是 HTML，客户端常表现为**超时**或「无法解析响应」。
+- Anthropic 兼容客户端会自己追加 `/v1/messages`；如果你填了 `https://tokenlink.one/v1`，实际请求会变成 `/v1/v1/messages` 而失败。
+- Base URL 里**不要**带具体接口路径（如 `/chat/completions`），客户端会自己追加。
+
+## 示例
+
+### Chat Completions（OpenAI 兼容）
+
+```bash
+curl https://tokenlink.one/v1/chat/completions \
+  -H "Authorization: Bearer $TOKENLINK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "<模型名称>", "messages": [{"role": "user", "content": "你好"}]}'
+```
+
+### Responses（OpenAI 兼容）
+
+```bash
+curl https://tokenlink.one/v1/responses \
+  -H "Authorization: Bearer $TOKENLINK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "<模型名称>", "input": "你好"}'
+```
+
+### Messages（Anthropic 兼容）
+
+```bash
+curl https://tokenlink.one/v1/messages \
+  -H "x-api-key: $TOKENLINK_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "<模型名称>", "max_tokens": 256, "messages": [{"role": "user", "content": "你好"}]}'
+```
+
+<Callout type="info">
+  `<模型名称>` 请从控制台的模型广场或你的密钥可用模型中复制，也可以请求 `https://tokenlink.one/v1/models` 查看。各模型支持哪些协议以控制台显示为准。
+</Callout>
+
+## 按客户端速查
+
+| 客户端 | 填写 |
+| --- | --- |
+| [OpenCode](/zh/docs/apps/opencode) | OpenAI 兼容 Provider，`baseURL` = `https://tokenlink.one/v1` |
+| [Cherry Studio](/zh/docs/apps/cherry-studio) | API 地址 `https://tokenlink.one/v1` |
+| [Cursor](/zh/docs/apps/cursor) | Override OpenAI Base URL = `https://tokenlink.one/v1` |
+| [Codex CLI](/zh/docs/apps/codex-cli) | `https://tokenlink.one/v1` |
+| [Claude Code](/zh/docs/apps/claude-code) | `ANTHROPIC_BASE_URL` = `https://tokenlink.one`（无 `/v1`） |
+| [CC Switch](/zh/docs/apps/cc-switch) | Claude：`https://tokenlink.one`；Codex：`https://tokenlink.one/v1` |

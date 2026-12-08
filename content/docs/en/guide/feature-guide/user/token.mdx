@@ -96,17 +96,17 @@ The dialog has three sections: “Basic Information”, “Quota Settings”, an
 
 **Calling models**
 
-1. In a client, the API address usually comes without `/v1`. Most OpenAI-compatible clients expect the API address followed by `/v1` in the Base URL field. Check your client’s documentation.
+1. In a client, the API address usually comes without `/v1`. Most OpenAI-compatible clients expect the API address followed by `/v1` in the Base URL field. Check your client’s documentation. On TokenLink: OpenAI-compatible clients use `https://tokenlink.one/v1`; Anthropic-compatible clients (Claude Code) use `https://tokenlink.one`. See [API addresses](/en/docs/user/api-address).
 2. For a direct request, append the endpoint path to the API address. The example below uses `/v1/chat/completions` for the chat endpoint.
 
 ```bash
-curl https://your-host/v1/chat/completions \
+curl https://tokenlink.one/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer sk-xxxxxxxx" \
   -d '{"model":"模型名称","messages":[{"role":"user","content":"你好"}]}'
 ```
 
-- Replace `https://your-host` with the API address you copied, `sk-xxxxxxxx` with your API key, and `模型名称` with an available model name.<br/>This command works in macOS and Linux terminals and in Git Bash on Windows.
+- The example uses TokenLink's API address `https://tokenlink.one`; replace `sk-xxxxxxxx` with your API key, and `模型名称` with an available model name.<br/>This command works in macOS and Linux terminals and in Git Bash on Windows.
 - To see which models the key can call, send a request to the API address with `/v1/models` appended. See <a href="/en/docs/api/ai-model/models/list/listmodels" target="_blank" rel="noopener noreferrer">List Models (Native OpenAI Format)</a>.<br/>For other endpoints and parameters, see the API documentation, including <a href="/en/docs/api/ai-model/chat/openai/createchatcompletion" target="_blank" rel="noopener noreferrer">ChatCompletions Format</a>.
 
 <Callout type="warn" title="Keep Your API Key Secure">

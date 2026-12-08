@@ -1,0 +1,31 @@
+---
+title: 最初のリクエスト（curl / OpenAI SDK）
+description: Base URL https://tokenlink.one/v1 とコンソールからコピーしたモデル名で、curl または OpenAI SDK から最初のリクエストを送ります。
+---
+
+```bash
+export TOKENLINK_API_KEY="sk-..."
+
+curl https://tokenlink.one/v1/models -H "Authorization: Bearer $TOKENLINK_API_KEY"
+
+curl https://tokenlink.one/v1/chat/completions \
+  -H "Authorization: Bearer $TOKENLINK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "<model-name>", "messages": [{"role": "user", "content": "一文で自己紹介して"}]}'
+```
+
+## OpenAI SDK（Python）
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://tokenlink.one/v1", api_key=os.environ["TOKENLINK_API_KEY"])
+resp = client.chat.completions.create(
+    model="<model-name>",
+    messages=[{"role": "user", "content": "一文で自己紹介して"}],
+)
+print(resp.choices[0].message.content)
+```
+
+失敗した場合は [よくあるエラー](/ja/docs/user/errors) を確認してください（特に `/v1` とモデル名）。

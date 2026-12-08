@@ -1,0 +1,73 @@
+---
+title: First call (curl / OpenAI SDK)
+description: Send your first request to TokenLink with curl or the OpenAI SDK using base URL https://tokenlink.one/v1 and a model name copied from the console.
+---
+
+You need:
+
+1. An API key (`sk-…`) — see [Create & manage API keys](/en/docs/user/api-keys).
+2. A model name — copy it from the console's model marketplace, or list models below.
+
+```bash
+export TOKENLINK_API_KEY="sk-..."   # your key
+```
+
+## List available models
+
+```bash
+curl https://tokenlink.one/v1/models \
+  -H "Authorization: Bearer $TOKENLINK_API_KEY"
+```
+
+## curl
+
+```bash
+curl https://tokenlink.one/v1/chat/completions \
+  -H "Authorization: Bearer $TOKENLINK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "<model-name>",
+    "messages": [{"role": "user", "content": "Introduce yourself in one sentence"}]
+  }'
+```
+
+## OpenAI SDK (Python)
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://tokenlink.one/v1",
+    api_key=os.environ["TOKENLINK_API_KEY"],
+)
+
+resp = client.chat.completions.create(
+    model="<model-name>",
+    messages=[{"role": "user", "content": "Introduce yourself in one sentence"}],
+)
+print(resp.choices[0].message.content)
+```
+
+## OpenAI SDK (Node.js)
+
+```js
+import OpenAI from 'openai';
+
+const client = new OpenAI({
+  baseURL: 'https://tokenlink.one/v1',
+  apiKey: process.env.TOKENLINK_API_KEY,
+});
+
+const resp = await client.chat.completions.create({
+  model: '<model-name>',
+  messages: [{ role: 'user', content: 'Introduce yourself in one sentence' }],
+});
+console.log(resp.choices[0].message.content);
+```
+
+## After it works
+
+- The request and its cost appear in the console's usage log — see [Quota & usage](/en/docs/user/quota-usage).
+- If it fails, check [Common errors](/en/docs/user/errors), especially `/v1` and the model name.
+- Anthropic / Claude examples: [API addresses](/en/docs/user/api-address).

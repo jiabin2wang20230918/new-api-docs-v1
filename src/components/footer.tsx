@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Github, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { getLocalePath } from '@/lib/i18n';
 
 interface FooterProps {
@@ -20,11 +20,6 @@ const DockerIcon = (
 // Shared Data (same across all languages)
 // ============================================
 const socialLinks: { name: string; href: string; icon: React.ReactNode }[] = [
-  {
-    name: 'GitHub',
-    href: 'https://github.com/jiabin2wang20230918/new-api',
-    icon: <Github className="size-4" />,
-  },
   {
     name: 'Docker',
     href: 'https://hub.docker.com/r/calciumion/new-api',
@@ -53,9 +48,9 @@ const internalPaths = {
   aboutProject: 'docs/guide/wiki/basic-concepts/project-introduction',
   contactUs: 'docs/support/community-interaction',
   features: 'docs/guide/wiki/basic-concepts/features-introduction',
-  installation: 'docs/installation',
-  userGuide: 'docs/guide/home',
-  apiDocs: 'docs/api',
+  installation: 'docs/ops',
+  userGuide: 'docs',
+  apiDocs: 'docs/user/api-address',
 } as const;
 
 // ============================================
@@ -97,9 +92,9 @@ const translations: Record<string, FooterTranslation> = {
       },
       docs: {
         title: '文档',
-        installation: '安装部署',
-        userGuide: '使用指南',
-        apiDocs: 'API 文档',
+        installation: '运维 / 管理员',
+        userGuide: '快速上手',
+        apiDocs: 'API 地址',
       },
       relatedProjects: '相关项目',
     },
@@ -116,9 +111,9 @@ const translations: Record<string, FooterTranslation> = {
       },
       docs: {
         title: 'Docs',
-        installation: 'Installation',
-        userGuide: 'User Guide',
-        apiDocs: 'API Docs',
+        installation: 'Ops / Admin',
+        userGuide: 'Get Started',
+        apiDocs: 'API Addresses',
       },
       relatedProjects: 'Related Projects',
     },
@@ -135,9 +130,9 @@ const translations: Record<string, FooterTranslation> = {
       },
       docs: {
         title: 'ドキュメント',
-        installation: 'インストール',
-        userGuide: 'ユーザーガイド',
-        apiDocs: 'APIドキュメント',
+        installation: '運用 / 管理者',
+        userGuide: 'はじめに',
+        apiDocs: 'API アドレス',
       },
       relatedProjects: '関連プロジェクト',
     },
@@ -167,12 +162,12 @@ function buildSections(
     {
       title: t.sections.docs.title,
       links: [
+        { label: t.sections.docs.userGuide, href: internalPaths.userGuide },
+        { label: t.sections.docs.apiDocs, href: internalPaths.apiDocs },
         {
           label: t.sections.docs.installation,
           href: internalPaths.installation,
         },
-        { label: t.sections.docs.userGuide, href: internalPaths.userGuide },
-        { label: t.sections.docs.apiDocs, href: internalPaths.apiDocs },
       ],
     },
     {

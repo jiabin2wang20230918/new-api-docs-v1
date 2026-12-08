@@ -92,17 +92,17 @@ import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 5. 将 API 地址粘贴填写到客户端中。
 
 **调用方式：**
-1. 客户端：API 地址通常不带 `/v1`，多数 OpenAI 兼容客户端的 Base URL 需填写 API 地址加 `/v1`，以客户端说明为准。
+1. 客户端：API 地址通常不带 `/v1`，多数 OpenAI 兼容客户端的 Base URL 需填写 API 地址加 `/v1`，以客户端说明为准。TokenLink 中：OpenAI 兼容填 `https://tokenlink.one/v1`，Anthropic 兼容（Claude Code）填 `https://tokenlink.one`，见 [API 地址怎么填](/zh/docs/user/api-address)。
 2. 请求：请求地址为 API 地址加接口路径，例如聊天接口为 API 地址加 `/v1/chat/completions`，示例如下。
 
 ```bash
-curl https://your-host/v1/chat/completions \
+curl https://tokenlink.one/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer sk-xxxxxxxx" \
   -d '{"model":"模型名称","messages":[{"role":"user","content":"你好"}]}'
 ```
 
-- 将 `https://your-host` 替换为复制的 API 地址，`sk-xxxxxxxx` 替换为 API 密钥，`模型名称` 替换为可用的模型名称。<br/>该命令适用于 macOS、Linux 终端和 Windows 的 Git Bash。
+- 示例使用 TokenLink 的 API 地址 `https://tokenlink.one`，`sk-xxxxxxxx` 替换为 API 密钥，`模型名称` 替换为可用的模型名称。<br/>该命令适用于 macOS、Linux 终端和 Windows 的 Git Bash。
 - 可请求 API 地址加 `/v1/models`，获取该密钥可用模型信息：<br/>见<a href="/zh/docs/api/ai-model/models/list/listmodels" target="_blank" rel="noopener noreferrer">列出模型（原生 OpenAI 格式）</a>。其他接口和参数见 <a href="/zh/docs/api/ai-model/chat/openai/createchatcompletion" target="_blank" rel="noopener noreferrer">ChatCompletions 格式</a> 等 API 文档。
 
 <Callout type="warn" title="注意保管密钥">

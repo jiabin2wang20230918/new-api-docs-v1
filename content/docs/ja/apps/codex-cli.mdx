@@ -1,6 +1,6 @@
 ---
-title: OpenAI Codex CLI インストールガイド - Windows、macOS、LinuxでターミナルAIプログラミングアシスタントをインストールし、New APIと連携します。サンドボックスポリシーとアトミックパッチ編集をサポート。
-description: OpenAI Codex CLI インストールガイド - Windows、macOS、LinuxでターミナルAIプログラミングアシスタントをインストールし、New APIと連携します。サンドボックスポリシーとアトミックパッチ編集をサポート。
+title: OpenAI Codex CLI
+description: OpenAI Codex CLI インストールガイド - Windows、macOS、LinuxでターミナルAIプログラミングアシスタントをインストールし、TokenLink（https://tokenlink.one/v1）と連携します。サンドボックスポリシーとアトミックパッチ編集をサポート。
 ---
 
 <Callout type="info" title="プロジェクト紹介">
@@ -8,6 +8,63 @@ description: OpenAI Codex CLI インストールガイド - Windows、macOS、Li
 
   - 公式サイト：[https://chatgpt.com/codex](https://chatgpt.com/codex)
   - プロジェクトサイト：[https://github.com/openai/codex](https://github.com/openai/codex)
+</Callout>
+
+## TokenLink への接続（まずここを読む）
+
+<Callout type="warn" title="Codex CLI のアドレスには /v1 が必要">
+  Codex CLI は OpenAI プロトコルを使います。Base URL は **`https://tokenlink.one/v1`**（`/v1` 必須。`/chat/completions` や `/responses` は付けない）、API キーは TokenLink のキー、モデル名は TokenLink コンソールからコピーします。
+</Callout>
+
+設定ファイル `~/.codex/config.toml` の内容は **全 OS 共通** です（[Codex 公式設定ドキュメント](https://github.com/openai/codex/blob/main/docs/config.md)）：
+
+```toml
+model = "コンソールからコピーしたモデル名"
+model_provider = "tokenlink"
+
+[model_providers.tokenlink]
+name = "TokenLink"
+base_url = "https://tokenlink.one/v1"
+env_key = "TOKENLINK_API_KEY"
+wire_api = "responses"
+```
+
+新しい Codex CLI は Responses API（`/v1/responses`）を使います。404 などが出る場合は別のモデルを選ぶか、管理者に確認してください。
+
+### macOS
+
+```bash
+npm install -g @openai/codex          # Node.js が必要（brew install node）
+mkdir -p ~/.codex && nano ~/.codex/config.toml   # 上記の内容を保存
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.zshrc && source ~/.zshrc
+codex --version && codex
+```
+
+### Linux
+
+```bash
+npm install -g @openai/codex          # Node.js が必要
+mkdir -p ~/.codex && nano ~/.codex/config.toml   # 上記の内容を保存
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.bashrc && source ~/.bashrc
+codex --version && codex
+```
+
+### Windows（WSL2 推奨）
+
+PowerShell で `wsl --install` を実行して再起動し、WSL のターミナル内で上記 [Linux](#linux) の手順をそのまま実行します。設定ファイルとキーは WSL 内（`~/.codex/config.toml`、`~/.bashrc`）に置きます。Windows 側のプロジェクトは `/mnt/c/...` にあります。
+
+### Windows（ネイティブ PowerShell、任意）
+
+```powershell
+npm install -g @openai/codex          # Node.js LTS が必要
+mkdir $HOME\.codex -Force; notepad $HOME\.codex\config.toml   # 上記の内容を保存
+[Environment]::SetEnvironmentVariable('TOKENLINK_API_KEY', 'sk-...', 'User')
+```
+
+PowerShell を開き直してから `codex` を実行します。
+
+<Callout type="info" title="以下の図解ガイドについて">
+  以下の図解ガイドとワンクリックスクリプトは上流 New API ドキュメント由来です。スクリプトを使う場合、アドレスには `https://tokenlink.one/v1` を入力してください。上記の手動設定を推奨します。
 </Callout>
 
 ## デモンストレーション

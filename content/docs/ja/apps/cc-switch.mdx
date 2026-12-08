@@ -1,10 +1,14 @@
 ---
 title: CC Switch - AI CLI 統合管理ツール
-description: CC Switch チュートリアル — Claude Code・Codex・Gemini CLI の Provider 設定、MCP サーバー、システムプロンプトを統合管理するクロスプラットフォームツール。New API からワンクリック入力対応。
+description: CC Switch チュートリアル — Claude Code・Codex・Gemini CLI の Provider 設定、MCP サーバー、システムプロンプトを統合管理するクロスプラットフォームツール。TokenLink コンソールからワンクリック入力対応。
 ---
 
+<Callout type="warn" title="TokenLink への接続">
+  TokenLink コンソールの API キーページからワンクリックで導入できます。手動設定時は、Claude（Claude Code）は `https://tokenlink.one`（`/v1` なし）、Codex は `https://tokenlink.one/v1` を使用してください。
+</Callout>
+
 <Callout type="info" title="チャット設定オプション">
-  New API コンソールのシステム設定->チャット設定で、以下のショートカットを追加すると、トークン管理ページから CC Switch にワンクリックで入力できます：
+  （管理者向け）コンソールのシステム設定->チャット設定で、以下のショートカットを追加すると、トークン管理ページから CC Switch にワンクリックで入力できます：
 </Callout>
 
     ```json
@@ -43,13 +47,15 @@ description: CC Switch チュートリアル — Claude Code・Codex・Gemini CL
 - **Web バージョン** — ヘッドレスサーバー / SSH 環境向けのブラウザアクセス方式
 - **CLI バージョン** — インタラクティブメニュー方式とコマンドライン方式の両対応
 
-## NewAPI 接続方法
+## TokenLink 接続方法
 
-CC Switch は `ccswitch://` Deep Link プロトコルに対応しており、New API のトークン管理ページからワンクリックで Provider 設定をインポートできます。
+CC Switch は `ccswitch://` Deep Link プロトコルに対応しており、TokenLink コンソールの API キーページからワンクリックで Provider 設定をインポートできます。
+
+インポート画面と Provider 設定は **全 OS 共通** です（インストール方法のみ異なります。下記「インストール方法」参照）。切り替え後はターミナルを開き直してから `claude` / `codex` を起動してください。
 
 ### 設定手順
 
-1. **New API のトークン管理ページで、対象トークンのドロップダウンメニューをクリック**
+1. **TokenLink コンソールの API キーページで、対象トークンのドロップダウンメニューをクリック**
    メニューから **CC Switch** オプションを選択すると、CC Switch アプリが自動的に起動し、設定ダイアログが表示されます。
 
 2. **ダイアログで設定を完了**

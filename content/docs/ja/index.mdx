@@ -1,93 +1,51 @@
 ---
-title: クイックスタート
-description: New API をデプロイし、モデルのチャネルとトークンを設定して、最初の AI API を呼び出します。
+title: TokenLink へようこそ
+description: TokenLink は統合 AI API ゲートウェイです。管理者から発行されたアカウント、API キー、正しい API アドレスがあれば利用できます。
 ---
 
-import { BookOpen, Bot, Boxes, Code2, Container, Handshake, Headphones, KeyRound, Network, Puzzle } from 'lucide-react';
+import { AlertTriangle, Bot, Code2, KeyRound, Link2, LogIn, Terminal, Wallet } from 'lucide-react';
 
-New API は、オープンソースの AI ゲートウェイおよびモデル API 管理システムです。デプロイからアプリの接続まで、順番に進めましょう。
+TokenLink は統合 AI API ゲートウェイです。必要なのは **2 つだけ** です。
 
-## New API を使い始める
+1. **API キー**（`sk-` で始まる。コンソールで作成）
+2. **正しい API アドレス**（OpenAI 互換と Anthropic 互換で **異なります**）
+
+<Callout type="warn" title="セルフ登録はできません">
+  TokenLink の公開登録は停止しています。アカウントは管理者が発行します。発行後、[https://tokenlink.one](https://tokenlink.one) でログインしてください。詳しくは [ログインとアカウント](/ja/docs/user/account)。
+</Callout>
+
+## API アドレス早見表（必読）
+
+| 用途 | Base URL |
+| --- | --- |
+| OpenAI 互換：OpenAI SDK、Chat Completions、Responses、OpenCode、Cherry Studio、Cursor、Codex など多くのクライアント | `https://tokenlink.one/v1` |
+| Anthropic 互換：Claude Code、Anthropic SDK、Messages | `https://tokenlink.one`（`/v1` は **付けない**） |
+
+OpenAI 互換クライアントで `/v1` が抜けると、リクエストがコンソールの Web ページ（HTML）に届き、タイムアウトや解析エラーになります。詳しくは [API アドレスの設定](/ja/docs/user/api-address)。
 
 <Cards className="sm:grid-cols-3">
-  <Card
-    icon={<Boxes />}
-    title="1. インスタンスをデプロイ"
-    description="Docker、管理パネル、またはクラスターで起動します。"
-    href="/ja/docs/installation"
-  />
-  <Card
-    icon={<Network />}
-    title="2. チャネルを設定"
-    description="プロバイダー、認証情報、利用するモデルを追加します。"
-    href="/ja/docs/guide/console/channel-management"
-  />
-  <Card
-    icon={<KeyRound />}
-    title="3. API トークンを作成"
-    description="アプリ用のトークンを作成し、統一 API を呼び出します。"
-    href="/ja/docs/guide/console/api-token"
-  />
+  <Card icon={<LogIn />} title="1. ログイン" description="管理者発行のアカウントで tokenlink.one にログイン。" href="/ja/docs/user/account" />
+  <Card icon={<KeyRound />} title="2. API キーを作成" description="API キーページで作成してコピー。" href="/ja/docs/user/api-keys" />
+  <Card icon={<Link2 />} title="3. 正しいアドレスを設定" description="OpenAI 互換は /v1、Anthropic 互換は /v1 なし。" href="/ja/docs/user/api-address" />
 </Cards>
 
-## デプロイ方法を選ぶ
+## ツールを接続
 
 <Cards>
-  <Card
-    icon={<Boxes />}
-    title="Docker Compose"
-    description="New API と MySQL、Redis などのサービスを起動します。"
-    href="/ja/docs/installation/deployment-methods/docker-compose-installation"
-  />
-  <Card
-    icon={<Container />}
-    title="Docker 単一コンテナ"
-    description="Docker イメージを使って試用や小規模な環境を構築します。"
-    href="/ja/docs/installation/deployment-methods/docker-installation"
-  />
+  <Card icon={<Code2 />} title="最初のリクエスト" description="curl / OpenAI SDK の最小例。" href="/ja/docs/user/first-call" />
+  <Card icon={<Terminal />} title="OpenCode" description="OpenAI 互換プロバイダー、Base URL は https://tokenlink.one/v1。" href="/ja/docs/apps/opencode" />
+  <Card icon={<Terminal />} title="Claude Code" description="ANTHROPIC_BASE_URL = https://tokenlink.one（/v1 なし）。" href="/ja/docs/apps/claude-code" />
+  <Card icon={<Bot />} title="Cherry Studio" description="デスクトップ AI クライアント。" href="/ja/docs/apps/cherry-studio" />
+  <Card icon={<Bot />} title="CC Switch" description="コンソールから Claude Code / Codex 設定をワンクリック導入。" href="/ja/docs/apps/cc-switch" />
+  <Card icon={<Terminal />} title="Cursor" description="Override OpenAI Base URL = https://tokenlink.one/v1。" href="/ja/docs/apps/cursor" />
+  <Card icon={<Wallet />} title="クォータと使用量" description="残高、使用ログ、キーごとのクォータ。" href="/ja/docs/user/quota-usage" />
+  <Card icon={<AlertTriangle />} title="よくあるエラー" description="401/403、/v1 の過不足、モデル不可、ストリーミング。" href="/ja/docs/user/errors" />
 </Cards>
 
-管理パネル、クラスター、ローカル開発については、[すべてのデプロイ方法](/ja/docs/installation)をご覧ください。
+<Callout type="info" title="管理者 / 運用担当者">
+  デプロイ、チャネル、倍率、システム設定、管理 API は [運用 / 管理者ドキュメント](/ja/docs/ops) にあります。
+</Callout>
 
-## ドキュメントを探す
+---
 
-<Cards>
-  <Card
-    icon={<BookOpen />}
-    title="ユーザーガイド"
-    description="インスタンス、チャネル、トークン、モデルの管理。"
-    href="/ja/docs/guide/home"
-  />
-  <Card
-    icon={<Code2 />}
-    title="API リファレンス"
-    description="パラメーター、レスポンス、呼び出し例。"
-    href="/ja/docs/api"
-  />
-  <Card
-    icon={<Bot />}
-    title="AI アプリの接続"
-    description="AI クライアントや開発ツールとの連携。"
-    href="/ja/docs/apps"
-  />
-  <Card
-    icon={<Puzzle />}
-    title="Skills"
-    description="AI コーディングエージェントで New API を利用・管理。"
-    href="/ja/docs/skills"
-  />
-  <Card
-    icon={<Headphones />}
-    title="ヘルプとサポート"
-    description="よくある質問、問題の解決、コミュニティ。"
-    href="/ja/docs/support"
-  />
-  <Card
-    icon={<Handshake />}
-    title="ビジネス提携"
-    description="コラボレーションと商用サービス。"
-    href="/ja/docs/business"
-  />
-</Cards>
-
-プロジェクトとエコシステムについては、[New API 公式サイト（newapi.ai）](https://www.newapi.ai/) または [New API 公式サイト（newapi.pro）](https://www.newapi.pro/) をご覧ください。
+TokenLink はオープンソースプロジェクト [New API](https://github.com/QuantumNous/new-api) をベースに構築されています。

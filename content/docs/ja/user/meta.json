@@ -1,0 +1,21 @@
+{
+  "title": "はじめに",
+  "description": "API キー利用者向け：ログイン、API キー、API アドレス、クライアント設定",
+  "icon": "Rocket",
+  "root": true,
+  "pages": [
+    "---はじめに---",
+    "../index",
+    "account",
+    "api-keys",
+    "api-address",
+    "first-call",
+    "quota-usage",
+    "...../apps",
+    "---トラブルシューティング---",
+    "errors",
+    "---その他---",
+    "../guide/feature-guide/user",
+    "admin-docs"
+  ]
+}

@@ -1,5 +1,5 @@
 ---
-title: AI Applications
+title: Clients
 description: Supported AI applications and integration solutions
 ---
 
@@ -13,13 +13,38 @@ import {
   Languages,
   Bot,
   Settings,
+  MousePointer2,
 } from 'lucide-react';
 
 ## Overview
 
-New API is compatible with various popular AI applications and tools. Below is a list of verified supported applications and their configuration guides.
+Every client needs the same three things to use TokenLink:
 
-## Supported Applications
+| Item | Value |
+| --- | --- |
+| API address (OpenAI-compatible clients) | `https://tokenlink.one/v1` |
+| API address (Anthropic-compatible: Claude Code etc.) | `https://tokenlink.one` (no `/v1`) |
+| API key | Created in the [TokenLink console](https://tokenlink.one) — see [Create & manage API keys](/en/docs/user/api-keys) |
+| Model name | Copied from the console's model marketplace |
+
+Not sure which address to use? Read [API addresses](/en/docs/user/api-address) first.
+
+## Recommended clients
+
+<Cards>
+  <Card icon={<Terminal />} title="OpenCode" description="Open-source terminal coding agent. OpenAI-compatible provider, Base URL https://tokenlink.one/v1." href="/en/docs/apps/opencode" />
+  <Card icon={<Cherry />} title="Cherry Studio" description="Desktop AI client with multi-model chat." href="/en/docs/apps/cherry-studio" />
+  <Card icon={<Settings />} title="CC Switch" description="One-click import of Claude Code / Codex / Gemini CLI settings from the console." href="/en/docs/apps/cc-switch" />
+  <Card icon={<Terminal />} title="Claude Code" description="ANTHROPIC_BASE_URL = https://tokenlink.one (no /v1)." href="/en/docs/apps/claude-code" />
+  <Card icon={<MousePointer2 />} title="Cursor" description="Override OpenAI Base URL = https://tokenlink.one/v1." href="/en/docs/apps/cursor" />
+  <Card icon={<Terminal />} title="Codex CLI" description="OpenAI's terminal coding agent, Base URL https://tokenlink.one/v1." href="/en/docs/apps/codex-cli" />
+</Cards>
+
+<Callout type="info" title="OpenBot ≠ OpenCode ≠ AQBot">
+  Similar names, different products — see [OpenBot (optional) vs OpenCode vs AQBot](/en/docs/apps/openbot).
+</Callout>
+
+## All applications
 
 <Cards>
   <Card
@@ -38,13 +63,13 @@ New API is compatible with various popular AI applications and tools. Below is a
       />
     }
     title="AQBot"
-    description="A local-first desktop AI workbench with multi-provider chat and ACP agents. Import New API in one click via aqbot://."
+    description="A local-first desktop AI workbench with multi-provider chat and ACP agents. Import TokenLink in one click via aqbot://."
     href="/en/docs/apps/aqbot"
   />
   <Card
     icon={<Settings />}
     title="CC Switch"
-    description="One-click fill from New API token page; configure Claude, Codex, or Gemini with main and variant models in the popup."
+    description="One-click fill from the TokenLink API Keys page; configure Claude, Codex, or Gemini with main and variant models in the popup."
     href="/en/docs/apps/cc-switch"
   />
   <Card
@@ -56,7 +81,7 @@ New API is compatible with various popular AI applications and tools. Below is a
   <Card
     icon={<Bot />}
     title="DeepChat"
-    description="An open-source, cross-platform multi-model AI client with one-click New API provider import via DeepLink."
+    description="An open-source, cross-platform multi-model AI client with one-click provider import via DeepLink."
     href="/en/docs/apps/deepchat"
   />
   <Card
@@ -68,7 +93,7 @@ New API is compatible with various popular AI applications and tools. Below is a
   <Card
     icon={<Bot />}
     title="OpenClaw"
-    description="A self-hosted AI assistant platform — install OpenClaw, connect to New API, and manage agents across Feishu, Discord, Slack, and more."
+    description="A self-hosted AI assistant platform — install OpenClaw, connect to TokenLink, and manage agents across Feishu, Discord, Slack, and more."
     href="/en/docs/apps/openclaw"
   />
   <Card
@@ -115,12 +140,4 @@ New API is compatible with various popular AI applications and tools. Below is a
   />
 </Cards>
 
-## Integration Guide
-
-Most applications only require configuring the following information to connect to New API:
-
-1.  **API Address**: Your New API service address
-2.  **API Key**: The Token generated in the New API console
-3.  **Model Name**: Select the model to use
-
-For specific configuration steps, please refer to the detailed documentation of each application.
+For setup steps see each application page. Where older pages mention "New API", that is the upstream project TokenLink is built on — for this service always use the addresses in the table above.

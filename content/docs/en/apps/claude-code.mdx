@@ -1,12 +1,131 @@
 ---
 title: Claude Code
-description: Claude Code configuration guide — use Anthropic's terminal-based coding agent with New API. Supports code understanding, multi-file editing, and IDE integration.
+description: Claude Code configuration guide — use Anthropic's terminal-based coding agent with TokenLink — ANTHROPIC_BASE_URL=https://tokenlink.one (no /v1). Supports code understanding, multi-file editing, and IDE integration.
 ---
 
 <Callout type="info" title="Project Introduction">
   Unleash Claude's raw power directly in your terminal. Search million-line codebases instantly. Turn hours-long workflows into a single command. Your tools. Your workflow. Your codebase, evolving at thought speed.
 
   - Official Homepage: [https://www.anthropic.com/claude-code](https://www.anthropic.com/claude-code)
+</Callout>
+
+## Using TokenLink (read this first)
+
+<Callout type="warn" title="No /v1 for Claude Code">
+  Claude Code uses the Anthropic protocol. Set the base URL to **`https://tokenlink.one`** with **no** `/v1` — Claude Code appends `/v1/messages` itself, so an extra `/v1` becomes `/v1/v1/messages`.
+</Callout>
+
+You only need two environment variables, on every OS:
+
+| Environment variable | Value |
+| --- | --- |
+| `ANTHROPIC_BASE_URL` | `https://tokenlink.one` (no `/v1`) |
+| `ANTHROPIC_AUTH_TOKEN` | Your TokenLink API key (`sk-…`) |
+
+Below are complete "install → set variables → verify → run" steps for each OS. Install commands follow the [official Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/setup).
+
+### macOS
+
+macOS uses zsh by default, so the profile is `~/.zshrc` (use `~/.bashrc` if you run bash).
+
+```bash
+# 1. Install Claude Code (official installer)
+curl -fsSL https://claude.ai/install.sh | bash
+
+# 2. Persist the variables (replace sk-... with your TokenLink key)
+echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.zshrc
+echo 'export ANTHROPIC_AUTH_TOKEN="sk-..."' >> ~/.zshrc
+source ~/.zshrc
+
+# 3. Verify
+echo $ANTHROPIC_BASE_URL      # should print https://tokenlink.one
+claude --version
+
+# 4. Run
+cd /path/to/your/project
+claude
+```
+
+If `claude` is not found after installing, add `~/.local/bin` to PATH as the installer suggests: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`.
+
+### Linux
+
+Most distributions use bash, so the profile is `~/.bashrc` (use `~/.zshrc` for zsh).
+
+```bash
+# 1. Install Claude Code (official installer)
+curl -fsSL https://claude.ai/install.sh | bash
+
+# 2. Persist the variables (replace sk-... with your TokenLink key)
+echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.bashrc
+echo 'export ANTHROPIC_AUTH_TOKEN="sk-..."' >> ~/.bashrc
+source ~/.bashrc
+
+# 3. Verify
+echo $ANTHROPIC_BASE_URL      # should print https://tokenlink.one
+claude --version
+
+# 4. Run
+cd /path/to/your/project
+claude
+```
+
+### Windows (PowerShell)
+
+1. Install [Git for Windows](https://git-scm.com/downloads/win) first (Claude Code on Windows uses its Git Bash; the default install options are fine).
+2. In PowerShell, install Claude Code and set the variables:
+
+```powershell
+# Install Claude Code (official installer)
+irm https://claude.ai/install.ps1 | iex
+# or, with Node.js 18+: npm install -g @anthropic-ai/claude-code
+
+# Persist user environment variables (replace sk-... with your TokenLink key)
+[Environment]::SetEnvironmentVariable('ANTHROPIC_BASE_URL', 'https://tokenlink.one', 'User')
+[Environment]::SetEnvironmentVariable('ANTHROPIC_AUTH_TOKEN', 'sk-...', 'User')
+```
+
+3. **Close and reopen PowerShell**, then verify and run:
+
+```powershell
+echo $env:ANTHROPIC_BASE_URL   # should print https://tokenlink.one
+claude --version
+cd C:\path\to\your\project
+claude
+```
+
+<Callout type="info" title="Windows troubleshooting">
+  - Git Bash not found: if Git is not in the default location, also set `CLAUDE_CODE_GIT_BASH_PATH` to your `bash.exe`, e.g. `[Environment]::SetEnvironmentVariable('CLAUDE_CODE_GIT_BASH_PATH', 'C:\Program Files\Git\bin\bash.exe', 'User')`.
+  - `claude` not found: add `%USERPROFILE%\.local\bin` to your user PATH and reopen the terminal.
+  - Always reopen the terminal after setting variables; already-open windows do not see them.
+</Callout>
+
+### Windows (WSL)
+
+If you code inside WSL (Ubuntu etc.), follow the [Linux](#linux) steps **inside the WSL terminal**. Windows user environment variables are not passed into WSL automatically, so they must go into `~/.bashrc` inside WSL.
+
+### Alternative: settings.json (all OSes)
+
+If you prefer not to touch system environment variables, put them in Claude Code's user settings file:
+
+- macOS / Linux / WSL: `~/.claude/settings.json`
+- Windows: `%USERPROFILE%\.claude\settings.json`
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://tokenlink.one",
+    "ANTHROPIC_AUTH_TOKEN": "sk-..."
+  }
+}
+```
+
+You can also import the settings from the console with [CC Switch](/en/docs/apps/cc-switch).
+
+After launching, use `/model` to pick a model; available models are shown in the TokenLink console. If something fails, see [Common errors](/en/docs/user/errors).
+
+<Callout type="info" title="About the illustrated guides and one-click scripts below">
+  The platform guides below and their one-click setup scripts come from the upstream New API docs and are kept for the screenshots. If you use a script, enter `https://tokenlink.one` (no `/v1`) as the address and your TokenLink key; following the manual steps above is recommended.
 </Callout>
 
 ## Demo

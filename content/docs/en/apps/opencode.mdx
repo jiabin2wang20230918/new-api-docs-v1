@@ -1,0 +1,114 @@
+---
+title: OpenCode
+description: Use TokenLink in OpenCode — OpenAI-compatible provider (@ai-sdk/openai-compatible), Base URL https://tokenlink.one/v1, your API key and a model ID.
+---
+
+[OpenCode](https://opencode.ai) is an open-source terminal AI coding agent. Add TokenLink as an **OpenAI-compatible** provider.
+
+<Callout type="warn" title="Base URL must be exactly https://tokenlink.one/v1">
+  - Do **not** drop `/v1` (`https://tokenlink.one` hits the console web page and looks like a timeout).
+  - Do **not** append `/chat/completions` — OpenCode adds the endpoint path itself.
+</Callout>
+
+## What you need
+
+| Item | Value |
+| --- | --- |
+| Provider type | OpenAI-compatible (`@ai-sdk/openai-compatible`) |
+| Base URL | `https://tokenlink.one/v1` |
+| API key | Your TokenLink key (`sk-…`) — see [Create & manage API keys](/en/docs/user/api-keys) |
+| Model ID | Copied from the console's model marketplace, exactly as shown |
+
+## Setup
+
+**The config file content is identical on every OS** — only the install command, config file location and how you set the environment variable differ. Install commands follow the [OpenCode docs](https://opencode.ai/docs).
+
+### 1. Install OpenCode and store your key
+
+**macOS**
+
+```bash
+# Official installer (or: npm i -g opencode-ai)
+curl -fsSL https://opencode.ai/install | bash
+
+# Store the key in your shell profile (macOS default is zsh; replace sk-... with your TokenLink key)
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.zshrc
+source ~/.zshrc
+```
+
+**Linux**
+
+```bash
+# Official installer (or: npm i -g opencode-ai)
+curl -fsSL https://opencode.ai/install | bash
+
+# Store the key (bash; use ~/.zshrc for zsh)
+echo 'export TOKENLINK_API_KEY="sk-..."' >> ~/.bashrc
+source ~/.bashrc
+```
+
+**Windows (PowerShell)**
+
+```powershell
+# Pick one: npm (needs Node.js), Scoop or Chocolatey
+npm i -g opencode-ai
+# scoop install opencode
+# choco install opencode
+
+# Persist the key for the current user, then close and reopen the terminal
+[Environment]::SetEnvironmentVariable('TOKENLINK_API_KEY', 'sk-...', 'User')
+```
+
+If you use OpenCode inside WSL, follow the Linux steps in the WSL terminal (Windows user environment variables are not passed into WSL).
+
+### 2. Edit the config file (same content on every OS)
+
+Global config location:
+
+| OS | Path |
+| --- | --- |
+| macOS / Linux / WSL | `~/.config/opencode/opencode.json` |
+| Windows | `%USERPROFILE%\.config\opencode\opencode.json` |
+
+You can also put `opencode.json` in your project root (applies to that project only). Content:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "tokenlink": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "TokenLink",
+      "options": {
+        "baseURL": "https://tokenlink.one/v1",
+        "apiKey": "{env:TOKENLINK_API_KEY}"
+      },
+      "models": {
+        "<model-id>": { "name": "<display name>" }
+      }
+    }
+  }
+}
+```
+
+- Replace `<model-id>` with a model name copied from the console; add more entries under `models` as needed.
+- Keep `baseURL` as `https://tokenlink.one/v1`: never drop `/v1`, never append `/chat/completions`.
+
+### 3. Run and test
+
+In a **newly opened terminal**, go to your project, run `opencode`, choose a model under **TokenLink** with `/models`, and send a test message.
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| Timeout, HTML response, parse error | `baseURL` is missing `/v1` — use `https://tokenlink.one/v1` |
+| 404 | `baseURL` ends with `/chat/completions` — remove it |
+| 401 | Make sure `TOKENLINK_API_KEY` is set in the shell that starts OpenCode |
+| Model not found | Model ID differs from the console, or your key isn't allowed to use it |
+
+See also [Common errors](/en/docs/user/errors).
+
+<Callout type="info" title="OpenCode, OpenBot and AQBot are different products">
+  If someone says "openbot", they usually mean OpenCode. See [OpenBot (optional)](/en/docs/apps/openbot) for the differences.
+</Callout>

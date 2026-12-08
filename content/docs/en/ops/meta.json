@@ -1,0 +1,9 @@
+{
+  "title": "Ops / Admin",
+  "description": "Deployment, channels, billing, system settings and management API (for administrators)",
+  "icon": "Wrench",
+  "root": true,
+  "pages": [
+    "index"
+  ]
+}

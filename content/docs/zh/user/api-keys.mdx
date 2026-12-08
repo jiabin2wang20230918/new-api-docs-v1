@@ -1,0 +1,35 @@
+---
+title: 创建与管理 API 密钥
+description: 在 TokenLink 控制台创建、复制、启用 / 禁用 API 密钥，并按需设置额度、模型和过期时间限制。
+---
+
+API 密钥（界面上也叫「令牌」）以 `sk-` 开头，是程序和客户端调用模型的凭证。
+
+## 创建密钥
+
+1. 登录 [https://tokenlink.one](https://tokenlink.one)。
+2. 点击侧边栏「API 密钥」（部分界面位于「常规」→「API 密钥」）。
+3. 点击右上角「创建 API 密钥」，填写「名称」，其他设置可保持默认。
+4. 点击「保存更改」，然后点击密钥右侧的复制按钮。
+
+<Callout type="warn" title="保管好密钥">
+  拿到密钥的人都可以消耗你账户的额度。不要发到聊天群、截图或提交到公开代码仓库。泄露后请立即禁用或删除并重新创建。
+</Callout>
+
+## 常用管理操作
+
+| 操作 | 说明 |
+| --- | --- |
+| 启用 / 禁用 | 暂停某个密钥而不删除它。被禁用的密钥调用时返回 401 / 403。 |
+| 额度限制 | 给单个密钥设置可用额度上限；不设置时从账户额度中扣除。 |
+| 过期时间 | 到期后密钥自动失效。 |
+| 模型限制 | 只允许该密钥调用指定模型；调用其他模型会报错。 |
+| IP 限制 | 只允许指定 IP 使用该密钥。 |
+| 一键导入 | 在密钥的操作菜单中可一键导入 [CC Switch](/zh/docs/apps/cc-switch) 等客户端（以控制台实际提供的选项为准）。 |
+
+## 拿到密钥之后
+
+- 把密钥和**正确的 API 地址**一起填到客户端：OpenAI 兼容 `https://tokenlink.one/v1`，Anthropic 兼容 `https://tokenlink.one`。见 [API 地址怎么填](/zh/docs/user/api-address)。
+- 用 [curl / OpenAI SDK](/zh/docs/user/first-call) 验证一次。
+
+每个字段的详细说明见[控制台使用详解：API 密钥](/zh/docs/guide/feature-guide/user/token)。

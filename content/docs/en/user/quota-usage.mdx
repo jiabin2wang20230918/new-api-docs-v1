@@ -1,0 +1,25 @@
+---
+title: Quota & usage
+description: Check your TokenLink balance, per-request usage logs and costs, and per-key quota in the console.
+---
+
+Each model call deducts quota from your account (wallet balance or subscription quota) at the model's price.
+
+| What | Where |
+| --- | --- |
+| Remaining account quota | Console **Overview** or **Wallet** |
+| Model, tokens and cost of each request | **Usage logs** |
+| How much a key has used / has left | Quota column on the **API Keys** page |
+| Model prices and your groups | **Model marketplace** |
+
+## Where quota comes from
+
+- Accounts are issued by the administrator, and **so is quota**. If the Wallet offers redemption codes or other top-up methods, follow the on-page steps; otherwise contact your admin.
+- When quota runs out requests fail (typically 403 or an "insufficient quota" message) until quota is added.
+
+## Keep costs under control
+
+- Use separate API keys per purpose, each with a quota limit and an expiry time.
+- Review usage logs regularly and disable any key with unexpected traffic.
+
+Details: [Wallet](/en/docs/guide/feature-guide/user/wallet) · [Usage logs](/en/docs/guide/feature-guide/user/log) · [Pricing](/en/docs/guide/feature-guide/user/pricing).
