@@ -98,7 +98,7 @@ export async function onRateAction(
     );
     // Return a placeholder response instead of throwing an error
     return {
-      githubUrl: `https://github.com/${owner}/${repo}/discussions`,
+      githubUrl: '',
     };
   }
 
@@ -111,7 +111,7 @@ export async function onRateAction(
       `[GitHub] Please create a "${DocsCategory}" category in GitHub Discussion`
     );
     return {
-      githubUrl: `https://github.com/${owner}/${repo}/discussions`,
+      githubUrl: '',
     };
   }
 

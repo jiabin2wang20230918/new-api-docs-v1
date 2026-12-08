@@ -15,11 +15,6 @@ import { onRateAction } from '@/lib/github';
 import { i18n } from '@/lib/i18n';
 import { createPageMetadata } from '@/lib/metadata';
 
-// GitHub repository info for source links
-const owner = 'QuantumNous';
-const repo = 'new-api-docs-v1';
-const branch = 'main';
-
 export default async function Page(props: {
   params: Promise<{ lang: string; slug?: string[] }>;
 }) {
@@ -59,7 +54,6 @@ export default async function Page(props: {
         />
         <ViewOptions
           markdownUrl={`/${lang}/llms.mdx/${page.slugs.join('/')}`}
-          githubUrl={`https://github.com/${owner}/${repo}/blob/${branch}/content/docs/${page.path}`}
           lang={lang}
         />
       </div>

@@ -2,7 +2,6 @@
 
 import { OFFICIAL_PLUGIN_SITES } from '@/lib/plugins/public-site';
 import { usePluginSite } from './use-plugin-resource';
-import { PluginExternalLink } from './shared';
 
 /** MDX uses this component so a Chinese page on .ai still links to the .ai site. */
 export function OfficialPluginLinks() {
@@ -14,9 +13,6 @@ export function OfficialPluginLinks() {
   const origin = OFFICIAL_PLUGIN_SITES[site];
   return (
     <div className="not-prose border-fd-border my-5 space-y-3 rounded-xl border p-4">
-      <PluginExternalLink href={`${origin}/plugins`}>
-        打开官网插件市场
-      </PluginExternalLink>
       <label className="block text-sm">
         官方市场源地址
         <input

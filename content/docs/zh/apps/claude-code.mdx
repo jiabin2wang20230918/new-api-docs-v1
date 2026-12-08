@@ -125,8 +125,8 @@ claude
 
 启动后用 `/model` 选择模型；可用模型以 TokenLink 控制台为准。报错时见[常见错误](/zh/docs/user/errors)。
 
-<Callout type="info" title="关于下文的图文指引与一键脚本">
-  下文各平台图文指引及其中的「一键设置」脚本来自上游 New API 文档，仅作截图参考。如使用脚本，在提示填写地址时请填 `https://tokenlink.one`（不加 `/v1`），密钥填 TokenLink 密钥；更推荐直接按上面的步骤手动设置。
+<Callout type="info" title="关于下文的图文指引">
+  下文各平台图文指引仅作截图参考，环境变量/配置请按上面的手动步骤设置。如需帮助，请发邮件至 tokenlink2026@outlook.com。
 </Callout>
 
 ## 效果演示
@@ -262,15 +262,11 @@ Claude Code 需要 Node.js 环境才能运行。
 
 #### 4.设置环境变量
 
-<Callout type="info" title="一键设置命令 (Windows 系统)">
-  为了让 Claude Code 连接到 TokenLink，需要设置 `ANTHROPIC_BASE_URL=https://tokenlink.one`（不加 `/v1`）和 `ANTHROPIC_AUTH_TOKEN`：
+为了让 Claude Code 连接到 TokenLink，需要设置 `ANTHROPIC_BASE_URL=https://tokenlink.one`（不加 `/v1`）和 `ANTHROPIC_AUTH_TOKEN`：
+
+<Callout type="info" title="一键设置脚本暂不提供">
+  请按本页顶部「接入 TokenLink（先看这里）」中的手动步骤完成配置。如需帮助，请发邮件至 tokenlink2026@outlook.com 或查看[联系我们](/zh/docs/support/community-interaction)。
 </Callout>
-
-```powershell
-iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/claude-cli-setup.ps1')
-```
-
-![windows-configure](/assets/claude_code/windows_configure.png)
 
 #### 5.开始使用 Claude Code
 
@@ -348,15 +344,9 @@ iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/
 
 为了让 Claude Code 连接到 TokenLink，需要设置 `ANTHROPIC_BASE_URL=https://tokenlink.one`（不加 `/v1`）和 `ANTHROPIC_AUTH_TOKEN`：
 
-<Callout type="info" title="一键设置 Claude Code 环境变量">
-  输入命令：
-
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/claude-cli-setup.sh | bash
-  ```
+<Callout type="info" title="一键设置脚本暂不提供">
+  请按本页顶部「接入 TokenLink（先看这里）」中的手动步骤完成配置。如需帮助，请发邮件至 tokenlink2026@outlook.com 或查看[联系我们](/zh/docs/support/community-interaction)。
 </Callout>
-
-![macos-configure](/assets/claude_code/macos_configure.png)
 
 <Callout type="info" title="验证 Claude Code 安装">
   安装完成后，输入以下命令检查是否安装成功：
@@ -464,15 +454,9 @@ iex (irm 'https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/
 
 为了让 Claude Code 连接到 TokenLink，需要设置 `ANTHROPIC_BASE_URL=https://tokenlink.one`（不加 `/v1`）和 `ANTHROPIC_AUTH_TOKEN`：
 
-<Callout type="info" title="一键修改环境变量">
-  输入命令：
-
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/QuantumNous/new-api-docs/refs/heads/main/helper/claude-cli-setup.sh | bash
-  ```
+<Callout type="info" title="一键设置脚本暂不提供">
+  请按本页顶部「接入 TokenLink（先看这里）」中的手动步骤完成配置。如需帮助，请发邮件至 tokenlink2026@outlook.com 或查看[联系我们](/zh/docs/support/community-interaction)。
 </Callout>
-
-![macos-configure](/assets/claude_code/macos_configure.png)
 
 #### 3.开始使用 Claude Code
 

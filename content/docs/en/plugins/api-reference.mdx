@@ -7,8 +7,8 @@ import { Callout } from 'fumadocs-ui/components/callout';
 
 <Callout title="Contract Status and Authoritative Sources">
   This repository marks API v1 as a contract that has not yet been officially released. New capabilities may still use `apiVersion: 1`, and older hosts may reject unrecognized fields. This page summarizes the contract; the complete signature and validation structure are subject to
-  [v1.d.ts](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.d.ts), [v1.schema.json](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.schema.json)
-  and the [original specification](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md).
+  v1.d.ts, v1.schema.json
+  and the original specification.
 </Callout>
 
 ## Manifest: `meta`
@@ -192,7 +192,7 @@ routes: [
 
 Built-in and uploaded plugins both serve their declared paths and a copy under `/{key}`. For example, a plugin with key `demo-task` declaring `POST /v1/systemone` serves both `/v1/systemone` and `/demo-task/v1/systemone`. A path whose first segment is already the key or a proper prefix of it, such as `/ali/...` for `alibaba`, keeps that address without another copy.
 
-A host route of the same HTTP method, including its trailing-slash redirect, takes precedence. The gateway also skips a top-level path whose first segment belongs to another plugin's key or a built-in plugin's own prefix. The `/{key}` address remains available, and the plugin list (`GET /api/plugin/task`) and detail report skipped declarations in `skipped_routes`, for example `GET /v1/models`. The host's Video retrieval and Gemini `predictLongRunning` routes have specific plugin handoffs described in the [Manifest section](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md#manifest).
+A host route of the same HTTP method, including its trailing-slash redirect, takes precedence. The gateway also skips a top-level path whose first segment belongs to another plugin's key or a built-in plugin's own prefix. The `/{key}` address remains available, and the plugin list (`GET /api/plugin/task`) and detail report skipped declarations in `skipped_routes`, for example `GET /v1/models`. The host's Video retrieval and Gemini `predictLongRunning` routes have specific plugin handoffs described in the Manifest section.
 
 Routes intersecting `/v1/tasks`, `/assets`, or reserved console paths fail compilation. Plugin keys must also avoid `api`, host route prefixes such as `v1`, `v1beta`, `mj`, `pg`, and `dashboard`, and built-in plugin prefixes. Conflicting keys are rejected during compilation or route registration.
 

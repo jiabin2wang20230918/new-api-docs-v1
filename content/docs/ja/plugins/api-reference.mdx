@@ -8,7 +8,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
 <Callout title="契約ステータスと信頼できる情報源">
   現在のリポジトリでは、API v1 はまだ正式にリリースされていない契約としてマークされています。新しい機能は引き続き `apiVersion:
   1` を使用する可能性がありますが、古いホストは認識しないフィールドを拒否します。以下は日本語のリファレンスです。完全なシグネチャと検証構造は、
-  [v1.d.ts](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.d.ts)、[v1.schema.json](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.schema.json)、および[元の仕様](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md)を参照してください。
+  v1.d.ts、v1.schema.json、および元の仕様を参照してください。
 </Callout>
 
 ## マニフェスト：`meta`
@@ -192,7 +192,7 @@ routes: [
 
 組み込みプラグインもアップロードしたプラグインも、宣言したパスと `/{key}` 配下のパスで利用できます。たとえば、key が `demo-task` のプラグインが `POST /v1/systemone` を宣言すると、`/v1/systemone` と `/demo-task/v1/systemone` の両方で呼び出せます。パスの先頭セグメントが key 自体またはその真の接頭辞（`alibaba` の `/ali/...` など）の場合は、そのアドレスを使い、別のパスは追加しません。
 
-同じ HTTP メソッドのホストルートと、その末尾スラッシュのリダイレクトが優先されます。先頭セグメントが別のプラグインの key や組み込みプラグイン固有の接頭辞に当たるトップレベルパスも登録されません。`/{key}` 付きのアドレスは利用でき、プラグイン一覧（`GET /api/plugin/task`）と詳細の `skipped_routes` に、`GET /v1/models` などの除外された宣言が表示されます。ホストの Video 取得と Gemini `predictLongRunning` は特定の条件で先にプラグインへ渡されます。条件は [Manifest の説明](https://github.com/QuantumNous/new-api-plugins/blob/main/docs/plugin-api/v1.md#manifest)を参照してください。
+同じ HTTP メソッドのホストルートと、その末尾スラッシュのリダイレクトが優先されます。先頭セグメントが別のプラグインの key や組み込みプラグイン固有の接頭辞に当たるトップレベルパスも登録されません。`/{key}` 付きのアドレスは利用でき、プラグイン一覧（`GET /api/plugin/task`）と詳細の `skipped_routes` に、`GET /v1/models` などの除外された宣言が表示されます。ホストの Video 取得と Gemini `predictLongRunning` は特定の条件で先にプラグインへ渡されます。条件は Manifest の説明を参照してください。
 
 `/v1/tasks`、`/assets`、またはコンソールの予約パスと交差するルートはコンパイルに失敗します。プラグインの key には、`api`、`v1`、`v1beta`、`mj`、`pg`、`dashboard` などのホストルートの接頭辞や、組み込みプラグイン固有の接頭辞を使えません。競合する key はコンパイル時またはルート登録時に拒否されます。
 

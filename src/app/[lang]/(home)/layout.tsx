@@ -16,7 +16,6 @@ import {
   HelpCircle,
   Sparkles,
   BookOpen,
-  Blocks,
   type LucideIcon,
 } from 'lucide-react';
 import { getLocalePath } from '@/lib/i18n';
@@ -151,17 +150,6 @@ export default async function Layout({
               icon: <Icon />,
             })),
           },
-          ...(lang === 'zh'
-            ? [
-                {
-                  type: 'main' as const,
-                  on: 'menu' as const,
-                  text: '插件',
-                  url: '/zh/plugins',
-                  icon: <Blocks />,
-                },
-              ]
-            : []),
           // Desktop navigation
           {
             type: 'custom',
@@ -208,16 +196,6 @@ export default async function Layout({
               </NavbarMenu>
             ),
           },
-          ...(lang === 'zh'
-            ? [
-                {
-                  type: 'main' as const,
-                  on: 'nav' as const,
-                  text: '插件',
-                  url: '/zh/plugins',
-                },
-              ]
-            : []),
           ...linkItems,
         ]}
         className="flex-1 dark:bg-neutral-950 dark:[--color-fd-background:var(--color-neutral-950)]"

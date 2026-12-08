@@ -7,37 +7,13 @@ interface FooterProps {
 }
 
 // ============================================
-// Shared Icons (Official SVG paths from Simple Icons)
-// ============================================
-
-const DockerIcon = (
-  <svg role="img" viewBox="0 0 24 24" fill="currentColor" className="size-4">
-    <path d="M13.983 11.078h2.119a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.119a.185.185 0 0 0-.185.185v1.888c0 .102.083.185.185.185zm-2.954-5.43h2.118a.186.186 0 0 0 .186-.186V3.574a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.186zm0 2.716h2.118a.187.187 0 0 0 .186-.186V6.29a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.887c0 .102.082.185.185.186zm-2.93 0h2.12a.186.186 0 0 0 .184-.186V6.29a.185.185 0 0 0-.185-.185H8.1a.185.185 0 0 0-.185.185v1.887c0 .102.083.185.185.186zm-2.964 0h2.119a.186.186 0 0 0 .185-.186V6.29a.185.185 0 0 0-.185-.185H5.136a.186.186 0 0 0-.186.185v1.887c0 .102.084.185.186.186zm5.893 2.715h2.118a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185zm-2.93 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.083.185.185.185zm-2.964 0h2.119a.185.185 0 0 0 .185-.185V9.006a.185.185 0 0 0-.185-.186h-2.119a.185.185 0 0 0-.185.185v1.888c0 .102.083.185.185.185zm-2.92 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.186.186 0 0 0-.185.185v1.888c0 .102.084.185.185.185zM23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 0 0-.75.748 11.376 11.376 0 0 0 .692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 0 0 3.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288z" />
-  </svg>
-);
-
-// ============================================
 // Shared Data (same across all languages)
 // ============================================
 const socialLinks: { name: string; href: string; icon: React.ReactNode }[] = [
   {
-    name: 'Docker',
-    href: 'https://hub.docker.com/r/calciumion/new-api',
-    icon: DockerIcon,
-  },
-  {
     name: 'Contact',
     href: 'docs/support/community-interaction',
     icon: <Mail className="size-4" />,
-  },
-];
-
-// External links (same labels across all languages)
-const relatedProjects: { label: string; href: string }[] = [
-  { label: 'One API', href: 'https://github.com/songquanpeng/one-api' },
-  {
-    label: 'Midjourney-Proxy',
-    href: 'https://github.com/novicezk/midjourney-proxy',
   },
 ];
 
@@ -68,7 +44,6 @@ interface FooterTranslation {
       userGuide: string;
       apiDocs: string;
     };
-    relatedProjects: string;
   };
   notice: string;
 }
@@ -93,7 +68,6 @@ const translations: Record<string, FooterTranslation> = {
         userGuide: '快速上手',
         apiDocs: 'API 地址',
       },
-      relatedProjects: '相关项目',
     },
     notice:
       'TokenLink 文档基于开源项目 New API 的文档改编，与 New API 官方及 QuantumNous 无隶属关系。',
@@ -111,7 +85,6 @@ const translations: Record<string, FooterTranslation> = {
         userGuide: 'Get Started',
         apiDocs: 'API Addresses',
       },
-      relatedProjects: 'Related Projects',
     },
     notice:
       'TokenLink documentation is adapted from the open-source New API docs and is not affiliated with the official New API project or QuantumNous.',
@@ -129,7 +102,6 @@ const translations: Record<string, FooterTranslation> = {
         userGuide: 'はじめに',
         apiDocs: 'API アドレス',
       },
-      relatedProjects: '関連プロジェクト',
     },
     notice:
       'TokenLink ドキュメントはオープンソースの New API ドキュメントをもとに作成されており、New API 公式および QuantumNous とは関係ありません。',
@@ -164,10 +136,6 @@ function buildSections(
         },
       ],
     },
-    {
-      title: t.sections.relatedProjects,
-      links: relatedProjects.map((p) => ({ ...p, external: true })),
-    },
   ];
 }
 
@@ -182,7 +150,7 @@ export function Footer({ lang }: FooterProps) {
     <footer className="border-fd-border bg-fd-card/30 mt-auto border-t backdrop-blur-sm">
       <div className="mx-auto max-w-[1400px] px-6 py-12">
         {/* Top: Links Grid */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 pb-10 md:grid-cols-3 lg:gap-x-12">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 pb-10 md:grid-cols-2 lg:gap-x-12">
           {sections.map((section) => (
             <div key={section.title}>
               <h3 className="text-fd-foreground mb-4 text-sm font-semibold">

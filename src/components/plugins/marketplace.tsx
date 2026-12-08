@@ -183,9 +183,9 @@ export function PluginMarketplace() {
       )}
       {catalog && (
         <div className="border-fd-border text-fd-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-xs">
-          <PluginExternalLink href={catalog.source.url} className="text-xs">
+          <span>
             数据来自 {catalog.source.owner}/{catalog.source.repo}
-          </PluginExternalLink>
+          </span>
           {Number.isFinite(Date.parse(catalog.fetchedAt)) && (
             <time dateTime={catalog.fetchedAt}>
               更新于 {new Date(catalog.fetchedAt).toLocaleString('zh-CN')}
@@ -201,9 +201,6 @@ export function PluginMarketplace() {
           >
             如何安装插件 →
           </Link>
-          <PluginExternalLink href={`${OFFICIAL_PLUGIN_SITES[site]}/plugins`}>
-            官网插件市场
-          </PluginExternalLink>
         </div>
       )}
       {selected && site && (

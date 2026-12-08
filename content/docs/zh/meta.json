@@ -6,8 +6,8 @@
     "guide",
     "installation",
     "api",
-    "skills",
-    "plugins",
+    "!skills",
+    "!plugins",
     "support",
     "legal"
   ]
