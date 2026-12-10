@@ -4,7 +4,7 @@
   "pages": [
     "project-introduction",
     "!features-introduction",
-    "technical-architecture",
+    "!technical-architecture",
     "analytics-setup"
   ]
 }
