@@ -22,14 +22,18 @@ description: Claude Code 設定ガイド — Anthropic のターミナルベー�
 | `ANTHROPIC_BASE_URL` | `https://tokenlink.one`（`/v1` なし） |
 | `ANTHROPIC_AUTH_TOKEN` | TokenLink の API キー（`sk-…`） |
 
-インストールコマンドは [Claude Code 公式ドキュメント](https://docs.anthropic.com/en/docs/claude-code/setup) に基づきます。
+インストールには公式 npm パッケージ `@anthropic-ai/claude-code` を推奨します（[Claude Code 公式ドキュメント](https://docs.anthropic.com/en/docs/claude-code/setup) にも記載されている方法です）。公式のネイティブインストーラーは一部の地域で「地域が利用不可（region unavailable）」エラーにより失敗しますが、npm でインストールすればこの問題を回避できます。
+
+<Callout type="info" title="先に Node.js 18+ をインストール">
+  npm でのインストールには Node.js 18 以上が必要です。`node --version` で確認し、未インストールまたは古い場合は [nodejs.org](https://nodejs.org/) から LTS 版をインストールしてください（macOS は `brew install node` も可）。
+</Callout>
 
 ### macOS
 
-macOS の既定シェルは zsh です（プロファイル `~/.zshrc`。bash の場合は `~/.bashrc`）。
+macOS の既定シェルは zsh です（プロファイル `~/.zshrc`）。
 
 ```bash
-curl -fsSL https://claude.ai/install.sh | bash
+npm install -g @anthropic-ai/claude-code   # 公式 npm パッケージ（Node.js 18+ が必要）
 echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.zshrc
 echo 'export ANTHROPIC_AUTH_TOKEN="sk-..."' >> ~/.zshrc   # TokenLink キーに置き換え
 source ~/.zshrc
@@ -38,12 +42,14 @@ claude --version
 claude
 ```
 
+`claude` が見つからない場合は、npm のグローバル bin ディレクトリが PATH にありません。`~/.zshrc` に追加します：`echo "export PATH=\"$(npm config get prefix)/bin:\$PATH\"" >> ~/.zshrc && source ~/.zshrc`。
+
 ### Linux
 
-多くのディストリビューションは bash です（プロファイル `~/.bashrc`。zsh の場合は `~/.zshrc`）。
+多くのディストリビューションは bash です（プロファイル `~/.bashrc`。zsh の場合は `~/.zshrc`）。ディストリビューション付属の Node.js が 18 未満の場合は、[nvm](https://github.com/nvm-sh/nvm) や [nodejs.org](https://nodejs.org/) で新しいバージョンを入れてください。
 
 ```bash
-curl -fsSL https://claude.ai/install.sh | bash
+npm install -g @anthropic-ai/claude-code   # 公式 npm パッケージ（Node.js 18+ が必要、sudo は付けない）
 echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.bashrc
 echo 'export ANTHROPIC_AUTH_TOKEN="sk-..."' >> ~/.bashrc   # TokenLink キーに置き換え
 source ~/.bashrc
@@ -52,22 +58,36 @@ claude --version
 claude
 ```
 
+`npm install -g` が `EACCES` 権限エラーになる場合も、`sudo npm install -g` は**使わないでください**。nvm でインストールした Node.js を使うか、npm のグローバルディレクトリをホーム配下に変更します：`npm config set prefix ~/.npm-global` を実行し、`~/.bashrc` で `~/.npm-global/bin` を PATH に追加してから再インストールします。
+
 ### Windows（PowerShell）
 
-先に [Git for Windows](https://git-scm.com/downloads/win) をインストールしてください（Windows 版 Claude Code は Git Bash を使用します）。
+先に [Git for Windows](https://git-scm.com/downloads/win)（Windows 版 Claude Code は Git Bash を使用します）と [Node.js](https://nodejs.org/) 18+（LTS 版で可）をインストールしてください。
 
 ```powershell
-irm https://claude.ai/install.ps1 | iex
-# Node.js 18+ がある場合：npm install -g @anthropic-ai/claude-code
+npm install -g @anthropic-ai/claude-code   # 公式 npm パッケージ
 [Environment]::SetEnvironmentVariable('ANTHROPIC_BASE_URL', 'https://tokenlink.one', 'User')
 [Environment]::SetEnvironmentVariable('ANTHROPIC_AUTH_TOKEN', 'sk-...', 'User')
 ```
 
-PowerShell を**開き直して**から確認・起動します：`echo $env:ANTHROPIC_BASE_URL` → `claude`。Git が既定以外の場所にある場合は `CLAUDE_CODE_GIT_BASH_PATH` に `bash.exe` のパス（例：`C:\Program Files\Git\bin\bash.exe`）を設定します。
+PowerShell を**開き直して**から確認・起動します：`echo $env:ANTHROPIC_BASE_URL` → `claude`。Git が既定以外の場所にある場合は `CLAUDE_CODE_GIT_BASH_PATH` に `bash.exe` のパス（例：`C:\Program Files\Git\bin\bash.exe`）を設定します。`claude` が見つからない場合は、`npm config get prefix` の出力ディレクトリがユーザー PATH に含まれているか確認し、ターミナルを開き直してください。
 
 ### Windows（WSL）
 
-WSL 内で開発する場合は、**WSL のターミナル内で**上記 [Linux](#linux) の手順を実行してください。Windows のユーザー環境変数は WSL に引き継がれません。
+WSL 内で開発する場合は、**WSL のターミナル内で**上記 [Linux](#linux) の手順を実行してください（環境変数は WSL 内の `~/.bashrc` に書き込みます）。Windows のユーザー環境変数は WSL に引き継がれません。
+
+### オプション：公式ネイティブインストーラー
+
+<Callout type="warn" title="ネイティブインストーラーは「地域が利用不可」で失敗する場合があります">
+  一部の地域では、公式ネイティブインストーラーが region unavailable（地域が利用不可）といったエラーで失敗します。その場合は上記の npm インストール（`npm install -g @anthropic-ai/claude-code`）を使ってください。
+</Callout>
+
+お住まいの地域で利用できる場合は、npm の代わりにネイティブインストーラーも使えます（環境変数の設定方法は同じです）：
+
+- macOS / Linux：`curl -fsSL https://claude.ai/install.sh | bash`
+- Windows PowerShell：`irm https://claude.ai/install.ps1 | iex`
+
+ネイティブインストーラーは `claude` を `~/.local/bin`（Windows は `%USERPROFILE%\.local\bin`）に配置します。`claude` が見つからない場合はこのディレクトリを PATH に追加します（macOS は `~/.zshrc`、Linux は `~/.bashrc`）。macOS の例：`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`。
 
 ### 別の方法：settings.json（全 OS 共通）
 
@@ -163,7 +183,7 @@ Claude Codeの実行にはNode.js環境が必要です。
 #### 2. Git Bashのインストール
 
 <Callout type="warn" title="Windowsでの注意事項">
-  Windows環境では、Claude CodeのインストールにGit Bashを使用する必要があります。インストール完了後も、環境変数の設定とClaude Codeの使用は通常のPowerShellまたはCMDで行います。
+  Windows版Claude Codeは実行時にGit Bashを使用するため、先にGit for Windowsをインストールしてください。Claude Codeのインストール（npm）、環境変数の設定、Claude Codeの使用はすべて通常のPowerShellで行います。
 </Callout>
 
 <Callout type="info" title="Git for Windowsをダウンロードしてインストール">
@@ -203,10 +223,8 @@ Claude Codeの実行にはNode.js環境が必要です。
 
 ![windows-img-09.webp](/assets/claude_code/windows-img-09.webp)
 
-<Callout type="info" title="~/.local/bin をPATHに追加（プロンプトで要求された場合のみ）">
-  ```powershell
-  [Environment]::SetEnvironmentVariable('Path', ([Environment]::GetEnvironmentVariable('Path','User') + ";$HOME\.local\bin"), 'User')
-  ```
+<Callout type="info" title="claude が見つからない場合">
+  `npm config get prefix` を実行し、出力されたディレクトリがユーザー PATH に含まれていることを確認してから、PowerShell を開き直してください。
 </Callout>
 
 <Callout type="info" title="Claude Codeのインストールを確認">
@@ -282,16 +300,16 @@ Claude Codeの実行にはNode.js環境が必要です。
 ![macos-img-01.webp](/assets/claude_code/macos-img-01.webp)
 
 <Callout type="info" title="Claude Codeのインストール">
-  ターミナルを開き、以下のコマンドを実行してください：
+  Node.js 18+ がインストールされていることを確認してください（`node --version`。未インストールなら https://nodejs.org/ から LTS 版を入れるか `brew install node`）。その後ターミナルで以下を実行します：
 
   ```bash
-  curl -fsSL https://claude.ai/install.sh | bash
+  npm install -g @anthropic-ai/claude-code
   ```
 
-  オプション：プロンプトが表示されたら、提供されたコマンドを実行します
+  オプション：`claude` が見つからない場合は、npm のグローバル bin ディレクトリを `~/.zshrc` に追加します（macOS の既定シェルは zsh）：
 
   ```bash
-  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+  echo "export PATH=\"$(npm config get prefix)/bin:\$PATH\"" >> ~/.zshrc && source ~/.zshrc
   ```
 </Callout>
 
@@ -382,17 +400,13 @@ Claude Codeをサードパーティの中継サービスに接続するために
 ![linux-img-01.webp](/assets/claude_code/linux-img-01.webp)
 
 <Callout type="info" title="Claude Codeのインストール">
-  ターミナルを開き、以下のコマンドを実行してください：
+  Node.js 18+ がインストールされていることを確認してください（`node --version`）。その後ターミナルで以下を実行します：
 
   ```bash
-  curl -fsSL https://claude.ai/install.sh | bash
+  npm install -g @anthropic-ai/claude-code
   ```
 
-  権限の問題が発生した場合は、sudoを使用できます：
-
-  ```bash
-  sudo curl -fsSL https://claude.ai/install.sh | bash
-  ```
+  `EACCES` 権限エラーが出ても `sudo npm install -g` は**使わず**、上記 [Linux](#linux) セクションの説明に従って nvm またはホーム配下の npm グローバルディレクトリを使ってください。
 </Callout>
 
 ![linux-img-03.webp](/assets/claude_code/linux-img-03.webp)

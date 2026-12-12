@@ -22,15 +22,19 @@ You only need two environment variables, on every OS:
 | `ANTHROPIC_BASE_URL` | `https://tokenlink.one` (no `/v1`) |
 | `ANTHROPIC_AUTH_TOKEN` | Your TokenLink API key (`sk-…`) |
 
-Below are complete "install → set variables → verify → run" steps for each OS. Install commands follow the [official Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/setup).
+Below are complete "install → set variables → verify → run" steps for each OS. We recommend installing the official npm package `@anthropic-ai/claude-code` (also documented in the [official Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/setup)). The official native installer fails in some regions with a "region unavailable" error; installing via npm avoids that.
+
+<Callout type="info" title="Install Node.js 18+ first">
+  The npm install requires Node.js 18 or newer. Check with `node --version`; if it is missing or too old, install the LTS release from [nodejs.org](https://nodejs.org/) (on macOS you can also use `brew install node`).
+</Callout>
 
 ### macOS
 
-macOS uses zsh by default, so the profile is `~/.zshrc` (use `~/.bashrc` if you run bash).
+macOS uses zsh by default, so the profile is `~/.zshrc`.
 
 ```bash
-# 1. Install Claude Code (official installer)
-curl -fsSL https://claude.ai/install.sh | bash
+# 1. Install Claude Code (official npm package, requires Node.js 18+)
+npm install -g @anthropic-ai/claude-code
 
 # 2. Persist the variables (replace sk-... with your TokenLink key)
 echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.zshrc
@@ -46,15 +50,15 @@ cd /path/to/your/project
 claude
 ```
 
-If `claude` is not found after installing, add `~/.local/bin` to PATH as the installer suggests: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`.
+If `claude` is not found after installing, npm's global bin directory is not on your PATH; add it to `~/.zshrc`: `echo "export PATH=\"$(npm config get prefix)/bin:\$PATH\"" >> ~/.zshrc && source ~/.zshrc`.
 
 ### Linux
 
-Most distributions use bash, so the profile is `~/.bashrc` (use `~/.zshrc` for zsh).
+Most distributions use bash, so the profile is `~/.bashrc` (use `~/.zshrc` for zsh). Distribution-packaged Node.js may be older than 18; if so, install a newer one via [nvm](https://github.com/nvm-sh/nvm) or [nodejs.org](https://nodejs.org/).
 
 ```bash
-# 1. Install Claude Code (official installer)
-curl -fsSL https://claude.ai/install.sh | bash
+# 1. Install Claude Code (official npm package, requires Node.js 18+; do not use sudo)
+npm install -g @anthropic-ai/claude-code
 
 # 2. Persist the variables (replace sk-... with your TokenLink key)
 echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.bashrc
@@ -70,22 +74,24 @@ cd /path/to/your/project
 claude
 ```
 
+If `npm install -g` fails with an `EACCES` permission error, do **not** use `sudo npm install -g`. Use a Node.js installed via nvm instead, or point npm's global directory at your home: `npm config set prefix ~/.npm-global`, add `~/.npm-global/bin` to PATH in `~/.bashrc`, then reinstall.
+
 ### Windows (PowerShell)
 
 1. Install [Git for Windows](https://git-scm.com/downloads/win) first (Claude Code on Windows uses its Git Bash; the default install options are fine).
-2. In PowerShell, install Claude Code and set the variables:
+2. Install [Node.js](https://nodejs.org/) 18+ (the LTS release is fine).
+3. In PowerShell, install Claude Code and set the variables:
 
 ```powershell
-# Install Claude Code (official installer)
-irm https://claude.ai/install.ps1 | iex
-# or, with Node.js 18+: npm install -g @anthropic-ai/claude-code
+# Install Claude Code (official npm package)
+npm install -g @anthropic-ai/claude-code
 
 # Persist user environment variables (replace sk-... with your TokenLink key)
 [Environment]::SetEnvironmentVariable('ANTHROPIC_BASE_URL', 'https://tokenlink.one', 'User')
 [Environment]::SetEnvironmentVariable('ANTHROPIC_AUTH_TOKEN', 'sk-...', 'User')
 ```
 
-3. **Close and reopen PowerShell**, then verify and run:
+4. **Close and reopen PowerShell**, then verify and run:
 
 ```powershell
 echo $env:ANTHROPIC_BASE_URL   # should print https://tokenlink.one
@@ -96,13 +102,26 @@ claude
 
 <Callout type="info" title="Windows troubleshooting">
   - Git Bash not found: if Git is not in the default location, also set `CLAUDE_CODE_GIT_BASH_PATH` to your `bash.exe`, e.g. `[Environment]::SetEnvironmentVariable('CLAUDE_CODE_GIT_BASH_PATH', 'C:\Program Files\Git\bin\bash.exe', 'User')`.
-  - `claude` not found: add `%USERPROFILE%\.local\bin` to your user PATH and reopen the terminal.
+  - `claude` not found: run `npm config get prefix`, make sure the printed directory is on your user PATH, and reopen the terminal.
   - Always reopen the terminal after setting variables; already-open windows do not see them.
 </Callout>
 
 ### Windows (WSL)
 
 If you code inside WSL (Ubuntu etc.), follow the [Linux](#linux) steps **inside the WSL terminal**. Windows user environment variables are not passed into WSL automatically, so they must go into `~/.bashrc` inside WSL.
+
+### Optional: official native installer
+
+<Callout type="warn" title="The native installer may fail with “region unavailable”">
+  In some regions the official native installer fails with a region-unavailable style error. If that happens, use the npm install above instead: `npm install -g @anthropic-ai/claude-code`.
+</Callout>
+
+If it is available in your region, you can use the native installer instead of npm (the environment-variable setup stays the same):
+
+- macOS / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
+- Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`
+
+The native installer puts `claude` in `~/.local/bin` (Windows: `%USERPROFILE%\.local\bin`). If `claude` is not found, add that directory to PATH — in `~/.zshrc` on macOS, `~/.bashrc` on Linux. For example on macOS: `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`.
 
 ### Alternative: settings.json (all OSes)
 
@@ -203,7 +222,7 @@ Claude Code requires a Node.js environment to run.
 #### 2. Install Git Bash
 
 <Callout type="warn" title="Windows Notes">
-  In a Windows environment, Git Bash is required to install Claude Code. After installation, environment variable setup and using Claude Code will still be done in regular PowerShell or CMD.
+  On Windows, Claude Code relies on Git Bash at runtime, so install Git for Windows first. Installing Claude Code (npm), setting environment variables, and using Claude Code are all done in regular PowerShell.
 </Callout>
 
 <Callout type="info" title="Download and Install Git for Windows">
@@ -243,10 +262,8 @@ Claude Code requires a Node.js environment to run.
 
 ![windows-img-09.webp](/assets/claude_code/windows-img-09.webp)
 
-<Callout type="info" title="Add ~/.local/bin to PATH (only if prompted)">
-  ```powershell
-  [Environment]::SetEnvironmentVariable('Path', ([Environment]::GetEnvironmentVariable('Path','User') + ";$HOME\.local\bin"), 'User')
-  ```
+<Callout type="info" title="If claude is not found">
+  Run `npm config get prefix`, make sure the printed directory is on your user PATH, then reopen PowerShell.
 </Callout>
 
 <Callout type="info" title="Verify Claude Code Installation">
@@ -322,16 +339,16 @@ Open Terminal
 ![macos-img-01.webp](/assets/claude_code/macos-img-01.webp)
 
 <Callout type="info" title="Install Claude Code">
-  Open Terminal and run the following command:
+  Make sure Node.js 18+ is installed (`node --version`; if not, install the LTS release from https://nodejs.org/ or run `brew install node`). Then run in Terminal:
 
   ```bash
-  curl -fsSL https://claude.ai/install.sh | bash
+  npm install -g @anthropic-ai/claude-code
   ```
 
-  Optional: Run the provided command when prompted
+  Optional: if `claude` is not found, add npm's global bin directory to `~/.zshrc` (zsh is the macOS default shell):
 
   ```bash
-  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+  echo "export PATH=\"$(npm config get prefix)/bin:\$PATH\"" >> ~/.zshrc && source ~/.zshrc
   ```
 </Callout>
 
@@ -422,17 +439,13 @@ You can now start using Claude Code!
 ![linux-img-01.webp](/assets/claude_code/linux-img-01.webp)
 
 <Callout type="info" title="Install Claude Code">
-  Open Terminal and run the following command:
+  Make sure Node.js 18+ is installed (`node --version`). Then run in Terminal:
 
   ```bash
-  curl -fsSL https://claude.ai/install.sh | bash
+  npm install -g @anthropic-ai/claude-code
   ```
 
-  If you encounter permission issues, you can use sudo:
-
-  ```bash
-  sudo curl -fsSL https://claude.ai/install.sh | bash
-  ```
+  If you get an `EACCES` permission error, do **not** use `sudo npm install -g`; follow the [Linux](#linux) section above to use nvm or a user-owned npm global directory instead.
 </Callout>
 
 ![linux-img-03.webp](/assets/claude_code/linux-img-03.webp)

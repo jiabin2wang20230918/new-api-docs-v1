@@ -23,15 +23,19 @@ description: Claude Code 教程 — 将 Anthropic 的终端编程助手对接 To
 | `ANTHROPIC_BASE_URL` | `https://tokenlink.one`（不加 `/v1`） |
 | `ANTHROPIC_AUTH_TOKEN` | 你的 TokenLink API 密钥（`sk-` 开头） |
 
-下面按系统给出「安装 → 写入环境变量 → 验证 → 启动」的完整步骤。安装命令来自 [Claude Code 官方文档](https://docs.anthropic.com/en/docs/claude-code/setup)。
+下面按系统给出「安装 → 写入环境变量 → 验证 → 启动」的完整步骤。我们推荐用 npm 安装官方包 `@anthropic-ai/claude-code`（[Claude Code 官方文档](https://docs.anthropic.com/en/docs/claude-code/setup)同样提供这种方式）。官方原生安装脚本在部分地区会因「地区不可用」而失败，用 npm 安装可以避开这个问题。
+
+<Callout type="info" title="先装好 Node.js 18+">
+  npm 安装需要 Node.js 18 或更高版本。先运行 `node --version` 检查；没有或版本过低时，从 [nodejs.org](https://nodejs.org/) 下载安装 LTS 版本（macOS 也可以用 `brew install node`）。
+</Callout>
 
 ### macOS
 
-macOS 默认使用 zsh，配置文件是 `~/.zshrc`（如果你用 bash，换成 `~/.bashrc`）。
+macOS 默认 shell 是 zsh，配置文件是 `~/.zshrc`。
 
 ```bash
-# 1. 安装 Claude Code（官方安装脚本）
-curl -fsSL https://claude.ai/install.sh | bash
+# 1. 安装 Claude Code（npm 官方包，需要 Node.js 18+）
+npm install -g @anthropic-ai/claude-code
 
 # 2. 写入环境变量（把 sk-... 换成你的 TokenLink 密钥）
 echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.zshrc
@@ -47,15 +51,15 @@ cd /path/to/your/project
 claude
 ```
 
-如果安装后提示找不到 `claude`，按安装脚本提示把 `~/.local/bin` 加入 PATH：`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`。
+如果安装后提示找不到 `claude`，说明 npm 的全局 bin 目录不在 PATH 中，把它加入 `~/.zshrc`：`echo "export PATH=\"$(npm config get prefix)/bin:\$PATH\"" >> ~/.zshrc && source ~/.zshrc`。
 
 ### Linux
 
-大多数发行版默认 bash，配置文件是 `~/.bashrc`（用 zsh 则换成 `~/.zshrc`）。
+大多数发行版默认 bash，配置文件是 `~/.bashrc`（用 zsh 则换成 `~/.zshrc`）。发行版自带的 Node.js 可能低于 18，必要时用 [nvm](https://github.com/nvm-sh/nvm) 或 [nodejs.org](https://nodejs.org/) 安装新版。
 
 ```bash
-# 1. 安装 Claude Code（官方安装脚本）
-curl -fsSL https://claude.ai/install.sh | bash
+# 1. 安装 Claude Code（npm 官方包，需要 Node.js 18+；不要加 sudo）
+npm install -g @anthropic-ai/claude-code
 
 # 2. 写入环境变量（把 sk-... 换成你的 TokenLink 密钥）
 echo 'export ANTHROPIC_BASE_URL="https://tokenlink.one"' >> ~/.bashrc
@@ -71,22 +75,24 @@ cd /path/to/your/project
 claude
 ```
 
+如果 `npm install -g` 报 `EACCES` 权限错误，**不要**用 `sudo npm install -g`。改用 nvm 安装的 Node.js，或把 npm 全局目录设到用户目录：`npm config set prefix ~/.npm-global`，再把 `~/.npm-global/bin` 加入 `~/.bashrc` 的 PATH 后重新安装。
+
 ### Windows（PowerShell）
 
 1. 先安装 [Git for Windows](https://git-scm.com/downloads/win)（Claude Code 在 Windows 上依赖其中的 Git Bash，安装时保持默认选项即可）。
-2. 在 PowerShell 中安装并设置环境变量：
+2. 安装 [Node.js](https://nodejs.org/) 18+（LTS 版本即可）。
+3. 在 PowerShell 中安装并设置环境变量：
 
 ```powershell
-# 安装 Claude Code（官方安装脚本）
-irm https://claude.ai/install.ps1 | iex
-# 或者已装 Node.js 18+ 时：npm install -g @anthropic-ai/claude-code
+# 安装 Claude Code（npm 官方包）
+npm install -g @anthropic-ai/claude-code
 
 # 写入当前用户的环境变量（把 sk-... 换成你的 TokenLink 密钥）
 [Environment]::SetEnvironmentVariable('ANTHROPIC_BASE_URL', 'https://tokenlink.one', 'User')
 [Environment]::SetEnvironmentVariable('ANTHROPIC_AUTH_TOKEN', 'sk-...', 'User')
 ```
 
-3. **关闭并重新打开 PowerShell**，然后验证并启动：
+4. **关闭并重新打开 PowerShell**，然后验证并启动：
 
 ```powershell
 echo $env:ANTHROPIC_BASE_URL   # 应输出 https://tokenlink.one
@@ -97,13 +103,26 @@ claude
 
 <Callout type="info" title="Windows 常见问题">
   - 提示找不到 Git Bash：如果 Git 没装在默认位置，额外设置 `CLAUDE_CODE_GIT_BASH_PATH` 指向 `bash.exe`，例如 `[Environment]::SetEnvironmentVariable('CLAUDE_CODE_GIT_BASH_PATH', 'C:\Program Files\Git\bin\bash.exe', 'User')`。
-  - 提示找不到 `claude`：把 `%USERPROFILE%\.local\bin` 加入用户 PATH 后重开终端。
+  - 提示找不到 `claude`：运行 `npm config get prefix`，确认输出的目录在用户 PATH 中，然后重开终端。
   - 设置完变量后必须重开终端，已打开的窗口读不到新变量。
 </Callout>
 
 ### Windows（WSL）
 
 如果你在 WSL（Ubuntu 等）里写代码，请**在 WSL 终端里**按上面 [Linux](#linux) 的步骤安装和配置。Windows 的用户环境变量不会自动带进 WSL，必须写进 WSL 里的 `~/.bashrc`。
+
+### 可选：官方原生安装脚本
+
+<Callout type="warn" title="原生安装脚本可能报「地区不可用」">
+  官方原生安装脚本在部分地区会报地区不可用（region unavailable）之类的错误而安装失败。遇到这种情况请直接改用上面的 npm 安装：`npm install -g @anthropic-ai/claude-code`。
+</Callout>
+
+如果你所在的地区可以使用，也可以用原生安装脚本代替 npm（安装后环境变量的配置方法不变）：
+
+- macOS / Linux：`curl -fsSL https://claude.ai/install.sh | bash`
+- Windows PowerShell：`irm https://claude.ai/install.ps1 | iex`
+
+原生安装会把 `claude` 放到 `~/.local/bin`（Windows 为 `%USERPROFILE%\.local\bin`）。如果提示找不到 `claude`，把该目录加入 PATH：macOS 写入 `~/.zshrc`，Linux 写入 `~/.bashrc`，例如 macOS：`echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`。
 
 ### 另一种方式：写入 settings.json（三个系统通用）
 
@@ -204,7 +223,7 @@ Claude Code 需要 Node.js 环境才能运行。
 #### 2.安装 Git Bash
 
 <Callout type="warn" title="Windows 注意事项">
-  Windows 环境下需要使用 Git Bash 安装 Claude code。安装完成后，环境变量设置和使用 Claude Code 仍然在普通的 PowerShell 或 CMD 中进行。
+  Claude Code 在 Windows 上运行时依赖 Git Bash，需要先安装 Git for Windows。安装 Claude Code（npm）、设置环境变量和使用 Claude Code 都在普通的 PowerShell 中进行。
 </Callout>
 
 <Callout type="info" title="下载并安装 Git for Windows">
@@ -244,10 +263,8 @@ Claude Code 需要 Node.js 环境才能运行。
 
 ![windows-img-09.webp](/assets/claude_code/windows-img-09.webp)
 
-<Callout type="info" title="将 ~/.local/bin 加入 PATH（仅当提示要求时）">
-  ```powershell
-  [Environment]::SetEnvironmentVariable('Path', ([Environment]::GetEnvironmentVariable('Path','User') + ";$HOME\.local\bin"), 'User')
-  ```
+<Callout type="info" title="提示找不到 claude 时">
+  运行 `npm config get prefix`，确认输出的目录已在用户 PATH 中，然后重开 PowerShell。
 </Callout>
 
 <Callout type="info" title="验证 Claude Code 安装">
@@ -325,16 +342,16 @@ Claude Code 需要 Node.js 环境才能运行。
 ![macos-img-01.webp](/assets/claude_code/macos-img-01.webp)
 
 <Callout type="info" title="安装 Claude Code">
-  打开终端，运行以下命令：
+  先确认已安装 Node.js 18+（`node --version`；没有则从 https://nodejs.org/ 安装 LTS 版本，或 `brew install node`）。然后在终端运行：
 
   ```bash
-  curl -fsSL https://claude.ai/install.sh | bash
+  npm install -g @anthropic-ai/claude-code
   ```
 
-  可选项：出现提示后运行提供的命令
+  可选项：如果提示找不到 `claude`，把 npm 全局 bin 目录加入 `~/.zshrc`（macOS 默认 shell 是 zsh）：
 
   ```bash
-  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+  echo "export PATH=\"$(npm config get prefix)/bin:\$PATH\"" >> ~/.zshrc && source ~/.zshrc
   ```
 </Callout>
 
@@ -425,17 +442,13 @@ Claude Code 需要 Node.js 环境才能运行。
 ![linux-img-01.webp](/assets/claude_code/linux-img-01.webp)
 
 <Callout type="info" title="安装 Claude Code">
-  打开终端，运行以下命令：
+  先确认已安装 Node.js 18+（`node --version`）。然后在终端运行：
 
   ```bash
-  curl -fsSL https://claude.ai/install.sh | bash
+  npm install -g @anthropic-ai/claude-code
   ```
 
-  如果遇到权限问题，可以使用 sudo：
-
-  ```bash
-  sudo curl -fsSL https://claude.ai/install.sh | bash
-  ```
+  如果遇到 `EACCES` 权限错误，**不要**使用 `sudo npm install -g`，请按上文 [Linux](#linux) 小节的说明改用 nvm 或用户目录作为 npm 全局目录。
 </Callout>
 
 ![linux-img-03.webp](/assets/claude_code/linux-img-03.webp)
