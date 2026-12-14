@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useTheme } from 'next-themes';
 import Image from 'next/image';
@@ -87,6 +87,11 @@ function detectShaderProfile(): ShaderProfile {
   };
 }
 
+const LIGHT_SHADER_COLORS = ['#22D3EE', '#A78BFA', '#F9A8D4', '#DBEAFE20'];
+
+// Fine grain for the dark hero background (from the approved v1 preview).
+const DARK_GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.7  0 0 0 0 0.95  0 0 0 0 0.9  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
+
 export function Hero({ children }: { children: ReactNode }) {
   const { resolvedTheme } = useTheme();
   const [showShaders, setShowShaders] = useState(false);
@@ -96,13 +101,9 @@ export function Hero({ children }: { children: ReactNode }) {
   // Avoid hydration mismatch: the first client render must match SSR output.
   const [profile, setProfile] = useState<ShaderProfile>(DEFAULT_SHADER_PROFILE);
 
-  const shaderColors = useMemo(
-    () =>
-      resolvedTheme === 'dark'
-        ? ['#0B1220', '#0F766E', '#2DD4BF', '#0B122000']
-        : ['#22D3EE', '#A78BFA', '#F9A8D4', '#DBEAFE20'],
-    [resolvedTheme]
-  );
+  // Shader only runs in light mode; dark mode uses the static CSS layer below.
+  // resolvedTheme is undefined before mount, so require an explicit 'light'.
+  const showLightShader = showShaders && resolvedTheme === 'light';
 
   useEffect(() => {
     setMounted(true);
@@ -162,18 +163,20 @@ export function Hero({ children }: { children: ReactNode }) {
         aria-hidden
         className="absolute inset-0 hidden dark:block"
         style={{
-          background:
-            'radial-gradient(820px 560px at 18% 22%, rgba(45,212,191,.22), transparent 64%), radial-gradient(700px 520px at 92% 78%, rgba(15,118,110,.28), transparent 62%), linear-gradient(155deg, #0B1220 0%, #0C1824 52%, #0B1220 100%)',
+          backgroundImage: `${DARK_GRAIN}, radial-gradient(820px 560px at 18% 22%, rgba(45,212,191,.22), transparent 64%), radial-gradient(700px 520px at 92% 78%, rgba(15,118,110,.28), transparent 62%), linear-gradient(155deg, #0B1220 0%, #0C1824 52%, #0B1220 100%)`,
+          backgroundSize: '160px 160px, auto, auto, auto',
+          backgroundRepeat: 'repeat, no-repeat, no-repeat, no-repeat',
+          backgroundPosition: '0 0, center, center, center',
         }}
       />
 
-      {showShaders && (
+      {showLightShader && (
         <GrainGradient
           className={cn(
             'absolute inset-0 duration-800',
             profile.reduceMotion ? 'animate-none' : 'animate-fd-fade-in'
           )}
-          colors={shaderColors}
+          colors={LIGHT_SHADER_COLORS}
           colorBack="#00000000"
           softness={profile.softness}
           intensity={profile.intensity}
