@@ -99,7 +99,7 @@ export function Hero({ children }: { children: ReactNode }) {
   const shaderColors = useMemo(
     () =>
       resolvedTheme === 'dark'
-        ? ['#06B6D4', '#8B5CF6', '#EC4899', '#1E3A8A00']
+        ? ['#0B1220', '#0F766E', '#2DD4BF', '#0B122000']
         : ['#22D3EE', '#A78BFA', '#F9A8D4', '#DBEAFE20'],
     [resolvedTheme]
   );
@@ -163,7 +163,7 @@ export function Hero({ children }: { children: ReactNode }) {
         className="absolute inset-0 hidden dark:block"
         style={{
           background:
-            'radial-gradient(1200px 800px at 20% 15%, rgba(6,182,212,.28), transparent 60%), radial-gradient(1000px 700px at 70% 25%, rgba(139,92,246,.24), transparent 55%), radial-gradient(900px 700px at 55% 70%, rgba(236,72,153,.18), transparent 60%)',
+            'radial-gradient(820px 560px at 18% 22%, rgba(45,212,191,.22), transparent 64%), radial-gradient(700px 520px at 92% 78%, rgba(15,118,110,.28), transparent 62%), linear-gradient(155deg, #0B1220 0%, #0C1824 52%, #0B1220 100%)',
         }}
       />
 
