@@ -7,19 +7,19 @@
 @theme {
   --spacing-fd-container: 1436px;
 
-  /* Pink theme color */
-  --color-brand: hsl(330, 70%, 55%);
+  /* TokenLink mint/teal brand color */
+  --color-brand: #0F766E;
   --color-brand-foreground: white;
-  --color-brand-secondary: hsl(340, 75%, 65%);
-  --color-brand-secondary-foreground: hsl(330, 60%, 20%);
-  --color-brand-200: hsl(330, 65%, 75%);
+  --color-brand-secondary: #14B8A6;
+  --color-brand-secondary-foreground: #042F2E;
+  --color-brand-200: #2DD4BF;
 
   /* Fumadocs UI theme color (for navigation, TOC, etc.) */
-  --color-fd-primary: hsl(330, 70%, 55%);
+  --color-fd-primary: #0F766E;
   --color-fd-primary-foreground: white;
 
-  --color-landing-foreground: #5c3a4a;
-  --color-landing-foreground-200: #a87b8b;
+  --color-landing-foreground: #1F3A3A;
+  --color-landing-foreground-200: #5B7B7A;
 
   /* System fonts */
   --font-sans:
@@ -31,19 +31,19 @@
 }
 
 .dark {
-  --color-landing-foreground: #f5e0ea;
-  --color-landing-foreground-200: #e0b8d0;
+  --color-landing-foreground: #E2F4F1;
+  --color-landing-foreground-200: #A7C7C2;
 
-  /* Pink theme color (dark mode) */
-  --color-brand: hsl(330, 85%, 70%);
-  --color-brand-secondary: hsl(340, 80%, 75%);
-  --color-brand-secondary-foreground: hsl(330, 60%, 10%);
-  --color-brand-foreground: black;
-  --color-brand-200: hsl(330, 80%, 85%);
+  /* TokenLink mint/teal brand color (dark mode) */
+  --color-brand: #2DD4BF;
+  --color-brand-secondary: #5EEAD4;
+  --color-brand-secondary-foreground: #0B1220;
+  --color-brand-foreground: #0B1220;
+  --color-brand-200: #99F6E4;
 
   /* Fumadocs UI theme color (for navigation, TOC, etc. - dark mode) */
-  --color-fd-primary: hsl(330, 85%, 70%);
-  --color-fd-primary-foreground: black;
+  --color-fd-primary: #2DD4BF;
+  --color-fd-primary-foreground: #0B1220;
 }
 
 @theme inline {
