@@ -148,6 +148,86 @@ claude
   下文各平台图文指引仅作截图参考，环境变量/配置请按上面的手动步骤设置。如需帮助，请发邮件至 tokenlink2026@outlook.com。
 </Callout>
 
+## Claude 桌面端配置
+
+除了命令行版的 Claude Code，也可以在 Claude 桌面端里接入 TokenLink：先开启开发者模式，再在「配置第三方推理」中填写 TokenLink 的地址和 API 密钥。
+
+| 配置项 | 值 |
+| --- | --- |
+| Connection | `Gateway` |
+| Credential kind | `Static API key` |
+| Gateway base URL | `https://tokenlink.one`（不加 `/v1`） |
+| Gateway API key | 你的 TokenLink API 密钥（`sk-` 开头） |
+
+<Callout type="warn" title="API 密钥的分组要设为 vip">
+  使用 Claude 模型时，所用 API 密钥的「分组」必须是 **vip**，否则无法调用 Claude。设置方法见下面第 4 步。
+</Callout>
+
+### 1. 下载并安装 Claude 桌面端
+
+打开 Claude 官网 [https://claude.com](https://claude.com)，下载 Claude 桌面端并安装。
+
+### 2. 启用开发者模式
+
+1. 打开 Claude，点击左上角的菜单按钮（三条横线）。
+
+![点击左上角菜单按钮](/assets/claude_desktop/claude-desktop-01-menu.webp)
+
+2. 在菜单中选择「帮助」。
+
+![菜单中选择帮助](/assets/claude_desktop/claude-desktop-02-help.webp)
+
+3. 在「帮助」子菜单中选择「故障排查」。
+
+![帮助子菜单中选择故障排查](/assets/claude_desktop/claude-desktop-03-troubleshooting.webp)
+
+4. 在「故障排查」子菜单中点击「启用开发者模式...」。
+
+![故障排查子菜单中点击启用开发者模式](/assets/claude_desktop/claude-desktop-04-enable-developer-mode.webp)
+
+5. 在弹出的「启用开发者模式？」对话框中点击「启用」，然后等待 Claude 自动重启。
+
+![在启用开发者模式对话框中点击启用](/assets/claude_desktop/claude-desktop-05-confirm-enable.webp)
+
+### 3. 配置第三方推理（接入 TokenLink）
+
+1. Claude 重启后，再次点击左上角菜单，选择「开发者」，然后点击「配置第三方推理...」。
+
+![菜单中选择开发者，点击配置第三方推理](/assets/claude_desktop/claude-desktop-06-configure-third-party-inference.webp)
+
+2. 在配置页中，**Connection** 选择 `Gateway`；**Credential kind** 选择 `Static API key`；**Gateway base URL** 填写 `https://tokenlink.one`。
+
+![Credential kind 选择 Static API key，Gateway base URL 填写 https://tokenlink.one](/assets/claude_desktop/claude-desktop-07-gateway-settings.webp)
+
+3. 打开 [https://tokenlink.one](https://tokenlink.one) 并登录，进入「API 密钥」页面，点击密钥旁的复制按钮复制 API 密钥。
+
+![在 TokenLink 的 API 密钥页面复制密钥](/assets/claude_desktop/claude-desktop-08-copy-api-key.webp)
+
+4. 回到 Claude，把密钥粘贴到 **Gateway API key**，然后点击 **Save Changes**。
+
+![粘贴 API 密钥后点击 Save Changes](/assets/claude_desktop/claude-desktop-09-paste-key-save.webp)
+
+5. 点击 **Apply Changes**，在弹出的 **Relaunch Claude?** 对话框中点击 **Relaunch now**。Claude 重启后即配置完成。
+
+![点击 Apply Changes，再点击 Relaunch now](/assets/claude_desktop/claude-desktop-10-apply-relaunch.webp)
+
+### 4. 把 API 密钥的分组设置为 vip
+
+API 密钥的分组设置为 vip 才能使用 Claude。
+
+1. 打开 [https://tokenlink.one](https://tokenlink.one)，点击左侧的「API 密钥」，再点击该密钥右侧「操作」列中的编辑按钮。
+
+![API 密钥列表中点击编辑按钮](/assets/claude_desktop/claude-desktop-11-edit-api-key.webp)
+
+2. 在「更新 API 密钥」窗口的「分组」下拉框中选择 **vip**，然后点击「保存更改」。
+
+![分组下拉框选择 vip，点击保存更改](/assets/claude_desktop/claude-desktop-12-group-vip.webp)
+
+<Callout type="info" title="提示">
+  - API 密钥相当于账户密码，请勿截图外传或提交到公开仓库。
+  - Gateway base URL 不要加 `/v1`，与上面命令行版的 `ANTHROPIC_BASE_URL` 一致。
+</Callout>
+
 ## 效果演示
 
 ![introduce-01.webp](/assets/claude_code/introduce-01.webp)

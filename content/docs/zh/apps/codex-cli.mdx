@@ -113,6 +113,90 @@ notepad $HOME\.codex\config.toml
   下文各平台图文指引仅作截图参考，环境变量/配置请按上面的手动步骤设置。如需帮助，请发邮件至 tokenlink2026@outlook.com。
 </Callout>
 
+## Codex 桌面端配置
+
+Codex 桌面端与 Codex CLI 共用同一份配置文件 `config.toml`，只要在这个文件里写好 TokenLink 的配置，重启 Codex 桌面端即可使用。
+
+### 1. 下载并安装 Codex 桌面端
+
+打开 [https://chatgpt.com/zh-Hans-CN/download/](https://chatgpt.com/zh-Hans-CN/download/)，下载 Codex 桌面端并安装。
+
+### 2. 找到配置文件 config.toml
+
+Codex 的配置文件位于**用户目录下的 `.codex` 文件夹**中，文件名为 `config.toml`：
+
+| 系统 | 配置文件路径 |
+| --- | --- |
+| macOS | `~/.codex/config.toml`，即 `/Users/<用户名>/.codex/config.toml` |
+| Linux | `~/.codex/config.toml`，即 `/home/<用户名>/.codex/config.toml` |
+| Windows | `%USERPROFILE%\.codex\config.toml`，即 `C:\Users\<用户名>\.codex\config.toml` |
+
+- `.codex` 是以点开头的隐藏文件夹，文件管理器默认可能不显示：macOS 的访达（Finder）中按 `Command + Shift + .` 显示隐藏文件；Windows 文件资源管理器中点击「查看」>「显示」>「隐藏的项目」。
+- 如果 `.codex` 文件夹或 `config.toml` 不存在，新建即可。
+- 如果 `config.toml` 已经存在（例如之前配置过 Codex CLI），请在原有内容基础上合并，不要直接覆盖。
+- 如果设置了环境变量 `CODEX_HOME`，配置文件则是 `CODEX_HOME` 所指目录下的 `config.toml`（该目录必须已存在）。
+- Codex 桌面端与 Codex CLI 共用这份配置，修改后 CLI 也会使用同样的设置。
+
+用下面的命令创建（如不存在）并打开配置文件：
+
+```bash
+# macOS
+mkdir -p ~/.codex && touch ~/.codex/config.toml
+open -e ~/.codex/config.toml
+
+# Linux
+mkdir -p ~/.codex && touch ~/.codex/config.toml
+nano ~/.codex/config.toml
+```
+
+```powershell
+# Windows（PowerShell）
+mkdir $env:USERPROFILE\.codex -Force
+notepad $env:USERPROFILE\.codex\config.toml
+```
+
+<Callout type="warn" title="文件位置必须正确">
+  Codex 只读取上表位置的 `config.toml`（设置了 `CODEX_HOME` 时为该目录下的 `config.toml`）。放在桌面、下载等其他位置的 `config.toml` 不会生效。
+</Callout>
+
+### 3. 写入 TokenLink 配置
+
+1. 打开 [https://tokenlink.one](https://tokenlink.one) 并登录，进入「API 密钥」页面，点击密钥旁的复制按钮复制 API 密钥。
+
+![在 TokenLink 的 API 密钥页面复制密钥](/assets/codex_desktop/codex-desktop-01-copy-api-key.webp)
+
+2. 把下面的内容写入 `config.toml`，并把 `填写你的key` 替换为刚才复制的 API 密钥：
+
+```toml
+model_provider = "OpenAI"
+model = "gpt-6.3-astra"
+review_model = "gpt-5.5"
+model_reasoning_effort = "low"
+
+[model_providers.OpenAI]
+name = "OpenAI"
+base_url = "https://tokenlink.one/v1"
+model_catalog_url = "https://tokenlink.one/v1/models"
+wire_api = "responses"
+requires_openai_auth = false
+experimental_bearer_token = "填写你的key"
+http_headers = { "x-openai-actor-authorization" = "local-image-extension" }
+
+[features]
+goals = true
+api_key_model_discovery = true
+```
+
+![config.toml 内容示例，把「填写你的key」替换为你的 API 密钥](/assets/codex_desktop/codex-desktop-02-config-toml.webp)
+
+3. 保存文件（Windows 按 `Ctrl + S`，macOS 按 `Command + S`），然后完全退出并重新打开 Codex 桌面端，配置即生效。
+
+<Callout type="info" title="提示">
+  - `model`、`review_model` 可以改成 TokenLink 控制台中可用的其他模型名。
+  - 与已有内容合并时：开头 4 行（`model_provider`、`model`、`review_model`、`model_reasoning_effort`）必须放在文件最前面、任何 `[...]` 段落之前；文件中已有同名的项时直接修改其值，不要重复写同一项（重复的键会导致配置文件无法解析）。
+  - `experimental_bearer_token` 中是你的 API 密钥，请勿截图外传或提交到公开仓库。
+</Callout>
+
 ## 效果演示
 
 ![introduce-01.webp](/assets/codex/introduce-01.webp)

@@ -113,6 +113,90 @@ You can also import the settings from the console with [CC Switch](/en/docs/apps
   The platform guides below are kept for the screenshots only; set the environment variables / config using the manual steps above. For help, email tokenlink2026@outlook.com.
 </Callout>
 
+## Codex Desktop app setup
+
+The Codex desktop app shares the same `config.toml` with Codex CLI. Put the TokenLink settings in that file and restart the Codex desktop app.
+
+### 1. Download and install the Codex desktop app
+
+Go to [https://chatgpt.com/download/](https://chatgpt.com/download/), download the Codex desktop app and install it.
+
+### 2. Find the config file config.toml
+
+Codex reads its config from `config.toml` in the **`.codex` folder inside your home directory**:
+
+| OS | Config file path |
+| --- | --- |
+| macOS | `~/.codex/config.toml`, i.e. `/Users/<username>/.codex/config.toml` |
+| Linux | `~/.codex/config.toml`, i.e. `/home/<username>/.codex/config.toml` |
+| Windows | `%USERPROFILE%\.codex\config.toml`, i.e. `C:\Users\<username>\.codex\config.toml` |
+
+- `.codex` starts with a dot, so it is a hidden folder that file managers may not show by default: in macOS Finder press `Command + Shift + .` to show hidden files; in Windows File Explorer choose **View** > **Show** > **Hidden items**.
+- If the `.codex` folder or `config.toml` does not exist, create it.
+- If `config.toml` already exists (for example, you configured Codex CLI before), merge the settings into it instead of overwriting it.
+- If the `CODEX_HOME` environment variable is set, the config file is `config.toml` in the `CODEX_HOME` directory (which must already exist).
+- The Codex desktop app and Codex CLI share this file, so changes also apply to the CLI.
+
+Create (if missing) and open the config file:
+
+```bash
+# macOS
+mkdir -p ~/.codex && touch ~/.codex/config.toml
+open -e ~/.codex/config.toml
+
+# Linux
+mkdir -p ~/.codex && touch ~/.codex/config.toml
+nano ~/.codex/config.toml
+```
+
+```powershell
+# Windows (PowerShell)
+mkdir $env:USERPROFILE\.codex -Force
+notepad $env:USERPROFILE\.codex\config.toml
+```
+
+<Callout type="warn" title="The file location matters">
+  Codex only reads `config.toml` at the path in the table above (or in `CODEX_HOME` if set). A `config.toml` on your Desktop, in Downloads or anywhere else has no effect.
+</Callout>
+
+### 3. Add the TokenLink settings
+
+1. Open [https://tokenlink.one](https://tokenlink.one), sign in, go to the **API Keys** page and click the copy button next to your key.
+
+![Copy the key on the TokenLink API Keys page](/assets/codex_desktop/codex-desktop-01-copy-api-key.webp)
+
+2. Put the following into `config.toml` and replace `填写你的key` ("your key here") with the API key you just copied:
+
+```toml
+model_provider = "OpenAI"
+model = "gpt-6.3-astra"
+review_model = "gpt-5.5"
+model_reasoning_effort = "low"
+
+[model_providers.OpenAI]
+name = "OpenAI"
+base_url = "https://tokenlink.one/v1"
+model_catalog_url = "https://tokenlink.one/v1/models"
+wire_api = "responses"
+requires_openai_auth = false
+experimental_bearer_token = "填写你的key"
+http_headers = { "x-openai-actor-authorization" = "local-image-extension" }
+
+[features]
+goals = true
+api_key_model_discovery = true
+```
+
+![Example config.toml content; replace the placeholder with your API key](/assets/codex_desktop/codex-desktop-02-config-toml.webp)
+
+3. Save the file (`Ctrl + S` on Windows, `Command + S` on macOS), then fully quit and reopen the Codex desktop app for the settings to take effect.
+
+<Callout type="info" title="Tips">
+  - You can change `model` and `review_model` to other model names available in the TokenLink console.
+  - When merging with existing content: the first four lines (`model_provider`, `model`, `review_model`, `model_reasoning_effort`) must be at the top of the file, before any `[...]` section. If a key already exists, change its value instead of adding it again (duplicate keys make the file invalid).
+  - `experimental_bearer_token` holds your API key — do not share screenshots of it or commit it to public repositories.
+</Callout>
+
 ## Demo
 
 ![introduce-01.webp](/assets/codex/introduce-01.webp)

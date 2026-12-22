@@ -67,6 +67,90 @@ PowerShell を開き直してから `codex` を実行します。
   以下の図解ガイドはスクリーンショットの参考用です。環境変数・設定は上記の手動手順で行ってください。サポートが必要な場合は tokenlink2026@outlook.com までご連絡ください。
 </Callout>
 
+## Codex デスクトップアプリの設定
+
+Codex デスクトップアプリは Codex CLI と同じ設定ファイル `config.toml` を共有します。このファイルに TokenLink の設定を書き込み、Codex デスクトップアプリを再起動すれば使えます。
+
+### 1. Codex デスクトップアプリをダウンロード・インストール
+
+[https://chatgpt.com/download/](https://chatgpt.com/download/) から Codex デスクトップアプリをダウンロードしてインストールします。
+
+### 2. 設定ファイル config.toml の場所
+
+Codex の設定ファイルは、**ホームディレクトリ内の `.codex` フォルダ**にある `config.toml` です：
+
+| OS | 設定ファイルのパス |
+| --- | --- |
+| macOS | `~/.codex/config.toml`（＝ `/Users/<ユーザー名>/.codex/config.toml`） |
+| Linux | `~/.codex/config.toml`（＝ `/home/<ユーザー名>/.codex/config.toml`） |
+| Windows | `%USERPROFILE%\.codex\config.toml`（＝ `C:\Users\<ユーザー名>\.codex\config.toml`） |
+
+- `.codex` はドットで始まる隠しフォルダのため、ファイルマネージャーでは既定で表示されないことがあります。macOS の Finder では `Command + Shift + .` で隠しファイルを表示、Windows のエクスプローラーでは「表示」>「表示」>「隠しファイル」を有効にします。
+- `.codex` フォルダや `config.toml` が存在しない場合は新規作成してください。
+- `config.toml` がすでに存在する場合（以前 Codex CLI を設定した場合など）は、上書きせずに既存の内容とマージしてください。
+- 環境変数 `CODEX_HOME` を設定している場合、設定ファイルは `CODEX_HOME` ディレクトリ内の `config.toml` です（そのディレクトリは事前に存在している必要があります）。
+- Codex デスクトップアプリと Codex CLI はこのファイルを共有するため、変更は CLI にも反映されます。
+
+設定ファイルを作成（ない場合）して開くコマンド：
+
+```bash
+# macOS
+mkdir -p ~/.codex && touch ~/.codex/config.toml
+open -e ~/.codex/config.toml
+
+# Linux
+mkdir -p ~/.codex && touch ~/.codex/config.toml
+nano ~/.codex/config.toml
+```
+
+```powershell
+# Windows（PowerShell）
+mkdir $env:USERPROFILE\.codex -Force
+notepad $env:USERPROFILE\.codex\config.toml
+```
+
+<Callout type="warn" title="ファイルの場所に注意">
+  Codex が読み込むのは上表の場所（`CODEX_HOME` を設定している場合はそのディレクトリ）の `config.toml` だけです。デスクトップやダウンロードなど別の場所に置いた `config.toml` は反映されません。
+</Callout>
+
+### 3. TokenLink の設定を書き込む
+
+1. [https://tokenlink.one](https://tokenlink.one) を開いてログインし、「API キー」ページでキーの横にあるコピーボタンをクリックします。
+
+![TokenLink の API キーページでキーをコピー](/assets/codex_desktop/codex-desktop-01-copy-api-key.webp)
+
+2. 以下の内容を `config.toml` に書き込み、`填写你的key`（「ここにキーを入力」）をコピーした API キーに置き換えます：
+
+```toml
+model_provider = "OpenAI"
+model = "gpt-6.3-astra"
+review_model = "gpt-5.5"
+model_reasoning_effort = "low"
+
+[model_providers.OpenAI]
+name = "OpenAI"
+base_url = "https://tokenlink.one/v1"
+model_catalog_url = "https://tokenlink.one/v1/models"
+wire_api = "responses"
+requires_openai_auth = false
+experimental_bearer_token = "填写你的key"
+http_headers = { "x-openai-actor-authorization" = "local-image-extension" }
+
+[features]
+goals = true
+api_key_model_discovery = true
+```
+
+![config.toml の内容例（プレースホルダーを API キーに置き換える）](/assets/codex_desktop/codex-desktop-02-config-toml.webp)
+
+3. ファイルを保存し（Windows は `Ctrl + S`、macOS は `Command + S`）、Codex デスクトップアプリを完全に終了してから開き直すと設定が反映されます。
+
+<Callout type="info" title="ヒント">
+  - `model`、`review_model` は TokenLink コンソールで利用可能な他のモデル名に変更できます。
+  - 既存の内容とマージする場合：先頭の 4 行（`model_provider`、`model`、`review_model`、`model_reasoning_effort`）はファイルの先頭、どの `[...]` セクションよりも前に置いてください。同じキーがすでにある場合は値を書き換え、重複して書かないでください（キーが重複すると設定ファイルを読み込めません）。
+  - `experimental_bearer_token` には API キーが入ります。スクリーンショットで共有したり、公開リポジトリにコミットしたりしないでください。
+</Callout>
+
 ## デモンストレーション
 
 ![introduce-01.webp](/assets/codex/introduce-01.webp)

@@ -108,6 +108,86 @@ WSL 内で開発する場合は、**WSL のターミナル内で**上記 [Linux]
   以下の図解ガイドはスクリーンショットの参考用です。環境変数・設定は上記の手動手順で行ってください。サポートが必要な場合は tokenlink2026@outlook.com までご連絡ください。
 </Callout>
 
+## Claude デスクトップアプリの設定
+
+CLI 版の Claude Code のほか、Claude デスクトップアプリからも TokenLink に接続できます。開発者モードを有効にしてから、「サードパーティ推論を設定」で TokenLink のアドレスと API キーを入力します。（以下のスクリーンショットは中国語 UI のものです。メニュー名には括弧内に中国語表記を併記しています。）
+
+| 設定項目 | 値 |
+| --- | --- |
+| Connection | `Gateway` |
+| Credential kind | `Static API key` |
+| Gateway base URL | `https://tokenlink.one`（`/v1` は付けない） |
+| Gateway API key | TokenLink の API キー（`sk-` で始まる） |
+
+<Callout type="warn" title="API キーのグループを vip に設定してください">
+  Claude モデルを使うには、使用する API キーの「グループ」が **vip** である必要があります。vip でないと Claude を呼び出せません。設定方法は下記の手順 4 を参照してください。
+</Callout>
+
+### 1. Claude デスクトップアプリをダウンロード・インストール
+
+[https://claude.com](https://claude.com) から Claude デスクトップアプリをダウンロードしてインストールします。
+
+### 2. 開発者モードを有効にする
+
+1. Claude を開き、左上のメニューボタン（三本線）をクリックします。
+
+![左上のメニューボタンをクリック](/assets/claude_desktop/claude-desktop-01-menu.webp)
+
+2. メニューから「ヘルプ」（帮助）を選択します。
+
+![メニューからヘルプを選択](/assets/claude_desktop/claude-desktop-02-help.webp)
+
+3. ヘルプのサブメニューから「トラブルシューティング」（故障排查）を選択します。
+
+![ヘルプのサブメニューからトラブルシューティングを選択](/assets/claude_desktop/claude-desktop-03-troubleshooting.webp)
+
+4. トラブルシューティングのサブメニューで「開発者モードを有効にする...」（启用开发者模式...）をクリックします。
+
+![トラブルシューティングのサブメニューで開発者モードを有効にするをクリック](/assets/claude_desktop/claude-desktop-04-enable-developer-mode.webp)
+
+5. 「開発者モードを有効にしますか？」ダイアログで「有効にする」（启用）をクリックし、Claude が再起動するまで待ちます。
+
+![開発者モードのダイアログで有効にするをクリック](/assets/claude_desktop/claude-desktop-05-confirm-enable.webp)
+
+### 3. サードパーティ推論を設定する（TokenLink に接続）
+
+1. Claude の再起動後、もう一度左上のメニューをクリックし、「開発者」（开发者）を選んで「サードパーティ推論を設定...」（配置第三方推理...）をクリックします。
+
+![メニューから開発者を選び、サードパーティ推論を設定をクリック](/assets/claude_desktop/claude-desktop-06-configure-third-party-inference.webp)
+
+2. 設定画面で **Connection** を `Gateway`、**Credential kind** を `Static API key` にし、**Gateway base URL** に `https://tokenlink.one` を入力します。
+
+![Credential kind を Static API key、Gateway base URL を https://tokenlink.one に設定](/assets/claude_desktop/claude-desktop-07-gateway-settings.webp)
+
+3. [https://tokenlink.one](https://tokenlink.one) を開いてログインし、「API キー」ページでキーの横にあるコピーボタンをクリックします。
+
+![TokenLink の API キーページでキーをコピー](/assets/claude_desktop/claude-desktop-08-copy-api-key.webp)
+
+4. Claude に戻り、キーを **Gateway API key** に貼り付けて **Save Changes** をクリックします。
+
+![API キーを貼り付けて Save Changes をクリック](/assets/claude_desktop/claude-desktop-09-paste-key-save.webp)
+
+5. **Apply Changes** をクリックし、表示される **Relaunch Claude?** ダイアログで **Relaunch now** をクリックします。Claude が再起動すれば設定完了です。
+
+![Apply Changes をクリックし、Relaunch now をクリック](/assets/claude_desktop/claude-desktop-10-apply-relaunch.webp)
+
+### 4. API キーのグループを vip に設定する
+
+Claude を使うには API キーのグループを vip にする必要があります。
+
+1. [https://tokenlink.one](https://tokenlink.one) を開き、左側の「API キー」をクリックし、対象キーの「操作」列にある編集ボタンをクリックします。
+
+![API キー一覧で編集ボタンをクリック](/assets/claude_desktop/claude-desktop-11-edit-api-key.webp)
+
+2. 「API キーを更新」ダイアログの「グループ」プルダウンで **vip** を選択し、「変更を保存」をクリックします。
+
+![グループで vip を選択し、変更を保存をクリック](/assets/claude_desktop/claude-desktop-12-group-vip.webp)
+
+<Callout type="info" title="ヒント">
+  - API キーはパスワードと同じです。スクリーンショットで共有したり、公開リポジトリにコミットしたりしないでください。
+  - Gateway base URL に `/v1` は付けません。上記 CLI の `ANTHROPIC_BASE_URL` と同じです。
+</Callout>
+
 ## 動作デモ
 
 ![introduce-01.webp](/assets/claude_code/introduce-01.webp)
