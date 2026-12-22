@@ -147,6 +147,86 @@ After launching, use `/model` to pick a model; available models are shown in the
   The platform guides below are kept for the screenshots only; set the environment variables / config using the manual steps above. For help, email tokenlink2026@outlook.com.
 </Callout>
 
+## Claude Desktop app setup
+
+Besides the Claude Code CLI, you can also connect the Claude desktop app to TokenLink: enable Developer Mode, then enter the TokenLink address and API key under "Configure third-party inference". (The screenshots below show the app with a Chinese UI; the menu names are given in English with the Chinese label in parentheses.)
+
+| Setting | Value |
+| --- | --- |
+| Connection | `Gateway` |
+| Credential kind | `Static API key` |
+| Gateway base URL | `https://tokenlink.one` (no `/v1`) |
+| Gateway API key | Your TokenLink API key (`sk-…`) |
+
+<Callout type="warn" title="Set the API key group to vip">
+  To use Claude models, the **group** of the API key you use must be **vip**; otherwise Claude cannot be called. See step 4 below.
+</Callout>
+
+### 1. Download and install the Claude desktop app
+
+Go to [https://claude.com](https://claude.com), download the Claude desktop app and install it.
+
+### 2. Enable Developer Mode
+
+1. Open Claude and click the menu button (three lines) in the top-left corner.
+
+![Click the menu button in the top-left corner](/assets/claude_desktop/claude-desktop-01-menu.webp)
+
+2. In the menu, choose **Help** (帮助).
+
+![Choose Help in the menu](/assets/claude_desktop/claude-desktop-02-help.webp)
+
+3. In the Help submenu, choose **Troubleshooting** (故障排查).
+
+![Choose Troubleshooting in the Help submenu](/assets/claude_desktop/claude-desktop-03-troubleshooting.webp)
+
+4. In the Troubleshooting submenu, click **Enable Developer Mode...** (启用开发者模式...).
+
+![Click Enable Developer Mode in the Troubleshooting submenu](/assets/claude_desktop/claude-desktop-04-enable-developer-mode.webp)
+
+5. In the "Enable Developer Mode?" dialog, click **Enable** (启用), then wait for Claude to restart.
+
+![Click Enable in the Enable Developer Mode dialog](/assets/claude_desktop/claude-desktop-05-confirm-enable.webp)
+
+### 3. Configure third-party inference (connect TokenLink)
+
+1. After Claude restarts, click the top-left menu again, choose **Developer** (开发者), then click **Configure third-party inference...** (配置第三方推理...).
+
+![Choose Developer in the menu, then Configure third-party inference](/assets/claude_desktop/claude-desktop-06-configure-third-party-inference.webp)
+
+2. On the configuration page, set **Connection** to `Gateway`, **Credential kind** to `Static API key`, and **Gateway base URL** to `https://tokenlink.one`.
+
+![Credential kind set to Static API key and Gateway base URL set to https://tokenlink.one](/assets/claude_desktop/claude-desktop-07-gateway-settings.webp)
+
+3. Open [https://tokenlink.one](https://tokenlink.one), sign in, go to the **API Keys** page and click the copy button next to your key.
+
+![Copy the key on the TokenLink API Keys page](/assets/claude_desktop/claude-desktop-08-copy-api-key.webp)
+
+4. Back in Claude, paste the key into **Gateway API key** and click **Save Changes**.
+
+![Paste the API key and click Save Changes](/assets/claude_desktop/claude-desktop-09-paste-key-save.webp)
+
+5. Click **Apply Changes**, then click **Relaunch now** in the **Relaunch Claude?** dialog. Once Claude restarts, setup is complete.
+
+![Click Apply Changes, then Relaunch now](/assets/claude_desktop/claude-desktop-10-apply-relaunch.webp)
+
+### 4. Set the API key group to vip
+
+The API key's group must be vip to use Claude.
+
+1. Open [https://tokenlink.one](https://tokenlink.one), click **API Keys** in the left sidebar, then click the edit button in the Actions column of the key.
+
+![Click the edit button in the API key list](/assets/claude_desktop/claude-desktop-11-edit-api-key.webp)
+
+2. In the "Update API key" dialog, choose **vip** in the **Group** drop-down and click **Save changes**.
+
+![Choose vip in the Group drop-down and click Save changes](/assets/claude_desktop/claude-desktop-12-group-vip.webp)
+
+<Callout type="info" title="Tips">
+  - Treat your API key like a password: do not share screenshots of it or commit it to public repositories.
+  - Do not add `/v1` to the Gateway base URL — it is the same as `ANTHROPIC_BASE_URL` for the CLI above.
+</Callout>
+
 ## Demo
 
 ![introduce-01.webp](/assets/claude_code/introduce-01.webp)
